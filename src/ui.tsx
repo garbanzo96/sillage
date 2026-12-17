@@ -306,7 +306,10 @@ export function Row({
   );
 }
 export function Picture({ id }: { id: string }) {
-  const img = photo(id);
+  const img = photo(
+    id,
+    mats().find((m) => m.id === id),
+  );
   return img ? (
     <img src={img} alt="" className="thumb" />
   ) : (

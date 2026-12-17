@@ -1,1 +1,325 @@
-[{"name":"Bergamota FCF","id":"bergamota_fcf"},{"name":"Lima destilada"},{"name":"Naranja dulce","id":"naranja_dulce"},{"name":"Pomelo blanco"},{"name":"Petitgrain"},{"name":"Lavanda","id":"lavanda"},{"name":"Cardamomo","id":"cardamomo"},{"name":"Pimienta rosa"},{"name":"Geranio","id":"geranio"},{"name":"Cedro de Virginia"},{"name":"Vetiver","id":"vetiver"},{"name":"Pachulí","id":"pachuli"},{"name":"Olíbano","id":"incienso"},{"name":"Benjuí de Sumatra"},{"name":"Ládano absoluto"},{"name":"Iso E Super","id":"iso_e_super"},{"name":"Hedione","id":"hedione"},{"name":"Ambrofix"},{"name":"Ethylene Brassylate","id":"ethylene_brassylate"},{"name":"Dihidromircenol","id":"dhm"},{"name":"Acetato de linalilo"},{"name":"Ebanol","id":"ebanol"},{"name":"Cedramber"},{"name":"Cashmeran"},{"name":"Cumarina"},{"name":"Vainillina","id":"vainillina"},{"name":"Evernyl · Veramoss","id":"veramoss"},{"name":"Calone","id":"calone"},{"name":"Ethyl Maltol","id":"etil_maltol"},{"name":"Fructone"},{"name":"Limón · Lemon Oil","id":"limon"},{"name":"Helional"},{"name":"Amyl Salicylate"},{"name":"Galaxolide","id":"galaxolide"},{"name":"Vertofix Cœur"},{"name":"Rosa absoluta","id":"rosa_absoluto"},{"name":"Aurantiol"},{"name":"Methyl Ionone Gamma","id":"metil_ionona_gamma"},{"name":"Florol"},{"name":"Anisaldehído"},{"name":"Aldehído C-18"},{"name":"Cassis Base 345B"},{"name":"Acetato de vetiverilo"},{"name":"Javanol"},{"name":"Alcohol feniletílico","id":"pea"},{"name":"Linalool"},{"name":"Salicilato de bencilo"},{"name":"Citronelol","id":"citronellol"},{"name":"Cis-3-hexenol"},{"name":"Ambroxan"}]
+[
+  {
+    "name": "Bergamota FCF",
+    "id": "bergamota_fcf",
+    "family": "cítrico",
+    "level": "salida",
+    "image": "bergamota_fcf"
+  },
+  {
+    "name": "Lima destilada",
+    "family": "cítrico",
+    "level": "salida",
+    "image": "anterior-2"
+  },
+  {
+    "name": "Naranja dulce",
+    "id": "naranja_dulce",
+    "family": "cítrico",
+    "level": "salida",
+    "image": "naranja_dulce"
+  },
+  {
+    "name": "Pomelo blanco",
+    "family": "cítrico",
+    "level": "salida",
+    "image": "anterior-4"
+  },
+  {
+    "name": "Petitgrain",
+    "family": "verde",
+    "level": "salida-corazón",
+    "image": "anterior-5"
+  },
+  {
+    "name": "Lavanda",
+    "id": "lavanda",
+    "family": "aromático",
+    "level": "salida-corazón",
+    "image": "lavanda"
+  },
+  {
+    "name": "Cardamomo",
+    "id": "cardamomo",
+    "family": "especiado",
+    "level": "salida-corazón",
+    "image": "cardamomo"
+  },
+  {
+    "name": "Pimienta rosa",
+    "family": "especiado",
+    "level": "salida-corazón",
+    "image": "anterior-8"
+  },
+  {
+    "name": "Geranio",
+    "id": "geranio",
+    "family": "floral",
+    "level": "corazón",
+    "image": "geranio"
+  },
+  {
+    "name": "Cedro de Virginia",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "anterior-10"
+  },
+  {
+    "name": "Vetiver",
+    "id": "vetiver",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "vetiver"
+  },
+  {
+    "name": "Pachulí",
+    "id": "pachuli",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "pachuli"
+  },
+  {
+    "name": "Olíbano",
+    "id": "incienso",
+    "family": "resinoso",
+    "level": "corazón-fondo",
+    "image": "incienso"
+  },
+  {
+    "name": "Benjuí de Sumatra",
+    "family": "resinoso",
+    "level": "fondo",
+    "image": "benjui"
+  },
+  {
+    "name": "Ládano absoluto",
+    "family": "resinoso",
+    "level": "fondo",
+    "image": "labdano"
+  },
+  {
+    "name": "Iso E Super",
+    "id": "iso_e_super",
+    "family": "amaderado",
+    "level": "corazón-fondo",
+    "image": "iso_e_super"
+  },
+  {
+    "name": "Hedione",
+    "id": "hedione",
+    "family": "floral",
+    "level": "corazón",
+    "image": "hedione"
+  },
+  {
+    "name": "Ambrofix",
+    "family": "ámbar",
+    "level": "fondo",
+    "image": "anterior-18"
+  },
+  {
+    "name": "Ethylene Brassylate",
+    "id": "ethylene_brassylate",
+    "family": "almizcle",
+    "level": "fondo",
+    "image": "ethylene_brassylate"
+  },
+  {
+    "name": "Dihidromircenol",
+    "id": "dhm",
+    "family": "aromático",
+    "level": "salida-corazón",
+    "image": "dhm"
+  },
+  {
+    "name": "Acetato de linalilo",
+    "family": "aromático",
+    "level": "salida-corazón",
+    "image": "anterior-21"
+  },
+  {
+    "name": "Ebanol",
+    "id": "ebanol",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "ebanol"
+  },
+  {
+    "name": "Cedramber",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "anterior-23"
+  },
+  {
+    "name": "Cashmeran",
+    "family": "amaderado",
+    "level": "corazón-fondo",
+    "image": "anterior-24"
+  },
+  {
+    "name": "Cumarina",
+    "family": "gourmand",
+    "level": "fondo",
+    "image": "anterior-25"
+  },
+  {
+    "name": "Vainillina",
+    "id": "vainillina",
+    "family": "gourmand",
+    "level": "fondo",
+    "image": "vainillina"
+  },
+  {
+    "name": "Evernyl · Veramoss",
+    "id": "veramoss",
+    "family": "verde",
+    "level": "fondo",
+    "image": "veramoss"
+  },
+  {
+    "name": "Calone",
+    "id": "calone",
+    "family": "acuático",
+    "level": "salida-corazón",
+    "image": "calone"
+  },
+  {
+    "name": "Ethyl Maltol",
+    "id": "etil_maltol",
+    "family": "gourmand",
+    "level": "corazón-fondo",
+    "image": "etil_maltol"
+  },
+  {
+    "name": "Fructone",
+    "family": "frutal",
+    "level": "salida-corazón",
+    "image": "anterior-30"
+  },
+  {
+    "name": "Limón · Lemon Oil",
+    "id": "limon",
+    "family": "cítrico",
+    "level": "salida",
+    "image": "limon"
+  },
+  {
+    "name": "Helional",
+    "family": "acuático",
+    "level": "corazón",
+    "image": "anterior-32"
+  },
+  {
+    "name": "Amyl Salicylate",
+    "family": "floral",
+    "level": "corazón-fondo",
+    "image": "anterior-33"
+  },
+  {
+    "name": "Galaxolide",
+    "id": "galaxolide",
+    "family": "almizcle",
+    "level": "fondo",
+    "image": "galaxolide"
+  },
+  {
+    "name": "Vertofix Cœur",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "anterior-35"
+  },
+  {
+    "name": "Rosa absoluta",
+    "id": "rosa_absoluto",
+    "family": "floral",
+    "level": "corazón-fondo",
+    "image": "rosa_absoluto"
+  },
+  {
+    "name": "Aurantiol",
+    "family": "floral",
+    "level": "corazón-fondo",
+    "image": "anterior-37"
+  },
+  {
+    "name": "Methyl Ionone Gamma",
+    "id": "metil_ionona_gamma",
+    "family": "floral",
+    "level": "corazón-fondo",
+    "image": "metil_ionona_gamma"
+  },
+  {
+    "name": "Florol",
+    "family": "floral",
+    "level": "corazón",
+    "image": "anterior-39"
+  },
+  {
+    "name": "Anisaldehído",
+    "family": "especiado",
+    "level": "corazón-fondo",
+    "image": "anterior-40"
+  },
+  {
+    "name": "Aldehído C-18",
+    "family": "gourmand",
+    "level": "corazón-fondo",
+    "image": "anterior-41"
+  },
+  {
+    "name": "Cassis Base 345B",
+    "family": "frutal",
+    "level": "salida-corazón",
+    "image": "anterior-42"
+  },
+  {
+    "name": "Acetato de vetiverilo",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "anterior-43"
+  },
+  {
+    "name": "Javanol",
+    "family": "amaderado",
+    "level": "fondo",
+    "image": "anterior-44"
+  },
+  {
+    "name": "Alcohol feniletílico",
+    "id": "pea",
+    "family": "floral",
+    "level": "corazón",
+    "image": "pea"
+  },
+  {
+    "name": "Linalool",
+    "family": "aromático",
+    "level": "salida-corazón",
+    "image": "anterior-46"
+  },
+  {
+    "name": "Salicilato de bencilo",
+    "family": "floral",
+    "level": "fondo",
+    "image": "anterior-47"
+  },
+  {
+    "name": "Citronelol",
+    "id": "citronellol",
+    "family": "floral",
+    "level": "corazón",
+    "image": "citronellol"
+  },
+  {
+    "name": "Cis-3-hexenol",
+    "family": "verde",
+    "level": "salida",
+    "image": "anterior-49"
+  },
+  {
+    "name": "Ambroxan",
+    "family": "ámbar",
+    "level": "fondo",
+    "image": "anterior-50"
+  }
+]

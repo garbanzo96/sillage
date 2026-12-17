@@ -20,10 +20,13 @@ import {
 } from "./ui";
 import { Reviews } from "./evaluar";
 export function Inventory() {
-  const [q, Q] = useState("");
+  const [q, Q] = useState(""),
+    [family, F] = useState("");
   const all = mats(),
-    list = all.filter((m) =>
-      matches([m.nombre, m.familia, m.olor, m.nivel].join(" "), q),
+    list = all.filter(
+      (m) =>
+        (!family || m.familia === family) &&
+        matches([m.nombre, m.familia, m.olor, m.nivel].join(" "), q),
     );
   return (
     <>
@@ -41,6 +44,20 @@ export function Inventory() {
         {s.bottles.length} frascos registrados
       </p>
       <Filter q={q} set={Q} />
+      <Select
+        title="Familia olfativa"
+        v={family}
+        set={F}
+        opts={[
+          ["", "Todas las familias"],
+          ...new Set(
+            all
+              .map((m) => m.familia)
+              .filter(Boolean)
+              .sort((a, b) => a.localeCompare(b, "es")),
+          ),
+        ]}
+      />
       {["salida", "corazón", "fondo", "sin dato"].map((n) => {
         const group = list.filter(
           (m) => (m.nivel.split("-")[0] || "sin dato") === n,
@@ -55,7 +72,8 @@ export function Inventory() {
                   icon={<Picture id={m.id} />}
                   title={m.nombre}
                   desc={[
-                    m.activo === false ? "Agotado" : m.familia || "Sin familia",
+                    m.familia || "Completar familia",
+                    ...(m.activo === false ? ["Agotado"] : []),
                     ...s.bottles
                       .filter((b) => b.ref === m.id)
                       .map((b) => fmt(b.d) + " %"),
@@ -149,8 +167,21 @@ export function Dilution({
     </>
   );
 }
+async function resizePhoto(file: File) {
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(1, 640 / Math.max(bitmap.width, bitmap.height));
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const data = canvas.toDataURL("image/jpeg", 0.78);
+  if (data.length >= 300000) throw Error();
+  return data;
+}
 export function MaterialPage({ id }: { id: string }) {
-  const m = mats().find((x) => x.id === id),
+  const [busy, Busy] = useState(false),
+    m = mats().find((x) => x.id === id),
     [draft, D] = useState<Material | undefined>(
       id === "nuevo" ? blank("") : undefined,
     ),
@@ -172,6 +203,47 @@ export function MaterialPage({ id }: { id: string }) {
     return (
       <>
         <h1>{m ? "Editar ficha" : "Nuevo material"}</h1>
+        {photo(x.id, x) && (
+          <img className="cover" src={photo(x.id, x)} alt="" />
+        )}
+        <label>
+          Foto propia
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              Busy(true);
+              try {
+                const foto = await resizePhoto(file);
+                D((prev) => prev && { ...prev, foto });
+              } catch {
+                toast(
+                  "No se pudo abrir la foto. Prueba con un JPG o PNG más pequeño.",
+                );
+              } finally {
+                Busy(false);
+              }
+            }}
+          />
+        </label>
+        {x.foto && (
+          <button onClick={() => change({ foto: undefined })}>
+            Quitar foto propia
+          </button>
+        )}
+        <datalist id="familias">
+          {[
+            ...new Set(
+              mats()
+                .map((m) => m.familia)
+                .filter(Boolean),
+            ),
+          ].map((f) => (
+            <option key={f} value={f} />
+          ))}
+        </datalist>
         {Object.entries({
           nombre: "Nombre",
           familia: "Familia",
@@ -181,6 +253,7 @@ export function MaterialPage({ id }: { id: string }) {
           <label key={k}>
             {t}
             <input
+              list={k === "familia" ? "familias" : undefined}
               value={String(x[k as keyof Material] ?? "")}
               onChange={(e) => change({ [k]: e.target.value })}
             />
@@ -191,6 +264,7 @@ export function MaterialPage({ id }: { id: string }) {
             "salida",
             "salida-corazón",
             "salida-fondo",
+            "corazón-fondo",
             "corazón",
             "fondo",
           ],
@@ -235,7 +309,7 @@ export function MaterialPage({ id }: { id: string }) {
         {bad && <p>La dosis mínima supera la máxima.</p>}
         <button
           className="primary"
-          disabled={!x.nombre.trim() || bad}
+          disabled={!x.nombre.trim() || bad || busy}
           onClick={() => {
             update(x);
             D(undefined);
@@ -256,13 +330,12 @@ export function MaterialPage({ id }: { id: string }) {
   return (
     <>
       <a href="#/inventario">‹ Inventario</a>
-      {photo(id) && <img className="cover" src={photo(id)} alt="" />}
+      {photo(id, m) && <img className="cover" src={photo(id, m)} alt="" />}
       <h1>{m.nombre}</h1>
-      <p>
-        {[m.familia, m.nivel, m.tipo, m.forma]
-          .map((x) => x || "sin dato")
-          .join(" · ")}
-      </p>
+      <p>{[m.familia, m.nivel, m.tipo, m.forma].filter(Boolean).join(" · ")}</p>
+      {(!m.familia || !photo(id, m)) && (
+        <button onClick={() => D(m)}>Completar foto y familia</button>
+      )}
       <p>{m.olor || "Olor sin dato"}</p>
       <label className="tick">
         <input

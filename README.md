@@ -1,8 +1,8 @@
 # Sillage
 
-[Abrir Sillage](https://sillage-estudio-gs.garbanzo.chatgpt.site/)
+[Abrir Sillage](https://garbanzo96.github.io/sillage/)
 
-Laboratorio personal de perfumería. La app está alojada en Sites con acceso privado. El código y las pruebas se guardan en este repositorio.
+Laboratorio personal de perfumería. Se puede usar directamente desde GitHub Pages, sin cuenta. Las mezclas, fotos propias y notas se guardan en tu navegador. Las imágenes de referencia ilustran el perfil olfativo de cada material.
 
 ## Preparar una primera mezcla
 

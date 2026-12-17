@@ -9,7 +9,7 @@ try {
       viewport: { width, height: 850 },
       colorScheme: width === 390 ? "dark" : "light",
     });
-    page.setDefaultTimeout(3500);
+    page.setDefaultTimeout(process.env.SILLAGE_URL ? 15000 : 5000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -40,6 +40,38 @@ try {
       await loc(text).waitFor();
     };
     try {
+      await page.goto(url + "#/inventario");
+      await page.getByRole("combobox", { name: "Familia olfativa" }).waitFor();
+      const rows = page.locator("main .row");
+      assert.equal(await rows.count(), 29);
+      const images = await rows.locator("img").evaluateAll(async (imgs) =>
+        Promise.all(
+          imgs.map(async (img) => {
+            await img.decode();
+            return img.naturalWidth > 0 && img.src.endsWith(".webp");
+          }),
+        ),
+      );
+      assert.equal(images.filter(Boolean).length, 29);
+      assert.equal(
+        await rows.filter({ hasText: /Sin familia|Completar familia/ }).count(),
+        0,
+      );
+      await page
+        .getByRole("combobox", { name: "Familia olfativa" })
+        .selectOption("frutal");
+      await tap("Aldehído C-16");
+      await loc("Preparar dilución").waitFor();
+      await page.getByLabel("Lo tengo disponible").uncheck();
+      await page.goto(url + "#/inventario");
+      await page.getByRole("combobox", { name: "Familia olfativa" }).waitFor();
+      assert.equal(
+        await rows.filter({ hasText: "frutal · Agotado" }).count(),
+        1,
+      );
+      await tap("Aldehído C-16");
+      await page.getByLabel("Lo tengo disponible").check();
+      await shot("foto");
       await visit("", "Mi laboratorio");
       await shot("home");
       await tap("Té de jazmín");

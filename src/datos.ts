@@ -58,15 +58,31 @@ export const blank = (nombre: string, id = uid() as string): Material => ({
   ifra_fuente: null,
   cuidados: [],
 });
+const catalog = new Map(seed.materiales.map((m) => [m.id, m]));
+const previous = (m: Material) =>
+  old.find((x) => x.name.toLowerCase() === m.nombre.trim().toLowerCase());
+function enrich(m: Material): Material {
+  const base = catalog.get(m.id);
+  const legacy = base ? undefined : previous(m);
+  return {
+    ...m,
+    familia: m.familia.trim() || base?.familia || legacy?.family || "",
+    nivel: m.nivel || base?.nivel || legacy?.level || "",
+  };
+}
 export const materials = (s: Data) => [
   ...new Map(
-    [...seed.materiales.map((x) => ({ ...x, semilla: true })), ...s.edits].map(
-      (x) => [x.id, x as Material],
-    ),
+    [
+      ...seed.materiales.map((x) => ({ ...x, semilla: true })),
+      ...s.edits.map(enrich),
+    ].map((x) => [x.id, x as Material]),
   ).values(),
 ];
-export const photo = (id: string) =>
-  old.some((x) => x.id === id) ? "./" + id + ".webp" : undefined;
+export function photo(id: string, m?: Material) {
+  if (m?.foto) return m.foto;
+  const img = catalog.has(id) ? id : m && previous(m)?.image;
+  return img ? "./" + img + ".webp" : undefined;
+}
 type LegacyMix = {
   kind: string;
   mass: number;
@@ -214,6 +230,10 @@ export function restore(raw: string, current: Data) {
         m.nota ?? "",
         m.ifra_fuente ?? "",
       ].every(str) &&
+        (m.foto === undefined ||
+          (typeof m.foto === "string" &&
+            m.foto.length < 300000 &&
+            /^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(m.foto))) &&
         Array.isArray(m.cuidados) &&
         m.cuidados.every(str) &&
         [m.dosis_min, m.dosis_max, m.dilucion_trabajo, m.ifra_cat4].every(

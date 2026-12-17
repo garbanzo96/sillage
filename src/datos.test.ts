@@ -64,3 +64,49 @@ it("todas las fórmulas usan solo los 29 materiales de la guía", () => {
     for (const l of flatten(parts(r)))
       expect(seed.materiales.some((m) => m.id === l.ref)).toBe(true);
 });
+
+import { existsSync } from "node:fs";
+import { photo, blank } from "./datos";
+import old from "./anterior.json";
+it("incluye la foto y la familia de las 29 materias, incluso si se agotan", () => {
+  const s = initial();
+  s.edits = seed.materiales.map((m) => ({ ...m, activo: false, familia: "" }));
+  const all = materials(s);
+  expect(all).toHaveLength(29);
+  const photos = new Set();
+  for (const m of all) {
+    expect(m.familia).toBeTruthy();
+    expect(m.activo).toBe(false);
+    const path = photo(m.id, m);
+    expect(path).toBeTruthy();
+    expect(existsSync("public/" + path)).toBe(true);
+    photos.add(path);
+  }
+  expect(photos.size).toBe(29);
+});
+it("restaura las imágenes y familias de las fichas antiguas sin alterar notas propias", () => {
+  const s = initial();
+  s.edits = old.map((x) => ({ ...blank(x.name), nota: "propia" }));
+  const result = materials(s).slice(29);
+  expect(result).toHaveLength(50);
+  for (const m of result) {
+    expect(m.familia).toBeTruthy();
+    expect(m.nota).toBe("propia");
+    expect(existsSync("public/" + photo(m.id, m))).toBe(true);
+  }
+});
+it("conserva ajustes de familia y rechaza imágenes remotas en respaldos", () => {
+  const s = initial();
+  s.edits = [
+    {
+      ...seed.materiales[0],
+      familia: "A mi gusto",
+      foto: "data:image/jpeg;base64,AA==",
+    },
+  ];
+  const m = materials(restore(JSON.stringify(s), initial()))[0];
+  expect(m.familia).toBe("A mi gusto");
+  expect(photo(m.id, m)).toBe(s.edits[0].foto);
+  s.edits[0].foto = "https://example.org/img";
+  expect(() => restore(JSON.stringify(s), initial())).toThrow();
+});

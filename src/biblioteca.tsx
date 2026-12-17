@@ -134,7 +134,7 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
                           "naranja_dulce",
                           "incienso",
                         ].includes(l.ref),
-                      )?.ref || parts(r)[0].ref
+                      )?.ref || flatten(parts(r))[0].ref
                     }
                   />
                 }
@@ -328,7 +328,7 @@ export function Picker({
           n: m.nombre,
           d:
             (m.activo === false ? "Agotado · " : "") +
-            m.familia +
+            (m.familia || "Familia pendiente") +
             " · " +
             m.olor,
         }))
@@ -354,6 +354,7 @@ export function Picker({
         {list.map((o) => (
           <Row
             key={o.id}
+            icon={tab === "Materiales" ? <Picture id={o.id} /> : undefined}
             title={o.n}
             desc={o.d}
             action={() => pick(line(o.id))}

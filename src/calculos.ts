@@ -11,6 +11,7 @@ export type Material = Omit<
   nota?: string;
   activo?: boolean;
   semilla?: boolean;
+  foto?: string;
 };
 export type Line = {
   ref: string;
