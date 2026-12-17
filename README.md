@@ -36,4 +36,6 @@ Con Chrome instalado, ejecuta `node prueba.mjs` después de compilar. Usa perfil
 
 ## Despliegue
 
-El sitio privado usa los archivos de `dist/` generados por Vite. Para actualizarlo, compila y publica esa carpeta en el proyecto de Sites existente, conservando su acceso privado. GitHub Actions ejecuta las pruebas y la compilación en cada cambio a main. El despliegue alternativo a GitHub Pages queda desactivado por privacidad. Para habilitarlo si se decide publicar el catálogo, configura Pages con GitHub Actions y define la variable de repositorio `PUBLICAR_PAGES` en `true`. Un dominio distinto tiene su propio almacenamiento local.
+GitHub Actions ejecuta las pruebas y la compilación al actualizar main. Cuando el repositorio es público, el mismo flujo despliega la carpeta `dist/` en GitHub Pages. Selecciona GitHub Actions como origen en Settings → Pages antes del primer despliegue. También puedes lanzar el flujo desde Actions.
+
+El sitio anterior de Sites conserva su acceso privado. Como cada dominio guarda sus datos por separado, usa el respaldo JSON de Ajustes para traer tus fórmulas desde la instalación anterior.

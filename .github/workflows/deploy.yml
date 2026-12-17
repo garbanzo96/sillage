@@ -1,4 +1,4 @@
-name: Probar Sillage
+name: Probar y publicar Sillage
 on:
   push:
     branches: [main]
@@ -17,12 +17,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - if: vars.PUBLICAR_PAGES == 'true'
+      - if: github.event.repository.private == false
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   publicar:
-    if: vars.PUBLICAR_PAGES == 'true' && github.ref == 'refs/heads/main'
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     needs: verificar
     runs-on: ubuntu-latest
     permissions:
