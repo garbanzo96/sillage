@@ -1,0 +1,3706 @@
+{
+  "version": 1,
+  "descripcion": "Semilla de datos para la app de perfumería de Gabriel. Fuente de verdad del conocimiento: no inventar fórmulas fuera de este archivo.",
+  "convenciones": {
+    "partes": "Todas las fórmulas están en partes por peso de material PURO.",
+    "dosis": "Rango habitual en % de material puro dentro del concentrado.",
+    "dilucion_trabajo": "% recomendado para la dilución de trabajo (en alcohol perfumista o DPG).",
+    "ifra_cat4": "% máximo en el perfume terminado (categoría 4, perfumería fina). Solo se informa cuando hay fuente; si es null, revisar la ficha del proveedor.",
+    "final": "% en el perfume final = % en el concentrado × concentración / 100."
+  },
+  "proporciones_serie_carles": [
+    [
+      9,
+      1
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      1,
+      9
+    ]
+  ],
+  "concentraciones": {
+    "EdC": [
+      2,
+      5
+    ],
+    "EDT": [
+      5,
+      15
+    ],
+    "EDP": [
+      15,
+      20
+    ],
+    "Extrait": [
+      20,
+      30
+    ]
+  },
+  "tiempos_evaluacion": [
+    "0 min",
+    "15 min",
+    "1 h",
+    "6 h",
+    "24 h",
+    "48 h"
+  ],
+  "descriptores": [
+    "cítrico",
+    "floral",
+    "verde",
+    "frutal",
+    "dulce",
+    "empolvado",
+    "amaderado",
+    "ahumado",
+    "resinoso",
+    "ámbar",
+    "almizclado",
+    "limpio",
+    "jabonoso",
+    "marino",
+    "especiado",
+    "herbal",
+    "terroso",
+    "animal",
+    "cremoso",
+    "metálico",
+    "medicinal",
+    "sintético",
+    "plano",
+    "difusivo"
+  ],
+  "materiales": [
+    {
+      "id": "bergamota_fcf",
+      "nombre": "Bergamota FCF (aceite esencial)",
+      "tipo": "natural",
+      "familia": "cítrico",
+      "nivel": "salida",
+      "olor": "Cítrico floral, té Earl Grey, levemente amargo.",
+      "dosis_min": 5,
+      "dosis_max": 35,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Se oxida: guárdala en frío y a oscuras.",
+        "La versión FCF no tiene bergapteno, así que no mancha la piel con el sol.",
+        "Sobre 25% solo en colonias."
+      ]
+    },
+    {
+      "id": "limon",
+      "nombre": "Limón (aceite esencial)",
+      "tipo": "natural",
+      "familia": "cítrico",
+      "nivel": "salida",
+      "olor": "Cítrico ácido, cáscara, brillante. Dura muy poco.",
+      "dosis_min": 2,
+      "dosis_max": 15,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": 2,
+      "ifra_fuente": "IFRA, fototoxicidad; aplica al limón prensado en frío, no al destilado",
+      "cuidados": [
+        "Se oxida rápido: compra poco y guárdalo en frío."
+      ]
+    },
+    {
+      "id": "naranja_dulce",
+      "nombre": "Naranja dulce (aceite esencial)",
+      "tipo": "natural",
+      "familia": "cítrico",
+      "nivel": "salida",
+      "olor": "Naranja jugosa y dulce, de jugo recién exprimido.",
+      "dosis_min": 3,
+      "dosis_max": 20,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Se oxida rápido.",
+        "A diferencia de la naranja amarga, no es fototóxica."
+      ]
+    },
+    {
+      "id": "dhm",
+      "nombre": "Dihydromyrcenol (DHM)",
+      "tipo": "molécula",
+      "familia": "cítrico",
+      "nivel": "salida",
+      "olor": "Cítrico metálico, lavanda, limpio; el fresco de los masculinos de los 90.",
+      "dosis_min": 2,
+      "dosis_max": 15,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "En florales dulces o ámbares pesados huele a detergente."
+      ]
+    },
+    {
+      "id": "lavanda",
+      "nombre": "Lavanda angustifolia (aceite esencial)",
+      "tipo": "natural",
+      "familia": "aromático",
+      "nivel": "salida",
+      "olor": "Lavanda floral y herbácea, con menos alcanfor que el lavandín.",
+      "dosis_min": 2,
+      "dosis_max": 30,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Se oxida con el tiempo: guárdala en frío.",
+        "Sobre 20% solo en fougères y perfumes centrados en lavanda."
+      ]
+    },
+    {
+      "id": "cardamomo",
+      "nombre": "Cardamomo (aceite esencial)",
+      "tipo": "natural",
+      "familia": "especiado",
+      "nivel": "salida",
+      "olor": "Especia fresca, alcanforada, eucalipto, algo cítrica.",
+      "dosis_min": 0.5,
+      "dosis_max": 5,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Sobre 5% domina todo y se vuelve medicinal."
+      ]
+    },
+    {
+      "id": "incienso",
+      "nombre": "Incienso de Somalia (olíbano, aceite esencial)",
+      "tipo": "natural",
+      "familia": "resinoso",
+      "nivel": "salida-fondo",
+      "olor": "Resina fresca, pimienta, cáscara de limón, iglesia.",
+      "dosis_min": 1,
+      "dosis_max": 12,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "La salida es fresca y pimentada; el fondo queda resinoso."
+      ]
+    },
+    {
+      "id": "calone",
+      "nombre": "Calone (cristales)",
+      "tipo": "molécula",
+      "familia": "marino",
+      "nivel": "salida-corazón",
+      "olor": "Sandía, brisa marina, ozono.",
+      "dosis_min": 0.01,
+      "dosis_max": 0.5,
+      "dilucion_trabajo": 1,
+      "forma": "sólido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Extremadamente potente: trabájala al 1%.",
+        "Choca con vainillas y ámbares pesados.",
+        "En exceso huele a melón podrido."
+      ]
+    },
+    {
+      "id": "hedione",
+      "nombre": "Hedione",
+      "tipo": "molécula",
+      "familia": "floral",
+      "nivel": "corazón",
+      "olor": "Jazmín transparente y aireado, con un toque cítrico de té.",
+      "dosis_min": 5,
+      "dosis_max": 30,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": 25,
+      "ifra_fuente": "Ficha Cooltiva, 51.ª Enmienda IFRA",
+      "cuidados": [
+        "En exceso aplana la mezcla."
+      ]
+    },
+    {
+      "id": "pea",
+      "nombre": "Alcohol feniletílico (PEA)",
+      "tipo": "molécula",
+      "familia": "floral",
+      "nivel": "corazón",
+      "olor": "Rosa suave, miel, pan.",
+      "dosis_min": 2,
+      "dosis_max": 20,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Solo es débil: necesita los otros materiales de rosa."
+      ]
+    },
+    {
+      "id": "citronellol",
+      "nombre": "Citronellol",
+      "tipo": "molécula",
+      "familia": "floral",
+      "nivel": "corazón",
+      "olor": "Rosa fresca, cítrica, jabonosa.",
+      "dosis_min": 2,
+      "dosis_max": 15,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": 12,
+      "ifra_fuente": "Ficha Cooltiva, 51.ª Enmienda IFRA",
+      "cuidados": [
+        "Alérgeno declarable."
+      ]
+    },
+    {
+      "id": "geranio",
+      "nombre": "Geranio (aceite esencial)",
+      "tipo": "natural",
+      "familia": "floral",
+      "nivel": "corazón",
+      "olor": "Rosa verde, mentolada, hoja aplastada.",
+      "dosis_min": 1,
+      "dosis_max": 8,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Contiene citronellol y geraniol (alérgenos)."
+      ]
+    },
+    {
+      "id": "rosa_absoluto",
+      "nombre": "Rosa absoluto",
+      "tipo": "natural",
+      "familia": "floral",
+      "nivel": "corazón",
+      "olor": "Rosa profunda, miel, vino, especias.",
+      "dosis_min": 0.1,
+      "dosis_max": 2,
+      "dilucion_trabajo": 10,
+      "forma": "viscoso",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Caro y potente: trabájalo al 10% y úsalo para darle vida a una rosa sintética.",
+        "Contiene metil eugenol, restringido por IFRA: revisa la ficha del proveedor."
+      ]
+    },
+    {
+      "id": "metil_ionona_gamma",
+      "nombre": "Metil ionona gamma",
+      "tipo": "molécula",
+      "familia": "floral",
+      "nivel": "corazón",
+      "olor": "Violeta, iris, empolvado, algo amaderado.",
+      "dosis_min": 2,
+      "dosis_max": 15,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "En frescos deportivos empolva y opaca."
+      ]
+    },
+    {
+      "id": "aldehido_c16",
+      "nombre": "Aldehído C-16 (frutilla)",
+      "tipo": "molécula",
+      "familia": "frutal",
+      "nivel": "corazón",
+      "olor": "Frutilla dulce, caramelo de frutilla. Pese al nombre no es un aldehído.",
+      "dosis_min": 0.1,
+      "dosis_max": 3,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "En exceso huele a dulce artificial."
+      ]
+    },
+    {
+      "id": "iso_e_super",
+      "nombre": "Iso E Super",
+      "tipo": "molécula",
+      "familia": "amaderado",
+      "nivel": "fondo",
+      "olor": "Madera aterciopelada, cedro, ámbar suave.",
+      "dosis_min": 5,
+      "dosis_max": 30,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": 20,
+      "ifra_fuente": "Fraterworks, IFRA 51",
+      "cuidados": [
+        "Hay mucha gente que casi no lo huele."
+      ]
+    },
+    {
+      "id": "fixamber",
+      "nombre": "Fixamber",
+      "tipo": "molécula",
+      "familia": "amaderado",
+      "nivel": "fondo",
+      "olor": "Madera seca, ámbar, especias, tabaco seco, heno.",
+      "dosis_min": 1,
+      "dosis_max": 10,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Muy tenaz: dura semanas en la tira."
+      ]
+    },
+    {
+      "id": "ebanol",
+      "nombre": "Ebanol",
+      "tipo": "molécula",
+      "familia": "amaderado",
+      "nivel": "fondo",
+      "olor": "Sándalo potente, cremoso, lácteo.",
+      "dosis_min": 0.1,
+      "dosis_max": 1,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Muy potente: para oler solo, usa una dilución al 1%."
+      ]
+    },
+    {
+      "id": "sandalo",
+      "nombre": "Sándalo (aceite)",
+      "tipo": "natural",
+      "familia": "amaderado",
+      "nivel": "fondo",
+      "olor": "Madera cremosa, láctea, suave.",
+      "dosis_min": 2,
+      "dosis_max": 15,
+      "dilucion_trabajo": 10,
+      "forma": "viscoso",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Confirma si es aceite esencial o fragrance oil: cambia la potencia y lo que contiene."
+      ]
+    },
+    {
+      "id": "vetiver",
+      "nombre": "Vetiver (aceite esencial)",
+      "tipo": "natural",
+      "familia": "amaderado",
+      "nivel": "fondo",
+      "olor": "Raíz, tierra, ahumado, pomelo seco.",
+      "dosis_min": 1,
+      "dosis_max": 8,
+      "dilucion_trabajo": 10,
+      "forma": "viscoso",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "En exceso le da un ahumado a todo."
+      ]
+    },
+    {
+      "id": "pachuli",
+      "nombre": "Pachulí (aceite esencial)",
+      "tipo": "natural",
+      "familia": "amaderado",
+      "nivel": "fondo",
+      "olor": "Tierra húmeda, madera oscura, cacao.",
+      "dosis_min": 1,
+      "dosis_max": 10,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "En frescos y acuáticos huele a humedad."
+      ]
+    },
+    {
+      "id": "veramoss",
+      "nombre": "Veramoss (musgo de roble sintético)",
+      "tipo": "molécula",
+      "familia": "musgo",
+      "nivel": "fondo",
+      "olor": "Musgo de roble, tierra húmeda, tinta.",
+      "dosis_min": 0.2,
+      "dosis_max": 3,
+      "dilucion_trabajo": 10,
+      "forma": "sólido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Si te pasas de dosis huele a tinta."
+      ]
+    },
+    {
+      "id": "labdano",
+      "nombre": "Labdano clear absolute",
+      "tipo": "natural",
+      "familia": "ámbar",
+      "nivel": "fondo",
+      "olor": "Ámbar resinoso, cuero, animal, dulce.",
+      "dosis_min": 1,
+      "dosis_max": 12,
+      "dilucion_trabajo": 10,
+      "forma": "viscoso",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Oscurece el color.",
+        "En frescos pesa demasiado."
+      ]
+    },
+    {
+      "id": "benjui",
+      "nombre": "Benjuí (resinoide)",
+      "tipo": "natural",
+      "familia": "ámbar",
+      "nivel": "fondo",
+      "olor": "Bálsamo vainillado, resina dulce.",
+      "dosis_min": 2,
+      "dosis_max": 12,
+      "dilucion_trabajo": 10,
+      "forma": "viscoso",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Muy viscoso; suele venir diluido en BB o DPG: anota en qué viene.",
+        "Revisa si es de Siam (más vainillado) o de Sumatra (más balsámico)."
+      ]
+    },
+    {
+      "id": "vainillina",
+      "nombre": "Vainillina",
+      "tipo": "molécula",
+      "familia": "gourmand",
+      "nivel": "fondo",
+      "olor": "Vainilla dulce.",
+      "dosis_min": 0.5,
+      "dosis_max": 10,
+      "dilucion_trabajo": 10,
+      "forma": "sólido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Oscurece el perfume con el tiempo.",
+        "Sobre 6% del concentrado necesita un cosolvente para disolverse."
+      ]
+    },
+    {
+      "id": "etil_maltol",
+      "nombre": "Etil maltol",
+      "tipo": "molécula",
+      "familia": "gourmand",
+      "nivel": "fondo",
+      "olor": "Caramelo, algodón de azúcar, frutilla cocida.",
+      "dosis_min": 0.05,
+      "dosis_max": 1.5,
+      "dilucion_trabajo": 10,
+      "forma": "sólido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Disuélvelo en alcohol tibio; si cristaliza, baja la dilución al 5%.",
+        "Con hierro se pone rojo: usa vidrio y pipetas plásticas.",
+        "En exceso empalaga."
+      ]
+    },
+    {
+      "id": "ethylene_brassylate",
+      "nombre": "Ethylene brassylate",
+      "tipo": "molécula",
+      "familia": "almizcle",
+      "nivel": "fondo",
+      "olor": "Almizcle dulce, empolvado, limpio.",
+      "dosis_min": 2,
+      "dosis_max": 10,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Olfativo sugiere no pasar de 10% del concentrado."
+      ]
+    },
+    {
+      "id": "galaxolide",
+      "nombre": "Galaxolide",
+      "tipo": "molécula",
+      "familia": "almizcle",
+      "nivel": "fondo",
+      "olor": "Ropa limpia, almizcle floral.",
+      "dosis_min": 2.5,
+      "dosis_max": 15,
+      "dilucion_trabajo": 50,
+      "forma": "viscoso",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Las dosis son de Galaxolide puro. Si lo compraste al 50% en IPM, regístralo así y la app duplica el peso.",
+        "Al 100% es casi sólido: dilúyelo al 50% (IPM, DEP o alcohol) con calor suave.",
+        "Con mucho DHM huele a suavizante de ropa."
+      ]
+    },
+    {
+      "id": "ambrettolide",
+      "nombre": "Ambrettolide (Givaudan)",
+      "tipo": "molécula",
+      "familia": "almizcle",
+      "nivel": "fondo",
+      "olor": "Almizcle cálido, semilla de ambreta, pera, polvo suave.",
+      "dosis_min": 0.5,
+      "dosis_max": 5,
+      "dilucion_trabajo": 10,
+      "forma": "líquido",
+      "ifra_cat4": null,
+      "ifra_fuente": null,
+      "cuidados": [
+        "Caro y muy tenaz: unas pocas partes bastan."
+      ]
+    }
+  ],
+  "acordes": [
+    {
+      "id": "A01",
+      "nivel": 1,
+      "nombre": "Té de jazmín",
+      "familia": "floral fresco",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 7
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 3
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "bergamota_fcf"
+      ],
+      "olor": "Jazmín aireado con té cítrico. El corazón de muchas colonias modernas.",
+      "uso": "Salida y corazón de frescos y florales."
+    },
+    {
+      "id": "A02",
+      "nivel": 1,
+      "nombre": "Rosa básica",
+      "familia": "floral",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 5
+        },
+        {
+          "material": "citronellol",
+          "partes": 3
+        },
+        {
+          "material": "geranio",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "citronellol"
+      ],
+      "olor": "Rosa fresca y verde.",
+      "uso": "Base de cualquier rosa; súmale rosa absoluto para darle profundidad."
+    },
+    {
+      "id": "A03",
+      "nivel": 1,
+      "nombre": "Rosa con alma",
+      "familia": "floral",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 5
+        },
+        {
+          "material": "citronellol",
+          "partes": 3
+        },
+        {
+          "material": "geranio",
+          "partes": 2
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "rosa_absoluto"
+      ],
+      "olor": "La rosa básica con la miel y el vino del absoluto. Compárala con A02 en tiras paralelas.",
+      "uso": "Ejercicio de cuánto aporta un natural sobre una reconstrucción."
+    },
+    {
+      "id": "A04",
+      "nivel": 1,
+      "nombre": "Violeta empolvada",
+      "familia": "floral empolvado",
+      "componentes": [
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 6
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "metil_ionona_gamma",
+        "iso_e_super"
+      ],
+      "olor": "Violeta e iris sobre madera suave y almizcle.",
+      "uso": "Florales empolvados, cosméticos, lápiz labial."
+    },
+    {
+      "id": "A05",
+      "nivel": 1,
+      "nombre": "Piel tibia",
+      "familia": "almizclado",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 6
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "iso_e_super",
+        "ambrettolide"
+      ],
+      "olor": "Piel limpia y tibia, difusa.",
+      "uso": "Fondo de casi cualquier perfume o skin scent solo."
+    },
+    {
+      "id": "A06",
+      "nivel": 1,
+      "nombre": "Ámbar clásico",
+      "familia": "ámbar",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 3
+        },
+        {
+          "material": "benjui",
+          "partes": 3
+        },
+        {
+          "material": "vainillina",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "vainillina"
+      ],
+      "olor": "Ámbar resinoso, dulce y cálido.",
+      "uso": "Orientales, gourmands, para darle calor a otras mezclas."
+    },
+    {
+      "id": "A07",
+      "nivel": 1,
+      "nombre": "Caramelo",
+      "familia": "gourmand",
+      "componentes": [
+        {
+          "material": "vainillina",
+          "partes": 4
+        },
+        {
+          "material": "benjui",
+          "partes": 3
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "vainillina",
+        "etil_maltol"
+      ],
+      "olor": "Caramelo de vainilla, azúcar quemada.",
+      "uso": "Gourmands. Sube el etil maltol de a poco: empalaga rápido."
+    },
+    {
+      "id": "A08",
+      "nivel": 1,
+      "nombre": "Frutilla con crema",
+      "familia": "gourmand frutal",
+      "componentes": [
+        {
+          "material": "ethylene_brassylate",
+          "partes": 4
+        },
+        {
+          "material": "vainillina",
+          "partes": 2
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 1
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "aldehido_c16",
+        "vainillina"
+      ],
+      "olor": "Frutilla con crema y algo de algodón de azúcar.",
+      "uso": "Gourmands frutales."
+    },
+    {
+      "id": "A09",
+      "nivel": 1,
+      "nombre": "Brisa marina",
+      "familia": "acuático",
+      "componentes": [
+        {
+          "material": "dhm",
+          "partes": 5
+        },
+        {
+          "material": "hedione",
+          "partes": 5
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "dhm",
+        "hedione"
+      ],
+      "olor": "Aire de mar, sandía tenue, limpio.",
+      "uso": "Acuáticos y deportivos. La Calone va como traza."
+    },
+    {
+      "id": "A10",
+      "nivel": 1,
+      "nombre": "Cítrico jugoso",
+      "familia": "cítrico",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 5
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 3
+        },
+        {
+          "material": "limon",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "naranja_dulce",
+        "bergamota_fcf"
+      ],
+      "olor": "Jugo de cítricos mezclados.",
+      "uso": "Salida de colonias y frescos."
+    },
+    {
+      "id": "A11",
+      "nivel": 1,
+      "nombre": "Lavanda vainilla",
+      "familia": "oriental aromático",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 4
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "vainillina"
+      ],
+      "olor": "Lavanda suavizada por vainilla y ámbar.",
+      "uso": "Orientales aromáticos y fougères dulces."
+    },
+    {
+      "id": "A12",
+      "nivel": 1,
+      "nombre": "Fougère sin cumarina",
+      "familia": "fougère",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 4
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        },
+        {
+          "material": "geranio",
+          "partes": 1
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "fixamber"
+      ],
+      "olor": "Lavanda, heno seco y musgo. El Fixamber reemplaza a la cumarina que no tienes.",
+      "uso": "Fougères y barberías."
+    },
+    {
+      "id": "A13",
+      "nivel": 1,
+      "nombre": "Esqueleto de chipre",
+      "familia": "chipre",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 6
+        },
+        {
+          "material": "pachuli",
+          "partes": 3
+        },
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "veramoss",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "bergamota_fcf",
+        "pachuli"
+      ],
+      "olor": "Contraste entre cítrico brillante y musgo oscuro.",
+      "uso": "Chipres. Súmale una rosa para un chipre floral."
+    },
+    {
+      "id": "A14",
+      "nivel": 1,
+      "nombre": "Incienso de iglesia",
+      "familia": "resinoso",
+      "componentes": [
+        {
+          "material": "incienso",
+          "partes": 5
+        },
+        {
+          "material": "benjui",
+          "partes": 3
+        },
+        {
+          "material": "labdano",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "incienso",
+        "benjui"
+      ],
+      "olor": "Iglesia antigua, resinas quemadas, dulzor balsámico.",
+      "uso": "Resinosos, amaderados oscuros."
+    },
+    {
+      "id": "A15",
+      "nivel": 1,
+      "nombre": "Té especiado",
+      "familia": "aromático especiado",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 6
+        },
+        {
+          "material": "cardamomo",
+          "partes": 2
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "cardamomo"
+      ],
+      "olor": "Té con cardamomo, fresco y luminoso.",
+      "uso": "Salida especiada de frescos y amaderados."
+    },
+    {
+      "id": "A16",
+      "nivel": 1,
+      "nombre": "Vetiver fresco",
+      "familia": "amaderado fresco",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 5
+        },
+        {
+          "material": "vetiver",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "bergamota_fcf",
+        "vetiver"
+      ],
+      "olor": "Raíz limpia con cítrico; masculino clásico.",
+      "uso": "Amaderados frescos."
+    },
+    {
+      "id": "A17",
+      "nivel": 1,
+      "nombre": "Sándalo lácteo",
+      "familia": "amaderado cremoso",
+      "componentes": [
+        {
+          "material": "sandalo",
+          "partes": 5
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.5
+        },
+        {
+          "material": "ebanol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "sandalo",
+        "vainillina"
+      ],
+      "olor": "Madera cremosa, leche tibia.",
+      "uso": "Orientales cremosos, florales blancos."
+    },
+    {
+      "id": "A18",
+      "nivel": 1,
+      "nombre": "Almizcle limpio",
+      "familia": "almizclado",
+      "componentes": [
+        {
+          "material": "galaxolide",
+          "partes": 5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "galaxolide",
+        "ethylene_brassylate"
+      ],
+      "olor": "Ropa recién lavada, piel limpia.",
+      "uso": "Fondo limpio; no lo combines con mucho DHM."
+    },
+    {
+      "id": "A19",
+      "nivel": 1,
+      "nombre": "Pachulí chocolate",
+      "familia": "oriental gourmand",
+      "componentes": [
+        {
+          "material": "pachuli",
+          "partes": 3
+        },
+        {
+          "material": "vainillina",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "pachuli",
+        "vainillina"
+      ],
+      "olor": "Cacao oscuro, tierra dulce.",
+      "uso": "Orientales modernos y gourmands oscuros."
+    },
+    {
+      "id": "A20",
+      "nivel": 1,
+      "nombre": "Tabaco dulce",
+      "familia": "ámbar",
+      "componentes": [
+        {
+          "material": "fixamber",
+          "partes": 3
+        },
+        {
+          "material": "benjui",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "fixamber",
+        "benjui"
+      ],
+      "olor": "Hoja de tabaco seca endulzada con bálsamo.",
+      "uso": "Orientales amaderados."
+    },
+    {
+      "id": "A21",
+      "nivel": 1,
+      "nombre": "Rosa frutal",
+      "familia": "floral frutal",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 5
+        },
+        {
+          "material": "hedione",
+          "partes": 2.5
+        },
+        {
+          "material": "citronellol",
+          "partes": 2
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "aldehido_c16"
+      ],
+      "olor": "Rosa con frutilla madura.",
+      "uso": "Florales frutales juveniles."
+    },
+    {
+      "id": "A22",
+      "nivel": 1,
+      "nombre": "Naranja especiada",
+      "familia": "cítrico especiado",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 6
+        },
+        {
+          "material": "cardamomo",
+          "partes": 1
+        },
+        {
+          "material": "incienso",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "naranja_dulce",
+        "cardamomo"
+      ],
+      "olor": "Naranja con especias y resina, navideño.",
+      "uso": "Salida de orientales e inciensos."
+    },
+    {
+      "id": "A23",
+      "nivel": 1,
+      "nombre": "Madera ambarada seca",
+      "familia": "amaderado",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 5
+        },
+        {
+          "material": "fixamber",
+          "partes": 2
+        },
+        {
+          "material": "vetiver",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "iso_e_super",
+        "fixamber"
+      ],
+      "olor": "Madera seca y ambarada, moderna.",
+      "uso": "Fondo de masculinos modernos."
+    },
+    {
+      "id": "A24",
+      "nivel": 1,
+      "nombre": "Lavanda fresca",
+      "familia": "aromático",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 5
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 3
+        },
+        {
+          "material": "dhm",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "dhm"
+      ],
+      "olor": "Lavanda brillante y limpia.",
+      "uso": "Salida de fougères modernas."
+    }
+  ],
+  "bases": [
+    {
+      "id": "B01",
+      "nivel": 2,
+      "nombre": "Base rosa",
+      "familia": "floral",
+      "nucleo": "A02",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 45
+        },
+        {
+          "material": "citronellol",
+          "partes": 25
+        },
+        {
+          "material": "geranio",
+          "partes": 12
+        },
+        {
+          "material": "hedione",
+          "partes": 8
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 2
+        }
+      ],
+      "olor": "Rosa fresca y completa, con la profundidad del absoluto.",
+      "uso_min": 20,
+      "uso_max": 40,
+      "va_en": "florales, chipres, rosa oriental",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B02",
+      "nivel": 2,
+      "nombre": "Base floral aireada (té de jazmín)",
+      "familia": "floral",
+      "nucleo": "A01",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 60
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 10
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 10
+        },
+        {
+          "material": "pea",
+          "partes": 8
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 6
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 4
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 2
+        }
+      ],
+      "olor": "Jazmín transparente, luminoso. Sin indol ni acetato de bencilo no llega a ser un jazmín carnal.",
+      "uso_min": 15,
+      "uso_max": 40,
+      "va_en": "florales, colonias modernas, almizclados",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B03",
+      "nivel": 2,
+      "nombre": "Base ámbar",
+      "familia": "ámbar",
+      "nucleo": "A06",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 30
+        },
+        {
+          "material": "benjui",
+          "partes": 25
+        },
+        {
+          "material": "vainillina",
+          "partes": 20
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 10
+        },
+        {
+          "material": "fixamber",
+          "partes": 8
+        },
+        {
+          "material": "pachuli",
+          "partes": 5
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 2
+        }
+      ],
+      "olor": "Ámbar resinoso, cálido y dulce.",
+      "uso_min": 10,
+      "uso_max": 30,
+      "va_en": "orientales, gourmands, fougères ámbar",
+      "preparacion": "Disuelve la vainillina en un poco de alcohol tibio antes de sumar las resinas.",
+      "fuente": null
+    },
+    {
+      "id": "B04",
+      "nivel": 2,
+      "nombre": "Base gourmand caramelo",
+      "familia": "gourmand",
+      "nucleo": "A07",
+      "componentes": [
+        {
+          "material": "benjui",
+          "partes": 22
+        },
+        {
+          "material": "vainillina",
+          "partes": 18
+        },
+        {
+          "material": "sandalo",
+          "partes": 15
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 15
+        },
+        {
+          "material": "hedione",
+          "partes": 9.5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 8
+        },
+        {
+          "material": "pachuli",
+          "partes": 5
+        },
+        {
+          "material": "labdano",
+          "partes": 5
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 2
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.5
+        }
+      ],
+      "olor": "Caramelo de vainilla sobre madera cremosa.",
+      "uso_min": 20,
+      "uso_max": 40,
+      "va_en": "gourmands, orientales dulces",
+      "preparacion": "Disuelve vainillina y etil maltol en alcohol tibio antes de mezclar.",
+      "fuente": null
+    },
+    {
+      "id": "B05",
+      "nivel": 2,
+      "nombre": "Base fougère",
+      "familia": "fougère",
+      "nucleo": "A12",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 30
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 20
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 15
+        },
+        {
+          "material": "geranio",
+          "partes": 8
+        },
+        {
+          "material": "fixamber",
+          "partes": 8
+        },
+        {
+          "material": "hedione",
+          "partes": 7
+        },
+        {
+          "material": "pachuli",
+          "partes": 5
+        },
+        {
+          "material": "veramoss",
+          "partes": 4
+        },
+        {
+          "material": "vainillina",
+          "partes": 3
+        }
+      ],
+      "olor": "Lavanda, heno seco, musgo y madera: barbería clásica.",
+      "uso_min": 30,
+      "uso_max": 50,
+      "va_en": "masculinos aromáticos, barberías",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B06",
+      "nivel": 2,
+      "nombre": "Base chipre",
+      "familia": "chipre",
+      "nucleo": "A13",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 28
+        },
+        {
+          "material": "pachuli",
+          "partes": 15
+        },
+        {
+          "material": "hedione",
+          "partes": 12
+        },
+        {
+          "material": "labdano",
+          "partes": 10
+        },
+        {
+          "material": "pea",
+          "partes": 8
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 8
+        },
+        {
+          "material": "veramoss",
+          "partes": 5
+        },
+        {
+          "material": "vetiver",
+          "partes": 5
+        },
+        {
+          "material": "citronellol",
+          "partes": 4
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 1
+        }
+      ],
+      "olor": "Cítrico brillante sobre musgo, pachulí y rosa.",
+      "uso_min": 30,
+      "uso_max": 50,
+      "va_en": "chipres florales o amaderados",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B07",
+      "nivel": 2,
+      "nombre": "Base colonia",
+      "familia": "cítrico",
+      "nucleo": "A10",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 35
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 15
+        },
+        {
+          "material": "hedione",
+          "partes": 15
+        },
+        {
+          "material": "limon",
+          "partes": 12
+        },
+        {
+          "material": "lavanda",
+          "partes": 8
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 8
+        },
+        {
+          "material": "dhm",
+          "partes": 5
+        },
+        {
+          "material": "cardamomo",
+          "partes": 2
+        }
+      ],
+      "olor": "Colonia clásica cítrica y aromática.",
+      "uso_min": 20,
+      "uso_max": 100,
+      "va_en": "colonias (sola, al 2–5%) o salida de cualquier perfume",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B08",
+      "nivel": 2,
+      "nombre": "Base acuática",
+      "familia": "acuático",
+      "nucleo": "A09",
+      "componentes": [
+        {
+          "material": "dhm",
+          "partes": 25
+        },
+        {
+          "material": "hedione",
+          "partes": 25
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 18
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 9
+        },
+        {
+          "material": "limon",
+          "partes": 8
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 8
+        },
+        {
+          "material": "lavanda",
+          "partes": 3.7
+        },
+        {
+          "material": "fixamber",
+          "partes": 3
+        },
+        {
+          "material": "calone",
+          "partes": 0.3
+        }
+      ],
+      "olor": "Mar, aire limpio y madera transparente. Sin Galaxolide para que no huela a suavizante.",
+      "uso_min": 10,
+      "uso_max": 40,
+      "va_en": "frescos, deportivos",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B09",
+      "nivel": 2,
+      "nombre": "Base madera seca",
+      "familia": "amaderado",
+      "nucleo": "A23",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 40
+        },
+        {
+          "material": "vetiver",
+          "partes": 12
+        },
+        {
+          "material": "fixamber",
+          "partes": 10
+        },
+        {
+          "material": "sandalo",
+          "partes": 10
+        },
+        {
+          "material": "hedione",
+          "partes": 10
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 10
+        },
+        {
+          "material": "pachuli",
+          "partes": 6
+        },
+        {
+          "material": "cardamomo",
+          "partes": 1.5
+        },
+        {
+          "material": "ebanol",
+          "partes": 0.5
+        }
+      ],
+      "olor": "Madera seca, ambarada y algo ahumada.",
+      "uso_min": 20,
+      "uso_max": 50,
+      "va_en": "fondo de frescos y amaderados",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B10",
+      "nivel": 2,
+      "nombre": "Base sándalo cremoso",
+      "familia": "amaderado cremoso",
+      "nucleo": "A17",
+      "componentes": [
+        {
+          "material": "sandalo",
+          "partes": 30
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 25
+        },
+        {
+          "material": "hedione",
+          "partes": 13
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 10
+        },
+        {
+          "material": "benjui",
+          "partes": 8
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 6
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 4
+        },
+        {
+          "material": "vainillina",
+          "partes": 3
+        },
+        {
+          "material": "ebanol",
+          "partes": 1
+        }
+      ],
+      "olor": "Sándalo lácteo, suave y envolvente.",
+      "uso_min": 15,
+      "uso_max": 40,
+      "va_en": "orientales, florales cremosos, amaderados suaves",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B11",
+      "nivel": 2,
+      "nombre": "Base piel (almizcle limpio)",
+      "familia": "almizclado",
+      "nucleo": "A05",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 35
+        },
+        {
+          "material": "hedione",
+          "partes": 30
+        },
+        {
+          "material": "galaxolide",
+          "partes": 13
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 12
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 5
+        },
+        {
+          "material": "fixamber",
+          "partes": 5
+        }
+      ],
+      "olor": "Piel limpia y tibia.",
+      "uso_min": 10,
+      "uso_max": 30,
+      "va_en": "fondo de casi todo; sola al 15% como skin scent",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B12",
+      "nivel": 2,
+      "nombre": "Base incienso",
+      "familia": "resinoso",
+      "nucleo": "A14",
+      "componentes": [
+        {
+          "material": "incienso",
+          "partes": 25
+        },
+        {
+          "material": "labdano",
+          "partes": 15
+        },
+        {
+          "material": "benjui",
+          "partes": 15
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 15
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 10
+        },
+        {
+          "material": "fixamber",
+          "partes": 7
+        },
+        {
+          "material": "vetiver",
+          "partes": 6
+        },
+        {
+          "material": "pachuli",
+          "partes": 4
+        },
+        {
+          "material": "cardamomo",
+          "partes": 3
+        }
+      ],
+      "olor": "Iglesia, resinas y madera seca.",
+      "uso_min": 20,
+      "uso_max": 45,
+      "va_en": "resinosos, amaderados oscuros",
+      "preparacion": null,
+      "fuente": null
+    },
+    {
+      "id": "B13",
+      "nivel": 2,
+      "nombre": "Acorde Grojsman",
+      "familia": "floral empolvado",
+      "nucleo": "A04",
+      "componentes": [
+        {
+          "material": "galaxolide",
+          "partes": 33.8
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 28.4
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 28.4
+        },
+        {
+          "material": "hedione",
+          "partes": 9.4
+        }
+      ],
+      "olor": "Abrazo floral, almizclado y empolvado.",
+      "uso_min": 20,
+      "uso_max": 40,
+      "va_en": "florales empolvados",
+      "preparacion": null,
+      "fuente": "Original publicado por Fraterworks: Galaxolide 50 428, Iso E Super 180, metil ionona gamma 180, Hedione 60. Aquí convertido a Galaxolide puro y llevado a 100."
+    },
+    {
+      "id": "B14",
+      "nivel": 2,
+      "nombre": "Base frutal (frutilla floral)",
+      "familia": "frutal",
+      "nucleo": "A08",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 33
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 15
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 15
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 10
+        },
+        {
+          "material": "pea",
+          "partes": 10
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 7
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 3.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 3
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 3
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.5
+        }
+      ],
+      "olor": "Frutilla jugosa sobre flores y almizcle.",
+      "uso_min": 15,
+      "uso_max": 40,
+      "va_en": "florales frutales, gourmands",
+      "preparacion": null,
+      "fuente": null
+    }
+  ],
+  "perfumes": [
+    {
+      "id": "P01",
+      "nivel": 3,
+      "nombre": "Fresco amaderado",
+      "tipo": "EDP",
+      "concentracion": 18,
+      "componentes": [
+        {
+          "ref": "B07",
+          "clase": "base",
+          "partes": 30
+        },
+        {
+          "ref": "B09",
+          "clase": "base",
+          "partes": 35
+        },
+        {
+          "ref": "B11",
+          "clase": "base",
+          "partes": 25
+        },
+        {
+          "ref": "B08",
+          "clase": "base",
+          "partes": 10
+        }
+      ],
+      "olor": "Cítrico y aromático al abrir, madera seca y piel al final.",
+      "desglose": [
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 24.55,
+          "pct_final": 4.419
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 18.0,
+          "pct_final": 3.24
+        },
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 10.5,
+          "pct_final": 1.89
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 9.8,
+          "pct_final": 1.764
+        },
+        {
+          "material": "naranja_dulce",
+          "pct_concentrado": 5.3,
+          "pct_final": 0.954
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 5.05,
+          "pct_final": 0.909
+        },
+        {
+          "material": "limon",
+          "pct_concentrado": 4.4,
+          "pct_final": 0.792
+        },
+        {
+          "material": "vetiver",
+          "pct_concentrado": 4.2,
+          "pct_final": 0.756
+        },
+        {
+          "material": "dhm",
+          "pct_concentrado": 4.0,
+          "pct_final": 0.72
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 3.5,
+          "pct_final": 0.63
+        },
+        {
+          "material": "galaxolide",
+          "pct_concentrado": 3.25,
+          "pct_final": 0.585
+        },
+        {
+          "material": "lavanda",
+          "pct_concentrado": 2.77,
+          "pct_final": 0.4986
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 2.1,
+          "pct_final": 0.378
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 1.25,
+          "pct_final": 0.225
+        },
+        {
+          "material": "cardamomo",
+          "pct_concentrado": 1.125,
+          "pct_final": 0.2025
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.175,
+          "pct_final": 0.0315
+        },
+        {
+          "material": "calone",
+          "pct_concentrado": 0.03,
+          "pct_final": 0.0054
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "nivel": 3,
+      "nombre": "Rosa chipre",
+      "tipo": "EDP",
+      "concentracion": 20,
+      "componentes": [
+        {
+          "ref": "B06",
+          "clase": "base",
+          "partes": 40
+        },
+        {
+          "ref": "B01",
+          "clase": "base",
+          "partes": 30
+        },
+        {
+          "ref": "B03",
+          "clase": "base",
+          "partes": 15
+        },
+        {
+          "ref": "B11",
+          "clase": "base",
+          "partes": 15
+        }
+      ],
+      "olor": "Rosa sobre musgo y pachulí, con fondo ambarado.",
+      "desglose": [
+        {
+          "material": "pea",
+          "pct_concentrado": 16.7,
+          "pct_final": 3.34
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 11.7,
+          "pct_final": 2.34
+        },
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 11.2,
+          "pct_final": 2.24
+        },
+        {
+          "material": "citronellol",
+          "pct_concentrado": 9.1,
+          "pct_final": 1.82
+        },
+        {
+          "material": "labdano",
+          "pct_concentrado": 8.5,
+          "pct_final": 1.7
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 8.35,
+          "pct_final": 1.67
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 6.75,
+          "pct_final": 1.35
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 5.9,
+          "pct_final": 1.18
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 3.75,
+          "pct_final": 0.75
+        },
+        {
+          "material": "geranio",
+          "pct_concentrado": 3.6,
+          "pct_final": 0.72
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 3.0,
+          "pct_final": 0.6
+        },
+        {
+          "material": "veramoss",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "vetiver",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 1.95,
+          "pct_final": 0.39
+        },
+        {
+          "material": "galaxolide",
+          "pct_concentrado": 1.95,
+          "pct_final": 0.39
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "pct_concentrado": 1.5,
+          "pct_final": 0.3
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 1.05,
+          "pct_final": 0.21
+        },
+        {
+          "material": "rosa_absoluto",
+          "pct_concentrado": 1.0,
+          "pct_final": 0.2
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "nivel": 3,
+      "nombre": "Fougère ámbar",
+      "tipo": "EDP",
+      "concentracion": 18,
+      "componentes": [
+        {
+          "ref": "B05",
+          "clase": "base",
+          "partes": 45
+        },
+        {
+          "ref": "B03",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "B09",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "bergamota_fcf",
+          "clase": "material",
+          "partes": 15
+        }
+      ],
+      "olor": "Barbería con lavanda y heno que termina en ámbar.",
+      "desglose": [
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 24.0,
+          "pct_final": 4.32
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 16.75,
+          "pct_final": 3.015
+        },
+        {
+          "material": "lavanda",
+          "pct_concentrado": 13.5,
+          "pct_final": 2.43
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 7.2,
+          "pct_final": 1.296
+        },
+        {
+          "material": "labdano",
+          "pct_concentrado": 6.0,
+          "pct_final": 1.08
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 5.35,
+          "pct_final": 0.963
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 5.15,
+          "pct_final": 0.927
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 5.0,
+          "pct_final": 0.9
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 4.45,
+          "pct_final": 0.801
+        },
+        {
+          "material": "geranio",
+          "pct_concentrado": 3.6,
+          "pct_final": 0.648
+        },
+        {
+          "material": "vetiver",
+          "pct_concentrado": 2.4,
+          "pct_final": 0.432
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.36
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.36
+        },
+        {
+          "material": "veramoss",
+          "pct_concentrado": 1.8,
+          "pct_final": 0.324
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 0.4,
+          "pct_final": 0.072
+        },
+        {
+          "material": "cardamomo",
+          "pct_concentrado": 0.3,
+          "pct_final": 0.054
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.1,
+          "pct_final": 0.018
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "nivel": 3,
+      "nombre": "Gourmand frutilla",
+      "tipo": "EDP",
+      "concentracion": 20,
+      "componentes": [
+        {
+          "ref": "B04",
+          "clase": "base",
+          "partes": 40
+        },
+        {
+          "ref": "B14",
+          "clase": "base",
+          "partes": 25
+        },
+        {
+          "ref": "B10",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "B11",
+          "clase": "base",
+          "partes": 15
+        }
+      ],
+      "olor": "Frutilla, caramelo y sándalo cremoso.",
+      "desglose": [
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 20.0,
+          "pct_final": 4.0
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 19.15,
+          "pct_final": 3.83
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 12.0,
+          "pct_final": 2.4
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 10.4,
+          "pct_final": 2.08
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 9.5,
+          "pct_final": 1.9
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 8.55,
+          "pct_final": 1.71
+        },
+        {
+          "material": "naranja_dulce",
+          "pct_concentrado": 3.75,
+          "pct_final": 0.75
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 3.3,
+          "pct_final": 0.66
+        },
+        {
+          "material": "pea",
+          "pct_concentrado": 2.5,
+          "pct_final": 0.5
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "pct_concentrado": 2.075,
+          "pct_final": 0.415
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "labdano",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "galaxolide",
+          "pct_concentrado": 1.95,
+          "pct_final": 0.39
+        },
+        {
+          "material": "aldehido_c16",
+          "pct_concentrado": 0.95,
+          "pct_final": 0.19
+        },
+        {
+          "material": "etil_maltol",
+          "pct_concentrado": 0.925,
+          "pct_final": 0.185
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 0.75,
+          "pct_final": 0.15
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.2,
+          "pct_final": 0.04
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "nivel": 3,
+      "nombre": "Incienso amaderado",
+      "tipo": "EDP",
+      "concentracion": 20,
+      "componentes": [
+        {
+          "ref": "B12",
+          "clase": "base",
+          "partes": 40
+        },
+        {
+          "ref": "B09",
+          "clase": "base",
+          "partes": 25
+        },
+        {
+          "ref": "B07",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "B03",
+          "clase": "base",
+          "partes": 15
+        }
+      ],
+      "olor": "Abre cítrico, sigue con incienso de iglesia y queda en madera seca y ámbar.",
+      "desglose": [
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 17.5,
+          "pct_final": 3.5
+        },
+        {
+          "material": "labdano",
+          "pct_concentrado": 10.5,
+          "pct_final": 2.1
+        },
+        {
+          "material": "incienso",
+          "pct_concentrado": 10.0,
+          "pct_final": 2.0
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 9.75,
+          "pct_final": 1.95
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 8.1,
+          "pct_final": 1.62
+        },
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 7.0,
+          "pct_final": 1.4
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 6.5,
+          "pct_final": 1.3
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 5.5,
+          "pct_final": 1.1
+        },
+        {
+          "material": "vetiver",
+          "pct_concentrado": 5.4,
+          "pct_final": 1.08
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 3.85,
+          "pct_final": 0.77
+        },
+        {
+          "material": "naranja_dulce",
+          "pct_concentrado": 3.0,
+          "pct_final": 0.6
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 3.0,
+          "pct_final": 0.6
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 2.5,
+          "pct_final": 0.5
+        },
+        {
+          "material": "limon",
+          "pct_concentrado": 2.4,
+          "pct_final": 0.48
+        },
+        {
+          "material": "cardamomo",
+          "pct_concentrado": 1.975,
+          "pct_final": 0.395
+        },
+        {
+          "material": "lavanda",
+          "pct_concentrado": 1.6,
+          "pct_final": 0.32
+        },
+        {
+          "material": "dhm",
+          "pct_concentrado": 1.0,
+          "pct_final": 0.2
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 0.3,
+          "pct_final": 0.06
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.125,
+          "pct_final": 0.025
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "nivel": 3,
+      "nombre": "Floral empolvado",
+      "tipo": "EDP",
+      "concentracion": 18,
+      "componentes": [
+        {
+          "ref": "B13",
+          "clase": "base",
+          "partes": 40
+        },
+        {
+          "ref": "B01",
+          "clase": "base",
+          "partes": 25
+        },
+        {
+          "ref": "B02",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "B10",
+          "clase": "base",
+          "partes": 15
+        }
+      ],
+      "olor": "Rosa y violeta empolvadas sobre almizcle y sándalo.",
+      "desglose": [
+        {
+          "material": "hedione",
+          "pct_concentrado": 19.71,
+          "pct_final": 3.5478
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 16.31,
+          "pct_final": 2.9358
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "pct_concentrado": 14.31,
+          "pct_final": 2.5758
+        },
+        {
+          "material": "galaxolide",
+          "pct_concentrado": 13.52,
+          "pct_final": 2.4336
+        },
+        {
+          "material": "pea",
+          "pct_concentrado": 12.85,
+          "pct_final": 2.313
+        },
+        {
+          "material": "citronellol",
+          "pct_concentrado": 6.25,
+          "pct_final": 1.125
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 4.5,
+          "pct_final": 0.81
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 4.25,
+          "pct_final": 0.765
+        },
+        {
+          "material": "geranio",
+          "pct_concentrado": 3.0,
+          "pct_final": 0.54
+        },
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.36
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 1.2,
+          "pct_final": 0.216
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 1.0,
+          "pct_final": 0.18
+        },
+        {
+          "material": "rosa_absoluto",
+          "pct_concentrado": 0.5,
+          "pct_final": 0.09
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 0.45,
+          "pct_final": 0.081
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.15,
+          "pct_final": 0.027
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "nivel": 3,
+      "nombre": "Colonia clásica",
+      "tipo": "EdC",
+      "concentracion": 5,
+      "componentes": [
+        {
+          "ref": "B07",
+          "clase": "base",
+          "partes": 85
+        },
+        {
+          "ref": "B11",
+          "clase": "base",
+          "partes": 15
+        }
+      ],
+      "olor": "Cítrico aromático que dura poco, con un fondo de piel.",
+      "desglose": [
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 29.75,
+          "pct_final": 1.4875
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 17.25,
+          "pct_final": 0.8625
+        },
+        {
+          "material": "naranja_dulce",
+          "pct_concentrado": 12.75,
+          "pct_final": 0.6375
+        },
+        {
+          "material": "limon",
+          "pct_concentrado": 10.2,
+          "pct_final": 0.51
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 8.6,
+          "pct_final": 0.43
+        },
+        {
+          "material": "lavanda",
+          "pct_concentrado": 6.8,
+          "pct_final": 0.34
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 5.25,
+          "pct_final": 0.2625
+        },
+        {
+          "material": "dhm",
+          "pct_concentrado": 4.25,
+          "pct_final": 0.2125
+        },
+        {
+          "material": "galaxolide",
+          "pct_concentrado": 1.95,
+          "pct_final": 0.0975
+        },
+        {
+          "material": "cardamomo",
+          "pct_concentrado": 1.7,
+          "pct_final": 0.085
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 0.75,
+          "pct_final": 0.0375
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 0.75,
+          "pct_final": 0.0375
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "nivel": 3,
+      "nombre": "Acuático deportivo",
+      "tipo": "EDT",
+      "concentracion": 12,
+      "componentes": [
+        {
+          "ref": "B08",
+          "clase": "base",
+          "partes": 45
+        },
+        {
+          "ref": "B07",
+          "clase": "base",
+          "partes": 30
+        },
+        {
+          "ref": "B09",
+          "clase": "base",
+          "partes": 25
+        }
+      ],
+      "olor": "Mar, cítricos y madera transparente.",
+      "desglose": [
+        {
+          "material": "hedione",
+          "pct_concentrado": 18.25,
+          "pct_final": 2.19
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 18.1,
+          "pct_final": 2.172
+        },
+        {
+          "material": "dhm",
+          "pct_concentrado": 12.75,
+          "pct_final": 1.53
+        },
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 10.5,
+          "pct_final": 1.26
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 8.95,
+          "pct_final": 1.074
+        },
+        {
+          "material": "naranja_dulce",
+          "pct_concentrado": 8.1,
+          "pct_final": 0.972
+        },
+        {
+          "material": "limon",
+          "pct_concentrado": 7.2,
+          "pct_final": 0.864
+        },
+        {
+          "material": "lavanda",
+          "pct_concentrado": 4.065,
+          "pct_final": 0.4878
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 3.85,
+          "pct_final": 0.462
+        },
+        {
+          "material": "vetiver",
+          "pct_concentrado": 3.0,
+          "pct_final": 0.36
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 2.5,
+          "pct_final": 0.3
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 1.5,
+          "pct_final": 0.18
+        },
+        {
+          "material": "cardamomo",
+          "pct_concentrado": 0.975,
+          "pct_final": 0.117
+        },
+        {
+          "material": "calone",
+          "pct_concentrado": 0.135,
+          "pct_final": 0.0162
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.125,
+          "pct_final": 0.015
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "nivel": 3,
+      "nombre": "Lavanda oriental",
+      "tipo": "EDP",
+      "concentracion": 18,
+      "componentes": [
+        {
+          "ref": "B05",
+          "clase": "base",
+          "partes": 35
+        },
+        {
+          "ref": "B03",
+          "clase": "base",
+          "partes": 30
+        },
+        {
+          "ref": "B10",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "lavanda",
+          "clase": "material",
+          "partes": 15
+        }
+      ],
+      "olor": "Lavanda sobre ámbar y sándalo cremoso.",
+      "desglose": [
+        {
+          "material": "lavanda",
+          "pct_concentrado": 25.5,
+          "pct_final": 4.59
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 13.25,
+          "pct_final": 2.385
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 9.1,
+          "pct_final": 1.638
+        },
+        {
+          "material": "labdano",
+          "pct_concentrado": 9.0,
+          "pct_final": 1.62
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 7.65,
+          "pct_final": 1.377
+        },
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 7.0,
+          "pct_final": 1.26
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 6.0,
+          "pct_final": 1.08
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 5.2,
+          "pct_final": 0.936
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 5.05,
+          "pct_final": 0.909
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 3.25,
+          "pct_final": 0.585
+        },
+        {
+          "material": "geranio",
+          "pct_concentrado": 2.8,
+          "pct_final": 0.504
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.36
+        },
+        {
+          "material": "veramoss",
+          "pct_concentrado": 1.4,
+          "pct_final": 0.252
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 1.4,
+          "pct_final": 0.252
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "pct_concentrado": 1.2,
+          "pct_final": 0.216
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.2,
+          "pct_final": 0.036
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "nivel": 3,
+      "nombre": "Chipre oscuro",
+      "tipo": "EDP",
+      "concentracion": 20,
+      "componentes": [
+        {
+          "ref": "B06",
+          "clase": "base",
+          "partes": 50
+        },
+        {
+          "ref": "B12",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "B09",
+          "clase": "base",
+          "partes": 20
+        },
+        {
+          "ref": "B03",
+          "clase": "base",
+          "partes": 10
+        }
+      ],
+      "olor": "Chipre con incienso y madera seca.",
+      "desglose": [
+        {
+          "material": "bergamota_fcf",
+          "pct_concentrado": 14.0,
+          "pct_final": 2.8
+        },
+        {
+          "material": "iso_e_super",
+          "pct_concentrado": 14.0,
+          "pct_final": 2.8
+        },
+        {
+          "material": "labdano",
+          "pct_concentrado": 11.0,
+          "pct_final": 2.2
+        },
+        {
+          "material": "pachuli",
+          "pct_concentrado": 10.0,
+          "pct_final": 2.0
+        },
+        {
+          "material": "hedione",
+          "pct_concentrado": 8.0,
+          "pct_final": 1.6
+        },
+        {
+          "material": "ethylene_brassylate",
+          "pct_concentrado": 8.0,
+          "pct_final": 1.6
+        },
+        {
+          "material": "vetiver",
+          "pct_concentrado": 6.1,
+          "pct_final": 1.22
+        },
+        {
+          "material": "benjui",
+          "pct_concentrado": 5.5,
+          "pct_final": 1.1
+        },
+        {
+          "material": "incienso",
+          "pct_concentrado": 5.0,
+          "pct_final": 1.0
+        },
+        {
+          "material": "fixamber",
+          "pct_concentrado": 4.2,
+          "pct_final": 0.84
+        },
+        {
+          "material": "pea",
+          "pct_concentrado": 4.0,
+          "pct_final": 0.8
+        },
+        {
+          "material": "veramoss",
+          "pct_concentrado": 2.5,
+          "pct_final": 0.5
+        },
+        {
+          "material": "citronellol",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "sandalo",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "vainillina",
+          "pct_concentrado": 2.0,
+          "pct_final": 0.4
+        },
+        {
+          "material": "cardamomo",
+          "pct_concentrado": 0.9,
+          "pct_final": 0.18
+        },
+        {
+          "material": "rosa_absoluto",
+          "pct_concentrado": 0.5,
+          "pct_final": 0.1
+        },
+        {
+          "material": "ambrettolide",
+          "pct_concentrado": 0.2,
+          "pct_final": 0.04
+        },
+        {
+          "material": "ebanol",
+          "pct_concentrado": 0.1,
+          "pct_final": 0.02
+        }
+      ]
+    }
+  ],
+  "compatibilidades": [
+    {
+      "a": "B07",
+      "b": "B09",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "excelente",
+      "resultado": "Fresco amaderado clásico."
+    },
+    {
+      "a": "B07",
+      "b": "B11",
+      "ratio": [
+        70,
+        30
+      ],
+      "rango_pct_a": [
+        60,
+        85
+      ],
+      "valoracion": "excelente",
+      "resultado": "Colonia que dura más."
+    },
+    {
+      "a": "B07",
+      "b": "B08",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        40,
+        60
+      ],
+      "valoracion": "buena",
+      "resultado": "Fresco acuático más cítrico."
+    },
+    {
+      "a": "B07",
+      "b": "B12",
+      "ratio": [
+        30,
+        70
+      ],
+      "rango_pct_a": [
+        20,
+        40
+      ],
+      "valoracion": "buena",
+      "resultado": "Incienso con salida cítrica."
+    },
+    {
+      "a": "B01",
+      "b": "B06",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "excelente",
+      "resultado": "Chipre floral de rosa."
+    },
+    {
+      "a": "B01",
+      "b": "B03",
+      "ratio": [
+        70,
+        30
+      ],
+      "rango_pct_a": [
+        60,
+        80
+      ],
+      "valoracion": "excelente",
+      "resultado": "Rosa oriental."
+    },
+    {
+      "a": "B01",
+      "b": "B13",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        40,
+        60
+      ],
+      "valoracion": "excelente",
+      "resultado": "Floral empolvado."
+    },
+    {
+      "a": "B01",
+      "b": "B10",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "buena",
+      "resultado": "Rosa cremosa sobre sándalo."
+    },
+    {
+      "a": "B01",
+      "b": "B14",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "buena",
+      "resultado": "Rosa frutal."
+    },
+    {
+      "a": "B01",
+      "b": "B12",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "experimental",
+      "resultado": "Rosa e incienso, estilo litúrgico."
+    },
+    {
+      "a": "B02",
+      "b": "B11",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "excelente",
+      "resultado": "Floral almizclado limpio."
+    },
+    {
+      "a": "B02",
+      "b": "B07",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        40,
+        60
+      ],
+      "valoracion": "buena",
+      "resultado": "Colonia floral moderna."
+    },
+    {
+      "a": "B02",
+      "b": "B13",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "buena",
+      "resultado": "Floral empolvado más luminoso."
+    },
+    {
+      "a": "B03",
+      "b": "B05",
+      "ratio": [
+        30,
+        70
+      ],
+      "rango_pct_a": [
+        20,
+        40
+      ],
+      "valoracion": "excelente",
+      "resultado": "Fougère oriental."
+    },
+    {
+      "a": "B03",
+      "b": "B12",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "excelente",
+      "resultado": "Incienso balsámico."
+    },
+    {
+      "a": "B03",
+      "b": "B10",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        40,
+        60
+      ],
+      "valoracion": "excelente",
+      "resultado": "Oriental cremoso."
+    },
+    {
+      "a": "B03",
+      "b": "B04",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "buena",
+      "resultado": "Gourmand ambarado."
+    },
+    {
+      "a": "B04",
+      "b": "B14",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "excelente",
+      "resultado": "Gourmand frutal."
+    },
+    {
+      "a": "B04",
+      "b": "B10",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "excelente",
+      "resultado": "Gourmand cremoso."
+    },
+    {
+      "a": "B05",
+      "b": "B09",
+      "ratio": [
+        60,
+        40
+      ],
+      "rango_pct_a": [
+        50,
+        70
+      ],
+      "valoracion": "excelente",
+      "resultado": "Fougère amaderada."
+    },
+    {
+      "a": "B06",
+      "b": "B09",
+      "ratio": [
+        70,
+        30
+      ],
+      "rango_pct_a": [
+        60,
+        80
+      ],
+      "valoracion": "buena",
+      "resultado": "Chipre masculino."
+    },
+    {
+      "a": "B06",
+      "b": "B12",
+      "ratio": [
+        70,
+        30
+      ],
+      "rango_pct_a": [
+        60,
+        80
+      ],
+      "valoracion": "experimental",
+      "resultado": "Chipre oscuro."
+    },
+    {
+      "a": "B08",
+      "b": "B09",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "excelente",
+      "resultado": "Acuático amaderado."
+    },
+    {
+      "a": "B08",
+      "b": "B11",
+      "ratio": [
+        75,
+        25
+      ],
+      "rango_pct_a": [
+        70,
+        85
+      ],
+      "valoracion": "buena",
+      "resultado": "Acuático limpio. Con más base piel empieza a oler a suavizante."
+    },
+    {
+      "a": "B09",
+      "b": "B12",
+      "ratio": [
+        40,
+        60
+      ],
+      "rango_pct_a": [
+        30,
+        50
+      ],
+      "valoracion": "excelente",
+      "resultado": "Incienso amaderado."
+    },
+    {
+      "a": "B09",
+      "b": "B10",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        40,
+        60
+      ],
+      "valoracion": "buena",
+      "resultado": "Maderas secas y cremosas."
+    },
+    {
+      "a": "B11",
+      "b": "*",
+      "ratio": [
+        20,
+        80
+      ],
+      "rango_pct_a": [
+        10,
+        30
+      ],
+      "valoracion": "excelente",
+      "resultado": "La base piel funciona como fondo de casi todo."
+    },
+    {
+      "a": "B08",
+      "b": "B04",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        0,
+        0
+      ],
+      "valoracion": "evitar",
+      "resultado": "Calone y caramelo chocan: huele a melón dulce artificial."
+    },
+    {
+      "a": "B08",
+      "b": "B03",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        0,
+        0
+      ],
+      "valoracion": "evitar",
+      "resultado": "El ámbar pesado aplasta el efecto marino."
+    },
+    {
+      "a": "B05",
+      "b": "B14",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        0,
+        0
+      ],
+      "valoracion": "evitar",
+      "resultado": "Lavanda y frutilla no se funden."
+    },
+    {
+      "a": "B06",
+      "b": "B04",
+      "ratio": [
+        80,
+        20
+      ],
+      "rango_pct_a": [
+        75,
+        90
+      ],
+      "valoracion": "experimental",
+      "resultado": "Chipre gourmand moderno: solo con poca base gourmand."
+    },
+    {
+      "a": "B14",
+      "b": "B12",
+      "ratio": [
+        50,
+        50
+      ],
+      "rango_pct_a": [
+        0,
+        0
+      ],
+      "valoracion": "evitar",
+      "resultado": "Frutilla e incienso chocan."
+    }
+  ],
+  "programa_carles": [
+    {
+      "id": "M0",
+      "titulo": "Preparación",
+      "objetivo": "Dejar todo listo para oler y pesar con precisión.",
+      "ejercicios": [
+        "Diluye cada material según su dilución de trabajo: casi todo al 10%; Calone al 1%; Galaxolide al 50% si vino puro.",
+        "Rotula cada frasco con nombre, %, solvente y fecha.",
+        "Registra cada dilución en el inventario de la app."
+      ]
+    },
+    {
+      "id": "M1",
+      "titulo": "Conocer los fondos",
+      "objetivo": "Carles partía por las notas de fondo: son las que definen la estructura.",
+      "pares": [
+        [
+          "iso_e_super",
+          "fixamber"
+        ],
+        [
+          "vetiver",
+          "pachuli"
+        ],
+        [
+          "sandalo",
+          "ebanol"
+        ],
+        [
+          "labdano",
+          "benjui"
+        ],
+        [
+          "vainillina",
+          "etil_maltol"
+        ],
+        [
+          "galaxolide",
+          "ethylene_brassylate"
+        ],
+        [
+          "ethylene_brassylate",
+          "ambrettolide"
+        ],
+        [
+          "veramoss",
+          "pachuli"
+        ]
+      ],
+      "ejercicios": [
+        "Huele cada par en tiras paralelas a los 0 min, 15 min, 1 h, 6 h, 24 h y 48 h.",
+        "Anota en qué se parecen, en qué se diferencian y una palabra propia para cada uno.",
+        "Sin mirar la etiqueta, intenta reconocer cuál es cuál al día siguiente."
+      ]
+    },
+    {
+      "id": "M2",
+      "titulo": "Conocer los corazones",
+      "objetivo": "Distinguir los materiales florales, frutales y resinosos entre sí.",
+      "pares": [
+        [
+          "pea",
+          "citronellol"
+        ],
+        [
+          "citronellol",
+          "geranio"
+        ],
+        [
+          "rosa_absoluto",
+          "pea"
+        ],
+        [
+          "hedione",
+          "metil_ionona_gamma"
+        ],
+        [
+          "aldehido_c16",
+          "etil_maltol"
+        ],
+        [
+          "incienso",
+          "labdano"
+        ]
+      ],
+      "ejercicios": [
+        "Mismo protocolo de pares que en M1.",
+        "Compara el rosa absoluto contra el acorde A02: qué tiene el natural que la reconstrucción no tiene."
+      ]
+    },
+    {
+      "id": "M3",
+      "titulo": "Conocer las salidas",
+      "objetivo": "Reconocer cítricos, aromáticos y frescos, y medir cuánto duran.",
+      "pares": [
+        [
+          "bergamota_fcf",
+          "limon"
+        ],
+        [
+          "naranja_dulce",
+          "limon"
+        ],
+        [
+          "bergamota_fcf",
+          "dhm"
+        ],
+        [
+          "lavanda",
+          "cardamomo"
+        ],
+        [
+          "lavanda",
+          "dhm"
+        ],
+        [
+          "calone",
+          "dhm"
+        ]
+      ],
+      "ejercicios": [
+        "Huele a los 0, 5, 15 y 30 minutos: aquí la diferencia está en la velocidad.",
+        "Anota a qué minuto deja de oler cada material."
+      ]
+    },
+    {
+      "id": "M4",
+      "titulo": "Series de dos materiales",
+      "objetivo": "Encontrar el punto donde dos materiales se funden en un olor nuevo.",
+      "ejercicios": [
+        "Elige un acorde simple y haz su serie con proporciones 9:1, 7:3, 5:5, 3:7 y 1:9.",
+        "Evalúa las cinco tiras juntas a los 15 min, 1 h y 24 h.",
+        "Marca la proporción donde dejas de reconocer A y B por separado: ese es el punto de acorde.",
+        "Si en ninguna se funden, prueba un tercer material al 5–10% como puente."
+      ],
+      "sugeridos": [
+        "A01",
+        "A02",
+        "A05",
+        "A06",
+        "A09",
+        "A12",
+        "A13",
+        "A14",
+        "A16",
+        "A20",
+        "A23"
+      ]
+    },
+    {
+      "id": "M5",
+      "titulo": "Acordes de tres y cuatro",
+      "objetivo": "Completar acordes simples con un tercer o cuarto material.",
+      "ejercicios": [
+        "Prepara el acorde con las partes de la biblioteca.",
+        "Cambia un solo material por versión (Mod 1, Mod 2…) y compara contra la anterior.",
+        "Prueba las trazas duplicando: 0,1 → 0,2 → 0,4 partes."
+      ],
+      "sugeridos": [
+        "A03",
+        "A07",
+        "A08",
+        "A11",
+        "A15",
+        "A17",
+        "A19",
+        "A21",
+        "A22"
+      ]
+    },
+    {
+      "id": "M6",
+      "titulo": "Bases",
+      "objetivo": "Construir bloques reutilizables.",
+      "ejercicios": [
+        "Prepara cada base en lotes de 10–20 g y déjala reposar una semana.",
+        "Evalúala sola al 15% en alcohol, en tira y en piel.",
+        "Ajusta una variable por vez y guarda la versión ganadora como base propia."
+      ],
+      "sugeridos": [
+        "B11",
+        "B07",
+        "B09",
+        "B01",
+        "B03"
+      ]
+    },
+    {
+      "id": "M7",
+      "titulo": "Combinar bases",
+      "objetivo": "Armar perfumes completos a partir de bases.",
+      "ejercicios": [
+        "Elige un par de la tabla de compatibilidades y haz una serie con su rango sugerido.",
+        "Agrega una tercera base al 10–20% para corregir lo que falte (fondo, salida o cuerpo).",
+        "Diluye a la concentración final, deja macerar 2–4 semanas y vuelve a evaluar."
+      ],
+      "sugeridos": [
+        "P01",
+        "P02",
+        "P03",
+        "P07"
+      ]
+    }
+  ]
+}
