@@ -82,6 +82,26 @@
     "plano",
     "difusivo"
   ],
+  "grupos_olfativos": [
+    "cítrico",
+    "aromático",
+    "acuático y fresco",
+    "floral rosa",
+    "floral aireado",
+    "empolvado",
+    "frutal",
+    "gourmand",
+    "especiado",
+    "amaderado seco",
+    "amaderado cremoso",
+    "resinoso",
+    "ámbar",
+    "chipre",
+    "fougère",
+    "almizclado",
+    "cuero, tabaco y animal",
+    "contraste experimental"
+  ],
   "materiales": [
     {
       "id": "bergamota_fcf",
@@ -597,6 +617,7 @@
       "nivel": 1,
       "nombre": "Té de jazmín",
       "familia": "floral fresco",
+      "grupo": "floral aireado",
       "componentes": [
         {
           "material": "hedione",
@@ -619,6 +640,7 @@
       "nivel": 1,
       "nombre": "Rosa básica",
       "familia": "floral",
+      "grupo": "floral rosa",
       "componentes": [
         {
           "material": "pea",
@@ -645,6 +667,7 @@
       "nivel": 1,
       "nombre": "Rosa con alma",
       "familia": "floral",
+      "grupo": "floral rosa",
       "componentes": [
         {
           "material": "pea",
@@ -675,6 +698,7 @@
       "nivel": 1,
       "nombre": "Violeta empolvada",
       "familia": "floral empolvado",
+      "grupo": "empolvado",
       "componentes": [
         {
           "material": "metil_ionona_gamma",
@@ -701,6 +725,7 @@
       "nivel": 1,
       "nombre": "Piel tibia",
       "familia": "almizclado",
+      "grupo": "almizclado",
       "componentes": [
         {
           "material": "iso_e_super",
@@ -727,6 +752,7 @@
       "nivel": 1,
       "nombre": "Ámbar clásico",
       "familia": "ámbar",
+      "grupo": "ámbar",
       "componentes": [
         {
           "material": "labdano",
@@ -753,6 +779,7 @@
       "nivel": 1,
       "nombre": "Caramelo",
       "familia": "gourmand",
+      "grupo": "gourmand",
       "componentes": [
         {
           "material": "vainillina",
@@ -779,6 +806,7 @@
       "nivel": 1,
       "nombre": "Frutilla con crema",
       "familia": "gourmand frutal",
+      "grupo": "gourmand",
       "componentes": [
         {
           "material": "ethylene_brassylate",
@@ -809,6 +837,7 @@
       "nivel": 1,
       "nombre": "Brisa marina",
       "familia": "acuático",
+      "grupo": "acuático y fresco",
       "componentes": [
         {
           "material": "dhm",
@@ -835,6 +864,7 @@
       "nivel": 1,
       "nombre": "Cítrico jugoso",
       "familia": "cítrico",
+      "grupo": "cítrico",
       "componentes": [
         {
           "material": "naranja_dulce",
@@ -861,6 +891,7 @@
       "nivel": 1,
       "nombre": "Lavanda vainilla",
       "familia": "oriental aromático",
+      "grupo": "aromático",
       "componentes": [
         {
           "material": "lavanda",
@@ -887,6 +918,7 @@
       "nivel": 1,
       "nombre": "Fougère sin cumarina",
       "familia": "fougère",
+      "grupo": "fougère",
       "componentes": [
         {
           "material": "lavanda",
@@ -917,6 +949,7 @@
       "nivel": 1,
       "nombre": "Esqueleto de chipre",
       "familia": "chipre",
+      "grupo": "chipre",
       "componentes": [
         {
           "material": "bergamota_fcf",
@@ -947,6 +980,7 @@
       "nivel": 1,
       "nombre": "Incienso de iglesia",
       "familia": "resinoso",
+      "grupo": "resinoso",
       "componentes": [
         {
           "material": "incienso",
@@ -973,6 +1007,7 @@
       "nivel": 1,
       "nombre": "Té especiado",
       "familia": "aromático especiado",
+      "grupo": "especiado",
       "componentes": [
         {
           "material": "hedione",
@@ -999,6 +1034,7 @@
       "nivel": 1,
       "nombre": "Vetiver fresco",
       "familia": "amaderado fresco",
+      "grupo": "amaderado seco",
       "componentes": [
         {
           "material": "bergamota_fcf",
@@ -1025,6 +1061,7 @@
       "nivel": 1,
       "nombre": "Sándalo lácteo",
       "familia": "amaderado cremoso",
+      "grupo": "amaderado cremoso",
       "componentes": [
         {
           "material": "sandalo",
@@ -1055,6 +1092,7 @@
       "nivel": 1,
       "nombre": "Almizcle limpio",
       "familia": "almizclado",
+      "grupo": "almizclado",
       "componentes": [
         {
           "material": "galaxolide",
@@ -1081,6 +1119,7 @@
       "nivel": 1,
       "nombre": "Pachulí chocolate",
       "familia": "oriental gourmand",
+      "grupo": "gourmand",
       "componentes": [
         {
           "material": "pachuli",
@@ -1111,6 +1150,7 @@
       "nivel": 1,
       "nombre": "Tabaco dulce",
       "familia": "ámbar",
+      "grupo": "cuero, tabaco y animal",
       "componentes": [
         {
           "material": "fixamber",
@@ -1141,6 +1181,7 @@
       "nivel": 1,
       "nombre": "Rosa frutal",
       "familia": "floral frutal",
+      "grupo": "floral rosa",
       "componentes": [
         {
           "material": "pea",
@@ -1171,6 +1212,7 @@
       "nivel": 1,
       "nombre": "Naranja especiada",
       "familia": "cítrico especiado",
+      "grupo": "especiado",
       "componentes": [
         {
           "material": "naranja_dulce",
@@ -1197,6 +1239,7 @@
       "nivel": 1,
       "nombre": "Madera ambarada seca",
       "familia": "amaderado",
+      "grupo": "amaderado seco",
       "componentes": [
         {
           "material": "iso_e_super",
@@ -1223,6 +1266,7 @@
       "nivel": 1,
       "nombre": "Lavanda fresca",
       "familia": "aromático",
+      "grupo": "aromático",
       "componentes": [
         {
           "material": "lavanda",
@@ -1243,6 +1287,2486 @@
       ],
       "olor": "Lavanda brillante y limpia.",
       "uso": "Salida de fougères modernas."
+    },
+    {
+      "id": "A25",
+      "nivel": 1,
+      "nombre": "Limonada",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "limon",
+          "partes": 5
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 2
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "limon",
+        "hedione"
+      ],
+      "olor": "Limonada recién hecha con un toque de azúcar.",
+      "uso": "Salidas alegres y veraniegas."
+    },
+    {
+      "id": "A26",
+      "nivel": 1,
+      "nombre": "Cáscara amarga",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 6
+        },
+        {
+          "material": "limon",
+          "partes": 2
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "bergamota_fcf",
+        "vetiver"
+      ],
+      "olor": "Cáscara rallada con amargor verde.",
+      "uso": "Salida de chipres y masculinos secos."
+    },
+    {
+      "id": "A27",
+      "nivel": 1,
+      "nombre": "Naranja confitada",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 6
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "naranja_dulce",
+        "vainillina"
+      ],
+      "olor": "Cáscara de naranja confitada.",
+      "uso": "Puente entre cítricos y gourmands."
+    },
+    {
+      "id": "A28",
+      "nivel": 1,
+      "nombre": "Earl Grey",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 5
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 1.5
+        },
+        {
+          "material": "lavanda",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "bergamota_fcf",
+        "iso_e_super"
+      ],
+      "olor": "Té negro con bergamota.",
+      "uso": "Colonias elegantes y unisex."
+    },
+    {
+      "id": "A29",
+      "nivel": 1,
+      "nombre": "Cítrico metálico",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "dhm",
+          "partes": 5
+        },
+        {
+          "material": "limon",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "dhm",
+        "limon"
+      ],
+      "olor": "Cítrico frío y limpio, estilo deportivo.",
+      "uso": "Frescos y deportivos."
+    },
+    {
+      "id": "A30",
+      "nivel": 1,
+      "nombre": "Azahar imaginario",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 4
+        },
+        {
+          "material": "hedione",
+          "partes": 4
+        },
+        {
+          "material": "pea",
+          "partes": 1
+        },
+        {
+          "material": "lavanda",
+          "partes": 0.5
+        },
+        {
+          "material": "dhm",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "naranja_dulce",
+        "hedione"
+      ],
+      "olor": "Recreación de flor de naranjo sin neroli.",
+      "uso": "Colonias florales."
+    },
+    {
+      "id": "A31",
+      "nivel": 1,
+      "nombre": "Naranja al sol",
+      "familia": "cítrico",
+      "grupo": "cítrico",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 2
+        },
+        {
+          "material": "hedione",
+          "partes": 2
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "naranja_dulce",
+        "ethylene_brassylate"
+      ],
+      "olor": "Naranja tibia sobre piel asoleada.",
+      "uso": "Veraniegos y solares."
+    },
+    {
+      "id": "A32",
+      "nivel": 1,
+      "nombre": "Monasterio",
+      "familia": "aromático",
+      "grupo": "aromático",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 5
+        },
+        {
+          "material": "incienso",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "incienso"
+      ],
+      "olor": "Lavanda e incienso, recogido y sobrio.",
+      "uso": "Aromáticos resinosos."
+    },
+    {
+      "id": "A33",
+      "nivel": 1,
+      "nombre": "Cardamomo helado",
+      "familia": "aromático",
+      "grupo": "aromático",
+      "componentes": [
+        {
+          "material": "dhm",
+          "partes": 4
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "cardamomo",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "cardamomo",
+        "dhm"
+      ],
+      "olor": "Especia fría y luminosa.",
+      "uso": "Salida de amaderados modernos."
+    },
+    {
+      "id": "A34",
+      "nivel": 1,
+      "nombre": "Lavanda cosmética",
+      "familia": "aromático",
+      "grupo": "aromático",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 4
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "metil_ionona_gamma"
+      ],
+      "olor": "Lavanda empolvada, polvo de arroz.",
+      "uso": "Aromáticos suaves y unisex."
+    },
+    {
+      "id": "A35",
+      "nivel": 1,
+      "nombre": "Barbería fresca",
+      "familia": "fougère",
+      "grupo": "fougère",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 4
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 3
+        },
+        {
+          "material": "geranio",
+          "partes": 2
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "geranio"
+      ],
+      "olor": "Lavanda y geranio de barbería.",
+      "uso": "Fougères clásicas."
+    },
+    {
+      "id": "A36",
+      "nivel": 1,
+      "nombre": "Lavanda y sándalo",
+      "familia": "aromático",
+      "grupo": "aromático",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 4
+        },
+        {
+          "material": "sandalo",
+          "partes": 4
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 2
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "sandalo"
+      ],
+      "olor": "Lavanda cremosa sobre madera.",
+      "uso": "Aromáticos para la noche."
+    },
+    {
+      "id": "A37",
+      "nivel": 1,
+      "nombre": "Piel salada",
+      "familia": "acuático y fresco",
+      "grupo": "acuático y fresco",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 6
+        },
+        {
+          "material": "fixamber",
+          "partes": 2
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "ambrettolide",
+        "fixamber"
+      ],
+      "olor": "Piel después del mar.",
+      "uso": "Acuáticos sensuales."
+    },
+    {
+      "id": "A38",
+      "nivel": 1,
+      "nombre": "Sandía",
+      "familia": "acuático y fresco",
+      "grupo": "acuático y fresco",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 5
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 2
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.3
+        },
+        {
+          "material": "calone",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "aldehido_c16"
+      ],
+      "olor": "Sandía jugosa y fría.",
+      "uso": "Frescos frutales."
+    },
+    {
+      "id": "A39",
+      "nivel": 1,
+      "nombre": "Lluvia en el jardín",
+      "familia": "acuático y fresco",
+      "grupo": "acuático y fresco",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 6
+        },
+        {
+          "material": "dhm",
+          "partes": 2
+        },
+        {
+          "material": "citronellol",
+          "partes": 1
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "citronellol"
+      ],
+      "olor": "Flores mojadas, aire limpio.",
+      "uso": "Florales acuáticos."
+    },
+    {
+      "id": "A40",
+      "nivel": 1,
+      "nombre": "Aire de montaña",
+      "familia": "acuático y fresco",
+      "grupo": "acuático y fresco",
+      "componentes": [
+        {
+          "material": "dhm",
+          "partes": 4
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "lavanda",
+          "partes": 2
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        },
+        {
+          "material": "calone",
+          "partes": 0.03
+        }
+      ],
+      "serie_carles": [
+        "dhm",
+        "lavanda"
+      ],
+      "olor": "Aire frío con hierbas y raíces.",
+      "uso": "Frescos aromáticos."
+    },
+    {
+      "id": "A41",
+      "nivel": 1,
+      "nombre": "Ropa al sol",
+      "familia": "acuático y fresco",
+      "grupo": "acuático y fresco",
+      "componentes": [
+        {
+          "material": "galaxolide",
+          "partes": 4
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "dhm",
+          "partes": 2
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "galaxolide",
+        "dhm"
+      ],
+      "olor": "Ropa recién lavada secándose al sol. Es justo el efecto suavizante, a propósito.",
+      "uso": "Para entender ese efecto y luego evitarlo o usarlo en dosis bajas."
+    },
+    {
+      "id": "A42",
+      "nivel": 1,
+      "nombre": "Brisa cítrica",
+      "familia": "acuático y fresco",
+      "grupo": "acuático y fresco",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 5
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "limon",
+          "partes": 2
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "limon",
+        "bergamota_fcf"
+      ],
+      "olor": "Cítricos con brisa marina.",
+      "uso": "Salida de acuáticos."
+    },
+    {
+      "id": "A43",
+      "nivel": 1,
+      "nombre": "Rosa de té",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 4
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "citronellol",
+          "partes": 2
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "hedione"
+      ],
+      "olor": "Rosa fresca y transparente, con algo de té.",
+      "uso": "Florales diurnos."
+    },
+    {
+      "id": "A44",
+      "nivel": 1,
+      "nombre": "Rosa labial",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 4
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 3
+        },
+        {
+          "material": "citronellol",
+          "partes": 2
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 0.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "metil_ionona_gamma"
+      ],
+      "olor": "Rosa empolvada, como un lápiz labial.",
+      "uso": "Florales empolvados."
+    },
+    {
+      "id": "A45",
+      "nivel": 1,
+      "nombre": "Rosa oscura",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 4
+        },
+        {
+          "material": "pachuli",
+          "partes": 2
+        },
+        {
+          "material": "citronellol",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 0.5
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "pachuli"
+      ],
+      "olor": "Rosa y pachulí, profunda y moderna.",
+      "uso": "Orientales florales."
+    },
+    {
+      "id": "A46",
+      "nivel": 1,
+      "nombre": "Rosa e incienso",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 4
+        },
+        {
+          "material": "incienso",
+          "partes": 2
+        },
+        {
+          "material": "citronellol",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "incienso"
+      ],
+      "olor": "Rosa litúrgica entre resinas.",
+      "uso": "Florales resinosos."
+    },
+    {
+      "id": "A47",
+      "nivel": 1,
+      "nombre": "Tallo de rosa",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "geranio",
+          "partes": 3
+        },
+        {
+          "material": "citronellol",
+          "partes": 3
+        },
+        {
+          "material": "pea",
+          "partes": 3
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "geranio",
+        "pea"
+      ],
+      "olor": "Rosa verde, tallo y hoja.",
+      "uso": "Florales verdes."
+    },
+    {
+      "id": "A48",
+      "nivel": 1,
+      "nombre": "Rosa sobre madera",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 4
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "citronellol",
+          "partes": 2
+        },
+        {
+          "material": "sandalo",
+          "partes": 2
+        },
+        {
+          "material": "ebanol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "pea",
+        "sandalo"
+      ],
+      "olor": "Rosa cremosa sobre sándalo.",
+      "uso": "Florales amaderados."
+    },
+    {
+      "id": "A49",
+      "nivel": 1,
+      "nombre": "Rosa metálica",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "citronellol",
+          "partes": 3
+        },
+        {
+          "material": "pea",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "dhm",
+          "partes": 1
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "citronellol",
+        "iso_e_super"
+      ],
+      "olor": "Rosa fría y moderna.",
+      "uso": "Florales minimalistas."
+    },
+    {
+      "id": "A50",
+      "nivel": 1,
+      "nombre": "Rosa y vino",
+      "familia": "floral rosa",
+      "grupo": "floral rosa",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 4
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        },
+        {
+          "material": "labdano",
+          "partes": 0.5
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 0.5
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "rosa_absoluto",
+        "labdano"
+      ],
+      "olor": "Rosa con vino tinto y bálsamo.",
+      "uso": "Florales nocturnos."
+    },
+    {
+      "id": "A51",
+      "nivel": 1,
+      "nombre": "Jazmín de té verde",
+      "familia": "floral aireado",
+      "grupo": "floral aireado",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 7
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 1.5
+        },
+        {
+          "material": "dhm",
+          "partes": 1
+        },
+        {
+          "material": "lavanda",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "dhm"
+      ],
+      "olor": "Jazmín transparente con té verde.",
+      "uso": "Frescos florales."
+    },
+    {
+      "id": "A52",
+      "nivel": 1,
+      "nombre": "Flor de piel",
+      "familia": "floral aireado",
+      "grupo": "floral aireado",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        },
+        {
+          "material": "pea",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "ethylene_brassylate"
+      ],
+      "olor": "Floral difuso que se funde con la piel.",
+      "uso": "Skin scents florales."
+    },
+    {
+      "id": "A53",
+      "nivel": 1,
+      "nombre": "Floral cremoso",
+      "familia": "floral aireado",
+      "grupo": "floral aireado",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 5
+        },
+        {
+          "material": "sandalo",
+          "partes": 3
+        },
+        {
+          "material": "pea",
+          "partes": 1
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 0.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "sandalo"
+      ],
+      "olor": "Flor blanca cremosa.",
+      "uso": "Florales cálidos."
+    },
+    {
+      "id": "A54",
+      "nivel": 1,
+      "nombre": "Magnolia imaginaria",
+      "familia": "floral aireado",
+      "grupo": "floral aireado",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 6
+        },
+        {
+          "material": "limon",
+          "partes": 1
+        },
+        {
+          "material": "citronellol",
+          "partes": 1
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 1
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "hedione",
+        "limon"
+      ],
+      "olor": "Flor grande, limonada y cremosa.",
+      "uso": "Florales luminosos."
+    },
+    {
+      "id": "A55",
+      "nivel": 1,
+      "nombre": "Iris de madera",
+      "familia": "empolvado",
+      "grupo": "empolvado",
+      "componentes": [
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 5
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        },
+        {
+          "material": "fixamber",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "metil_ionona_gamma",
+        "fixamber"
+      ],
+      "olor": "Iris y violeta sobre madera seca.",
+      "uso": "Empolvados amaderados."
+    },
+    {
+      "id": "A56",
+      "nivel": 1,
+      "nombre": "Polvo de arroz",
+      "familia": "empolvado",
+      "grupo": "empolvado",
+      "componentes": [
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 4
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 4
+        },
+        {
+          "material": "hedione",
+          "partes": 1.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "metil_ionona_gamma",
+        "ethylene_brassylate"
+      ],
+      "olor": "Polvo cosmético suave.",
+      "uso": "Empolvados femeninos."
+    },
+    {
+      "id": "A57",
+      "nivel": 1,
+      "nombre": "Caramelo de violeta",
+      "familia": "empolvado",
+      "grupo": "empolvado",
+      "componentes": [
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.2
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.15
+        }
+      ],
+      "serie_carles": [
+        "metil_ionona_gamma",
+        "etil_maltol"
+      ],
+      "olor": "Pastilla de violeta.",
+      "uso": "Empolvados gourmand."
+    },
+    {
+      "id": "A58",
+      "nivel": 1,
+      "nombre": "Talco",
+      "familia": "empolvado",
+      "grupo": "empolvado",
+      "componentes": [
+        {
+          "material": "galaxolide",
+          "partes": 3
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 3
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "lavanda",
+          "partes": 0.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "galaxolide",
+        "metil_ionona_gamma"
+      ],
+      "olor": "Talco de bebé.",
+      "uso": "Fondos limpios y empolvados."
+    },
+    {
+      "id": "A59",
+      "nivel": 1,
+      "nombre": "Frutilla silvestre",
+      "familia": "frutal",
+      "grupo": "frutal",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 4
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 2
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 1
+        },
+        {
+          "material": "geranio",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "aldehido_c16",
+        "hedione"
+      ],
+      "olor": "Frutilla fresca con hoja verde.",
+      "uso": "Frutales frescos."
+    },
+    {
+      "id": "A60",
+      "nivel": 1,
+      "nombre": "Fruta tropical imaginaria",
+      "familia": "frutal",
+      "grupo": "frutal",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 4
+        },
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.5
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.1
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "naranja_dulce",
+        "aldehido_c16"
+      ],
+      "olor": "Mezcla de melón, sandía y naranja.",
+      "uso": "Frutales veraniegos."
+    },
+    {
+      "id": "A61",
+      "nivel": 1,
+      "nombre": "Mermelada",
+      "familia": "frutal",
+      "grupo": "frutal",
+      "componentes": [
+        {
+          "material": "benjui",
+          "partes": 2
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "aldehido_c16",
+        "benjui"
+      ],
+      "olor": "Mermelada de frutilla.",
+      "uso": "Frutales gourmand."
+    },
+    {
+      "id": "A62",
+      "nivel": 1,
+      "nombre": "Pera almizclada",
+      "familia": "frutal",
+      "grupo": "frutal",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 2
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 2
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 1
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "ambrettolide",
+        "hedione"
+      ],
+      "olor": "Pera suave, aprovechando la faceta frutal del Ambrettolide.",
+      "uso": "Frutales almizclados."
+    },
+    {
+      "id": "A63",
+      "nivel": 1,
+      "nombre": "Algodón de azúcar",
+      "familia": "gourmand",
+      "grupo": "gourmand",
+      "componentes": [
+        {
+          "material": "ethylene_brassylate",
+          "partes": 4
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.5
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "etil_maltol",
+        "ethylene_brassylate"
+      ],
+      "olor": "Algodón de azúcar de feria.",
+      "uso": "Gourmands juveniles."
+    },
+    {
+      "id": "A64",
+      "nivel": 1,
+      "nombre": "Vainilla bourbon",
+      "familia": "gourmand",
+      "grupo": "gourmand",
+      "componentes": [
+        {
+          "material": "vainillina",
+          "partes": 3
+        },
+        {
+          "material": "benjui",
+          "partes": 3
+        },
+        {
+          "material": "sandalo",
+          "partes": 1
+        },
+        {
+          "material": "labdano",
+          "partes": 0.5
+        },
+        {
+          "material": "fixamber",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "vainillina",
+        "fixamber"
+      ],
+      "olor": "Vainilla oscura y licorosa.",
+      "uso": "Gourmands adultos."
+    },
+    {
+      "id": "A65",
+      "nivel": 1,
+      "nombre": "Crème brûlée",
+      "familia": "gourmand",
+      "grupo": "gourmand",
+      "componentes": [
+        {
+          "material": "vainillina",
+          "partes": 3
+        },
+        {
+          "material": "sandalo",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 0.5
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "vainillina",
+        "sandalo"
+      ],
+      "olor": "Crema quemada con costra de azúcar.",
+      "uso": "Gourmands cremosos."
+    },
+    {
+      "id": "A66",
+      "nivel": 1,
+      "nombre": "Chocolate con naranja",
+      "familia": "gourmand",
+      "grupo": "gourmand",
+      "componentes": [
+        {
+          "material": "naranja_dulce",
+          "partes": 3
+        },
+        {
+          "material": "pachuli",
+          "partes": 2
+        },
+        {
+          "material": "vainillina",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 0.5
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "pachuli",
+        "naranja_dulce"
+      ],
+      "olor": "Chocolate amargo con cáscara de naranja.",
+      "uso": "Gourmands oscuros."
+    },
+    {
+      "id": "A67",
+      "nivel": 1,
+      "nombre": "Leche de vainilla",
+      "familia": "gourmand",
+      "grupo": "gourmand",
+      "componentes": [
+        {
+          "material": "sandalo",
+          "partes": 3
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "vainillina",
+          "partes": 2
+        },
+        {
+          "material": "ebanol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "vainillina",
+        "ethylene_brassylate"
+      ],
+      "olor": "Leche tibia con vainilla.",
+      "uso": "Gourmands suaves."
+    },
+    {
+      "id": "A68",
+      "nivel": 1,
+      "nombre": "Pan de pascua",
+      "familia": "gourmand",
+      "grupo": "gourmand",
+      "componentes": [
+        {
+          "material": "vainillina",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 2
+        },
+        {
+          "material": "cardamomo",
+          "partes": 1
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 1
+        },
+        {
+          "material": "etil_maltol",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "cardamomo",
+        "vainillina"
+      ],
+      "olor": "Pan dulce con especias y fruta confitada.",
+      "uso": "Gourmands especiados."
+    },
+    {
+      "id": "A69",
+      "nivel": 1,
+      "nombre": "Chai",
+      "familia": "especiado",
+      "grupo": "especiado",
+      "componentes": [
+        {
+          "material": "hedione",
+          "partes": 3
+        },
+        {
+          "material": "cardamomo",
+          "partes": 1.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        },
+        {
+          "material": "sandalo",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "cardamomo",
+        "benjui"
+      ],
+      "olor": "Té especiado con leche.",
+      "uso": "Especiados cálidos."
+    },
+    {
+      "id": "A70",
+      "nivel": 1,
+      "nombre": "Especia resinosa",
+      "familia": "especiado",
+      "grupo": "especiado",
+      "componentes": [
+        {
+          "material": "incienso",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        },
+        {
+          "material": "cardamomo",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "cardamomo",
+        "incienso"
+      ],
+      "olor": "Especias y resinas secas.",
+      "uso": "Orientales especiados."
+    },
+    {
+      "id": "A71",
+      "nivel": 1,
+      "nombre": "Rosa persa",
+      "familia": "especiado",
+      "grupo": "especiado",
+      "componentes": [
+        {
+          "material": "pea",
+          "partes": 3
+        },
+        {
+          "material": "sandalo",
+          "partes": 2
+        },
+        {
+          "material": "cardamomo",
+          "partes": 1
+        },
+        {
+          "material": "citronellol",
+          "partes": 1
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "cardamomo",
+        "pea"
+      ],
+      "olor": "Rosa con cardamomo y sándalo.",
+      "uso": "Orientales florales."
+    },
+    {
+      "id": "A72",
+      "nivel": 1,
+      "nombre": "Lápiz recién tajado",
+      "familia": "amaderado seco",
+      "grupo": "amaderado seco",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 6
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        },
+        {
+          "material": "cardamomo",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "iso_e_super",
+        "vetiver"
+      ],
+      "olor": "Madera de lápiz y viruta.",
+      "uso": "Amaderados limpios."
+    },
+    {
+      "id": "A73",
+      "nivel": 1,
+      "nombre": "Madera ahumada",
+      "familia": "amaderado seco",
+      "grupo": "amaderado seco",
+      "componentes": [
+        {
+          "material": "vetiver",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "fixamber",
+          "partes": 2
+        },
+        {
+          "material": "incienso",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "vetiver",
+        "incienso"
+      ],
+      "olor": "Madera con humo.",
+      "uso": "Amaderados oscuros."
+    },
+    {
+      "id": "A74",
+      "nivel": 1,
+      "nombre": "Tierra seca",
+      "familia": "amaderado seco",
+      "grupo": "amaderado seco",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "vetiver",
+          "partes": 2
+        },
+        {
+          "material": "pachuli",
+          "partes": 2
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "vetiver",
+        "pachuli"
+      ],
+      "olor": "Tierra caliente y raíces.",
+      "uso": "Amaderados terrosos."
+    },
+    {
+      "id": "A75",
+      "nivel": 1,
+      "nombre": "Madera de barco",
+      "familia": "amaderado seco",
+      "grupo": "amaderado seco",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 5
+        },
+        {
+          "material": "fixamber",
+          "partes": 2
+        },
+        {
+          "material": "vetiver",
+          "partes": 1
+        },
+        {
+          "material": "dhm",
+          "partes": 1
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "fixamber",
+        "dhm"
+      ],
+      "olor": "Madera gastada por la sal.",
+      "uso": "Amaderados acuáticos."
+    },
+    {
+      "id": "A76",
+      "nivel": 1,
+      "nombre": "Sándalo seco",
+      "familia": "amaderado cremoso",
+      "grupo": "amaderado cremoso",
+      "componentes": [
+        {
+          "material": "sandalo",
+          "partes": 4
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        },
+        {
+          "material": "ebanol",
+          "partes": 0.2
+        }
+      ],
+      "serie_carles": [
+        "sandalo",
+        "iso_e_super"
+      ],
+      "olor": "Sándalo con borde seco.",
+      "uso": "Amaderados unisex."
+    },
+    {
+      "id": "A77",
+      "nivel": 1,
+      "nombre": "Sándalo ambarado",
+      "familia": "amaderado cremoso",
+      "grupo": "amaderado cremoso",
+      "componentes": [
+        {
+          "material": "sandalo",
+          "partes": 4
+        },
+        {
+          "material": "benjui",
+          "partes": 2
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "sandalo",
+        "labdano"
+      ],
+      "olor": "Sándalo cálido y resinoso.",
+      "uso": "Orientales amaderados."
+    },
+    {
+      "id": "A78",
+      "nivel": 1,
+      "nombre": "Cachemira",
+      "familia": "amaderado cremoso",
+      "grupo": "amaderado cremoso",
+      "componentes": [
+        {
+          "material": "sandalo",
+          "partes": 3
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 3
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "sandalo",
+        "ambrettolide"
+      ],
+      "olor": "Suéter suave y tibio.",
+      "uso": "Fondos envolventes."
+    },
+    {
+      "id": "A79",
+      "nivel": 1,
+      "nombre": "Incienso frío",
+      "familia": "resinoso",
+      "grupo": "resinoso",
+      "componentes": [
+        {
+          "material": "incienso",
+          "partes": 5
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "dhm",
+          "partes": 1
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "incienso",
+        "iso_e_super"
+      ],
+      "olor": "Incienso limpio y mineral.",
+      "uso": "Resinosos modernos."
+    },
+    {
+      "id": "A80",
+      "nivel": 1,
+      "nombre": "Incienso cítrico",
+      "familia": "resinoso",
+      "grupo": "resinoso",
+      "componentes": [
+        {
+          "material": "incienso",
+          "partes": 4
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 3
+        },
+        {
+          "material": "limon",
+          "partes": 1
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "incienso",
+        "bergamota_fcf"
+      ],
+      "olor": "Resina luminosa con cáscaras.",
+      "uso": "Salidas resinosas."
+    },
+    {
+      "id": "A81",
+      "nivel": 1,
+      "nombre": "Resina dulce",
+      "familia": "resinoso",
+      "grupo": "resinoso",
+      "componentes": [
+        {
+          "material": "benjui",
+          "partes": 4
+        },
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "incienso",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "benjui",
+        "labdano"
+      ],
+      "olor": "Bálsamo dulce y espeso.",
+      "uso": "Orientales balsámicos."
+    },
+    {
+      "id": "A82",
+      "nivel": 1,
+      "nombre": "Humo de templo",
+      "familia": "resinoso",
+      "grupo": "resinoso",
+      "componentes": [
+        {
+          "material": "incienso",
+          "partes": 4
+        },
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "vetiver",
+          "partes": 1
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        },
+        {
+          "material": "pachuli",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "incienso",
+        "labdano"
+      ],
+      "olor": "Templo con humo denso.",
+      "uso": "Resinosos oscuros."
+    },
+    {
+      "id": "A83",
+      "nivel": 1,
+      "nombre": "Ámbar seco",
+      "familia": "ámbar",
+      "grupo": "ámbar",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "fixamber",
+          "partes": 3
+        },
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "fixamber"
+      ],
+      "olor": "Ámbar seco y amaderado, poco dulce.",
+      "uso": "Ámbares masculinos."
+    },
+    {
+      "id": "A84",
+      "nivel": 1,
+      "nombre": "Ámbar floral",
+      "familia": "ámbar",
+      "grupo": "ámbar",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 2
+        },
+        {
+          "material": "pea",
+          "partes": 2
+        },
+        {
+          "material": "metil_ionona_gamma",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "pea"
+      ],
+      "olor": "Ámbar con flores.",
+      "uso": "Orientales florales."
+    },
+    {
+      "id": "A85",
+      "nivel": 1,
+      "nombre": "Ámbar de piel",
+      "familia": "ámbar",
+      "grupo": "ámbar",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "labdano",
+          "partes": 1.5
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1.5
+        },
+        {
+          "material": "benjui",
+          "partes": 1.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "ambrettolide"
+      ],
+      "olor": "Ámbar tibio pegado a la piel.",
+      "uso": "Fondos sensuales."
+    },
+    {
+      "id": "A86",
+      "nivel": 1,
+      "nombre": "Ámbar especiado",
+      "familia": "ámbar",
+      "grupo": "ámbar",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 2
+        },
+        {
+          "material": "naranja_dulce",
+          "partes": 1.5
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "cardamomo",
+          "partes": 0.8
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "cardamomo"
+      ],
+      "olor": "Ámbar con especias y naranja.",
+      "uso": "Orientales navideños."
+    },
+    {
+      "id": "A87",
+      "nivel": 1,
+      "nombre": "Chipre frutal",
+      "familia": "chipre",
+      "grupo": "chipre",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 5
+        },
+        {
+          "material": "pachuli",
+          "partes": 2
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        },
+        {
+          "material": "pea",
+          "partes": 1
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.8
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "pachuli",
+        "aldehido_c16"
+      ],
+      "olor": "Chipre con fruta roja.",
+      "uso": "Chipres modernos."
+    },
+    {
+      "id": "A88",
+      "nivel": 1,
+      "nombre": "Chipre verde",
+      "familia": "chipre",
+      "grupo": "chipre",
+      "componentes": [
+        {
+          "material": "bergamota_fcf",
+          "partes": 4
+        },
+        {
+          "material": "geranio",
+          "partes": 1.5
+        },
+        {
+          "material": "vetiver",
+          "partes": 1.5
+        },
+        {
+          "material": "veramoss",
+          "partes": 1
+        },
+        {
+          "material": "pachuli",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "geranio",
+        "veramoss"
+      ],
+      "olor": "Musgo, hojas y raíces.",
+      "uso": "Chipres verdes."
+    },
+    {
+      "id": "A89",
+      "nivel": 1,
+      "nombre": "Chipre de cuero",
+      "familia": "chipre",
+      "grupo": "chipre",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 3
+        },
+        {
+          "material": "bergamota_fcf",
+          "partes": 3
+        },
+        {
+          "material": "fixamber",
+          "partes": 2
+        },
+        {
+          "material": "veramoss",
+          "partes": 1
+        },
+        {
+          "material": "pachuli",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "veramoss"
+      ],
+      "olor": "Chipre oscuro con cuero.",
+      "uso": "Chipres masculinos."
+    },
+    {
+      "id": "A90",
+      "nivel": 1,
+      "nombre": "Fougère ámbar",
+      "familia": "fougère",
+      "grupo": "fougère",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 4
+        },
+        {
+          "material": "labdano",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "lavanda",
+        "labdano"
+      ],
+      "olor": "Lavanda y heno sobre ámbar.",
+      "uso": "Fougères orientales."
+    },
+    {
+      "id": "A91",
+      "nivel": 1,
+      "nombre": "Fougère acuática",
+      "familia": "fougère",
+      "grupo": "fougère",
+      "componentes": [
+        {
+          "material": "lavanda",
+          "partes": 3
+        },
+        {
+          "material": "dhm",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.2
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "iso_e_super",
+        "lavanda"
+      ],
+      "olor": "Fougère con aire de mar.",
+      "uso": "Fougères modernas."
+    },
+    {
+      "id": "A92",
+      "nivel": 1,
+      "nombre": "Almizcle dulce",
+      "familia": "almizclado",
+      "grupo": "almizclado",
+      "componentes": [
+        {
+          "material": "ethylene_brassylate",
+          "partes": 5
+        },
+        {
+          "material": "hedione",
+          "partes": 2
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1
+        },
+        {
+          "material": "vainillina",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "ethylene_brassylate",
+        "vainillina"
+      ],
+      "olor": "Almizcle cremoso y dulce.",
+      "uso": "Fondos suaves."
+    },
+    {
+      "id": "A93",
+      "nivel": 1,
+      "nombre": "Almizcle mineral",
+      "familia": "almizclado",
+      "grupo": "almizclado",
+      "componentes": [
+        {
+          "material": "ethylene_brassylate",
+          "partes": 4
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "dhm",
+          "partes": 1
+        },
+        {
+          "material": "fixamber",
+          "partes": 1
+        }
+      ],
+      "serie_carles": [
+        "ethylene_brassylate",
+        "dhm"
+      ],
+      "olor": "Piedra limpia, casi sin dulzor.",
+      "uso": "Fondos frescos."
+    },
+    {
+      "id": "A94",
+      "nivel": 1,
+      "nombre": "Segunda piel",
+      "familia": "almizclado",
+      "grupo": "almizclado",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 7
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 1.5
+        },
+        {
+          "material": "ethylene_brassylate",
+          "partes": 1.5
+        }
+      ],
+      "serie_carles": [
+        "iso_e_super",
+        "ethylene_brassylate"
+      ],
+      "olor": "Casi nada: tu piel, pero mejor.",
+      "uso": "Skin scents minimalistas."
+    },
+    {
+      "id": "A95",
+      "nivel": 1,
+      "nombre": "Cuero suave",
+      "familia": "cuero, tabaco y animal",
+      "grupo": "cuero, tabaco y animal",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 3
+        },
+        {
+          "material": "iso_e_super",
+          "partes": 3
+        },
+        {
+          "material": "fixamber",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "labdano",
+        "iso_e_super"
+      ],
+      "olor": "Cuero de guante.",
+      "uso": "Cueros elegantes."
+    },
+    {
+      "id": "A96",
+      "nivel": 1,
+      "nombre": "Heno seco",
+      "familia": "cuero, tabaco y animal",
+      "grupo": "cuero, tabaco y animal",
+      "componentes": [
+        {
+          "material": "fixamber",
+          "partes": 3
+        },
+        {
+          "material": "lavanda",
+          "partes": 1
+        },
+        {
+          "material": "benjui",
+          "partes": 1
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.3
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.3
+        }
+      ],
+      "serie_carles": [
+        "fixamber",
+        "veramoss"
+      ],
+      "olor": "Pajar en verano.",
+      "uso": "Fougères y tabacos."
+    },
+    {
+      "id": "A97",
+      "nivel": 1,
+      "nombre": "Piel animal",
+      "familia": "cuero, tabaco y animal",
+      "grupo": "cuero, tabaco y animal",
+      "componentes": [
+        {
+          "material": "labdano",
+          "partes": 2
+        },
+        {
+          "material": "ambrettolide",
+          "partes": 2
+        },
+        {
+          "material": "benjui",
+          "partes": 1.5
+        },
+        {
+          "material": "pachuli",
+          "partes": 0.5
+        },
+        {
+          "material": "rosa_absoluto",
+          "partes": 0.1
+        }
+      ],
+      "serie_carles": [
+        "ambrettolide",
+        "pachuli"
+      ],
+      "olor": "Calidez animal sin agresividad.",
+      "uso": "Fondos sensuales."
+    },
+    {
+      "id": "A98",
+      "nivel": 1,
+      "nombre": "Fogata en la playa",
+      "familia": "contraste experimental",
+      "grupo": "contraste experimental",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "incienso",
+          "partes": 3
+        },
+        {
+          "material": "dhm",
+          "partes": 1
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        },
+        {
+          "material": "calone",
+          "partes": 0.05
+        }
+      ],
+      "serie_carles": [
+        "incienso",
+        "dhm"
+      ],
+      "olor": "Humo de fogata con brisa de mar.",
+      "uso": "Experimentos de contraste frío y cálido."
+    },
+    {
+      "id": "A99",
+      "nivel": 1,
+      "nombre": "Frutilla y tierra",
+      "familia": "contraste experimental",
+      "grupo": "contraste experimental",
+      "componentes": [
+        {
+          "material": "pachuli",
+          "partes": 2
+        },
+        {
+          "material": "hedione",
+          "partes": 2
+        },
+        {
+          "material": "vainillina",
+          "partes": 1
+        },
+        {
+          "material": "aldehido_c16",
+          "partes": 0.5
+        },
+        {
+          "material": "vetiver",
+          "partes": 0.5
+        }
+      ],
+      "serie_carles": [
+        "aldehido_c16",
+        "vetiver"
+      ],
+      "olor": "Frutilla recién sacada de la tierra.",
+      "uso": "Experimentos de dulce contra terroso."
+    },
+    {
+      "id": "A100",
+      "nivel": 1,
+      "nombre": "Petricor imaginario",
+      "familia": "contraste experimental",
+      "grupo": "contraste experimental",
+      "componentes": [
+        {
+          "material": "iso_e_super",
+          "partes": 4
+        },
+        {
+          "material": "hedione",
+          "partes": 2
+        },
+        {
+          "material": "vetiver",
+          "partes": 1.5
+        },
+        {
+          "material": "pachuli",
+          "partes": 0.5
+        },
+        {
+          "material": "veramoss",
+          "partes": 0.3
+        },
+        {
+          "material": "calone",
+          "partes": 0.03
+        }
+      ],
+      "serie_carles": [
+        "vetiver",
+        "hedione"
+      ],
+      "olor": "Olor a tierra mojada después de la lluvia.",
+      "uso": "Experimentos de efecto atmosférico."
     }
   ],
   "bases": [

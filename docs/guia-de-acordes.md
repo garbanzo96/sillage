@@ -132,153 +132,445 @@ Ojo: Las dosis son de Galaxolide puro. Si lo compraste al 50% en IPM, regístral
 Almizcle cálido, semilla de ambreta, pera, polvo suave.  
 Ojo: Caro y muy tenaz: unas pocas partes bastan.
 
-## 2. Acordes simples (nivel 1)
+## 2. Acordes (nivel 1)
 
-Primero haz la serie de Carles con los dos materiales indicados (9:1, 7:3, 5:5, 3:7, 1:9). Después prepara el acorde completo con las partes de la fórmula.
+100 acordes ordenados por grupo olfativo. Primero haz la serie de Carles con los dos materiales indicados (9:1, 7:3, 5:5, 3:7, 1:9). Después prepara el acorde completo con las partes de la fórmula.
 
-**A01 Té de jazmín** (floral fresco)  
-Serie: Hedione con Bergamota FCF (aceite esencial)  
-Fórmula: Hedione 7 · Bergamota FCF (aceite esencial) 3  
-Olor: Jazmín aireado con té cítrico. El corazón de muchas colonias modernas.  
-Uso: Salida y corazón de frescos y florales.
+### Cítrico (8)
 
-**A02 Rosa básica** (floral)  
-Serie: Alcohol feniletílico (PEA) con Citronellol  
-Fórmula: Alcohol feniletílico (PEA) 5 · Citronellol 3 · Geranio (aceite esencial) 2  
-Olor: Rosa fresca y verde.  
-Uso: Base de cualquier rosa; súmale rosa absoluto para darle profundidad.
+**A10 Cítrico jugoso** · serie Naranja / Bergamota  
+Naranja 5 · Bergamota 3 · Limón 2  
+Jugo de cítricos mezclados. Salida de colonias y frescos.
 
-**A03 Rosa con alma** (floral)  
-Serie: Alcohol feniletílico (PEA) con Rosa absoluto  
-Fórmula: Alcohol feniletílico (PEA) 5 · Citronellol 3 · Geranio (aceite esencial) 2 · Rosa absoluto 0,2  
-Olor: La rosa básica con la miel y el vino del absoluto. Compárala con A02 en tiras paralelas.  
-Uso: Ejercicio de cuánto aporta un natural sobre una reconstrucción.
+**A25 Limonada** · serie Limón / Hedione  
+Limón 5 · Hedione 3 · Naranja 2 · Etil maltol 0,1  
+Limonada recién hecha con un toque de azúcar. Salidas alegres y veraniegas.
 
-**A04 Violeta empolvada** (floral empolvado)  
-Serie: Metil ionona gamma con Iso E Super  
-Fórmula: Metil ionona gamma 6 · Iso E Super 3 · Ambrettolide (Givaudan) 1  
-Olor: Violeta e iris sobre madera suave y almizcle.  
-Uso: Florales empolvados, cosméticos, lápiz labial.
+**A26 Cáscara amarga** · serie Bergamota / Vetiver  
+Bergamota 6 · Limón 2 · Vetiver 0,5 · Veramoss 0,2  
+Cáscara rallada con amargor verde. Salida de chipres y masculinos secos.
 
-**A05 Piel tibia** (almizclado)  
-Serie: Iso E Super con Ambrettolide (Givaudan)  
-Fórmula: Iso E Super 6 · Hedione 3 · Ambrettolide (Givaudan) 1  
-Olor: Piel limpia y tibia, difusa.  
-Uso: Fondo de casi cualquier perfume o skin scent solo.
+**A27 Naranja confitada** · serie Naranja / Vainillina  
+Naranja 6 · Vainillina 1 · Benjuí 1 · Etil maltol 0,2  
+Cáscara de naranja confitada. Puente entre cítricos y gourmands.
 
-**A06 Ámbar clásico** (ámbar)  
-Serie: Labdano clear absolute con Vainillina  
-Fórmula: Labdano clear absolute 3 · Benjuí (resinoide) 3 · Vainillina 2  
-Olor: Ámbar resinoso, dulce y cálido.  
-Uso: Orientales, gourmands, para darle calor a otras mezclas.
+**A28 Earl Grey** · serie Bergamota / Iso E Super  
+Bergamota 5 · Hedione 3 · Iso E Super 1,5 · Lavanda 0,5  
+Té negro con bergamota. Colonias elegantes y unisex.
 
-**A07 Caramelo** (gourmand)  
-Serie: Vainillina con Etil maltol  
-Fórmula: Vainillina 4 · Benjuí (resinoide) 3 · Etil maltol 0,3  
-Olor: Caramelo de vainilla, azúcar quemada.  
-Uso: Gourmands. Sube el etil maltol de a poco: empalaga rápido.
+**A29 Cítrico metálico** · serie DHM / Limón  
+DHM 5 · Limón 3 · Iso E Super 2  
+Cítrico frío y limpio, estilo deportivo. Frescos y deportivos.
 
-**A08 Frutilla con crema** (gourmand frutal)  
-Serie: Aldehído C-16 (frutilla) con Vainillina  
-Fórmula: Ethylene brassylate 4 · Vainillina 2 · Aldehído C-16 (frutilla) 1 · Etil maltol 0,2  
-Olor: Frutilla con crema y algo de algodón de azúcar.  
-Uso: Gourmands frutales.
+**A30 Azahar imaginario** · serie Naranja / Hedione  
+Naranja 4 · Hedione 4 · PEA 1 · Lavanda 0,5 · DHM 0,5  
+Recreación de flor de naranjo sin neroli. Colonias florales.
 
-**A09 Brisa marina** (acuático)  
-Serie: Dihydromyrcenol (DHM) con Hedione  
-Fórmula: Dihydromyrcenol (DHM) 5 · Hedione 5 · Calone (cristales) 0,05  
-Olor: Aire de mar, sandía tenue, limpio.  
-Uso: Acuáticos y deportivos. La Calone va como traza.
+**A31 Naranja al sol** · serie Naranja / Ethylene brassylate  
+Naranja 5 · Ethylene brassylate 2 · Hedione 2 · Ambrettolide 1  
+Naranja tibia sobre piel asoleada. Veraniegos y solares.
 
-**A10 Cítrico jugoso** (cítrico)  
-Serie: Naranja dulce (aceite esencial) con Bergamota FCF (aceite esencial)  
-Fórmula: Naranja dulce (aceite esencial) 5 · Bergamota FCF (aceite esencial) 3 · Limón (aceite esencial) 2  
-Olor: Jugo de cítricos mezclados.  
-Uso: Salida de colonias y frescos.
+### Aromático (6)
 
-**A11 Lavanda vainilla** (oriental aromático)  
-Serie: Lavanda angustifolia (aceite esencial) con Vainillina  
-Fórmula: Lavanda angustifolia (aceite esencial) 4 · Vainillina 1 · Labdano clear absolute 1  
-Olor: Lavanda suavizada por vainilla y ámbar.  
-Uso: Orientales aromáticos y fougères dulces.
+**A11 Lavanda vainilla** · serie Lavanda / Vainillina  
+Lavanda 4 · Vainillina 1 · Labdano 1  
+Lavanda suavizada por vainilla y ámbar. Orientales aromáticos y fougères dulces.
 
-**A12 Fougère sin cumarina** (fougère)  
-Serie: Lavanda angustifolia (aceite esencial) con Fixamber  
-Fórmula: Lavanda angustifolia (aceite esencial) 4 · Fixamber 1 · Geranio (aceite esencial) 1 · Veramoss (musgo de roble sintético) 0,3  
-Olor: Lavanda, heno seco y musgo. El Fixamber reemplaza a la cumarina que no tienes.  
-Uso: Fougères y barberías.
+**A24 Lavanda fresca** · serie Lavanda / DHM  
+Lavanda 5 · Bergamota 3 · DHM 2  
+Lavanda brillante y limpia. Salida de fougères modernas.
 
-**A13 Esqueleto de chipre** (chipre)  
-Serie: Bergamota FCF (aceite esencial) con Pachulí (aceite esencial)  
-Fórmula: Bergamota FCF (aceite esencial) 6 · Pachulí (aceite esencial) 3 · Labdano clear absolute 2 · Veramoss (musgo de roble sintético) 1  
-Olor: Contraste entre cítrico brillante y musgo oscuro.  
-Uso: Chipres. Súmale una rosa para un chipre floral.
+**A32 Monasterio** · serie Lavanda / Incienso  
+Lavanda 5 · Incienso 2 · Labdano 1  
+Lavanda e incienso, recogido y sobrio. Aromáticos resinosos.
 
-**A14 Incienso de iglesia** (resinoso)  
-Serie: Incienso de Somalia (olíbano, aceite esencial) con Benjuí (resinoide)  
-Fórmula: Incienso de Somalia (olíbano, aceite esencial) 5 · Benjuí (resinoide) 3 · Labdano clear absolute 2  
-Olor: Iglesia antigua, resinas quemadas, dulzor balsámico.  
-Uso: Resinosos, amaderados oscuros.
+**A33 Cardamomo helado** · serie Cardamomo / DHM  
+DHM 4 · Iso E Super 4 · Cardamomo 2  
+Especia fría y luminosa. Salida de amaderados modernos.
 
-**A15 Té especiado** (aromático especiado)  
-Serie: Hedione con Cardamomo (aceite esencial)  
-Fórmula: Hedione 6 · Cardamomo (aceite esencial) 2 · Bergamota FCF (aceite esencial) 2  
-Olor: Té con cardamomo, fresco y luminoso.  
-Uso: Salida especiada de frescos y amaderados.
+**A34 Lavanda cosmética** · serie Lavanda / Metil ionona  
+Lavanda 4 · Metil ionona 3 · Ambrettolide 1  
+Lavanda empolvada, polvo de arroz. Aromáticos suaves y unisex.
 
-**A16 Vetiver fresco** (amaderado fresco)  
-Serie: Bergamota FCF (aceite esencial) con Vetiver (aceite esencial)  
-Fórmula: Bergamota FCF (aceite esencial) 5 · Vetiver (aceite esencial) 3 · Iso E Super 2  
-Olor: Raíz limpia con cítrico; masculino clásico.  
-Uso: Amaderados frescos.
+**A36 Lavanda y sándalo** · serie Lavanda / Sándalo  
+Lavanda 4 · Sándalo 4 · Ethylene brassylate 2  
+Lavanda cremosa sobre madera. Aromáticos para la noche.
 
-**A17 Sándalo lácteo** (amaderado cremoso)  
-Serie: Sándalo (aceite) con Vainillina  
-Fórmula: Sándalo (aceite) 5 · Ambrettolide (Givaudan) 1 · Vainillina 0,5 · Ebanol 0,1  
-Olor: Madera cremosa, leche tibia.  
-Uso: Orientales cremosos, florales blancos.
+### Acuático y fresco (7)
 
-**A18 Almizcle limpio** (almizclado)  
-Serie: Galaxolide con Ethylene brassylate  
-Fórmula: Galaxolide 5 · Ethylene brassylate 3 · Ambrettolide (Givaudan) 1  
-Olor: Ropa recién lavada, piel limpia.  
-Uso: Fondo limpio; no lo combines con mucho DHM.
+**A09 Brisa marina** · serie DHM / Hedione  
+DHM 5 · Hedione 5 · Calone 0,05  
+Aire de mar, sandía tenue, limpio. Acuáticos y deportivos. La Calone va como traza.
 
-**A19 Pachulí chocolate** (oriental gourmand)  
-Serie: Pachulí (aceite esencial) con Vainillina  
-Fórmula: Pachulí (aceite esencial) 3 · Vainillina 2 · Labdano clear absolute 1 · Etil maltol 0,1  
-Olor: Cacao oscuro, tierra dulce.  
-Uso: Orientales modernos y gourmands oscuros.
+**A37 Piel salada** · serie Ambrettolide / Fixamber  
+Iso E Super 6 · Fixamber 2 · Ambrettolide 1 · Calone 0,05  
+Piel después del mar. Acuáticos sensuales.
 
-**A20 Tabaco dulce** (ámbar)  
-Serie: Fixamber con Benjuí (resinoide)  
-Fórmula: Fixamber 3 · Benjuí (resinoide) 2 · Labdano clear absolute 1 · Vainillina 1  
-Olor: Hoja de tabaco seca endulzada con bálsamo.  
-Uso: Orientales amaderados.
+**A38 Sandía** · serie Hedione / Aldehído C-16  
+Hedione 5 · Naranja 2 · Aldehído C-16 0,3 · Calone 0,1  
+Sandía jugosa y fría. Frescos frutales.
 
-**A21 Rosa frutal** (floral frutal)  
-Serie: Alcohol feniletílico (PEA) con Aldehído C-16 (frutilla)  
-Fórmula: Alcohol feniletílico (PEA) 5 · Hedione 2,5 · Citronellol 2 · Aldehído C-16 (frutilla) 0,5  
-Olor: Rosa con frutilla madura.  
-Uso: Florales frutales juveniles.
+**A39 Lluvia en el jardín** · serie Hedione / Citronellol  
+Hedione 6 · DHM 2 · Citronellol 1 · Calone 0,05  
+Flores mojadas, aire limpio. Florales acuáticos.
 
-**A22 Naranja especiada** (cítrico especiado)  
-Serie: Naranja dulce (aceite esencial) con Cardamomo (aceite esencial)  
-Fórmula: Naranja dulce (aceite esencial) 6 · Cardamomo (aceite esencial) 1 · Incienso de Somalia (olíbano, aceite esencial) 1  
-Olor: Naranja con especias y resina, navideño.  
-Uso: Salida de orientales e inciensos.
+**A40 Aire de montaña** · serie DHM / Lavanda  
+DHM 4 · Iso E Super 3 · Lavanda 2 · Vetiver 0,5 · Calone 0,03  
+Aire frío con hierbas y raíces. Frescos aromáticos.
 
-**A23 Madera ambarada seca** (amaderado)  
-Serie: Iso E Super con Fixamber  
-Fórmula: Iso E Super 5 · Fixamber 2 · Vetiver (aceite esencial) 1  
-Olor: Madera seca y ambarada, moderna.  
-Uso: Fondo de masculinos modernos.
+**A41 Ropa al sol** · serie Galaxolide / DHM  
+Galaxolide 4 · Hedione 3 · DHM 2 · Ethylene brassylate 1  
+Ropa recién lavada secándose al sol. Es justo el efecto suavizante, a propósito. Para entender ese efecto y luego evitarlo o usarlo en dosis bajas.
 
-**A24 Lavanda fresca** (aromático)  
-Serie: Lavanda angustifolia (aceite esencial) con Dihydromyrcenol (DHM)  
-Fórmula: Lavanda angustifolia (aceite esencial) 5 · Bergamota FCF (aceite esencial) 3 · Dihydromyrcenol (DHM) 2  
-Olor: Lavanda brillante y limpia.  
-Uso: Salida de fougères modernas.
+**A42 Brisa cítrica** · serie Limón / Bergamota  
+Bergamota 5 · Hedione 3 · Limón 2 · Calone 0,05  
+Cítricos con brisa marina. Salida de acuáticos.
+
+### Floral rosa (11)
+
+**A02 Rosa básica** · serie PEA / Citronellol  
+PEA 5 · Citronellol 3 · Geranio 2  
+Rosa fresca y verde. Base de cualquier rosa; súmale rosa absoluto para darle profundidad.
+
+**A03 Rosa con alma** · serie PEA / Rosa absoluto  
+PEA 5 · Citronellol 3 · Geranio 2 · Rosa absoluto 0,2  
+La rosa básica con la miel y el vino del absoluto. Compárala con A02 en tiras paralelas. Ejercicio de cuánto aporta un natural sobre una reconstrucción.
+
+**A21 Rosa frutal** · serie PEA / Aldehído C-16  
+PEA 5 · Hedione 2,5 · Citronellol 2 · Aldehído C-16 0,5  
+Rosa con frutilla madura. Florales frutales juveniles.
+
+**A43 Rosa de té** · serie PEA / Hedione  
+PEA 4 · Hedione 3 · Citronellol 2 · Bergamota 1  
+Rosa fresca y transparente, con algo de té. Florales diurnos.
+
+**A44 Rosa labial** · serie PEA / Metil ionona  
+PEA 4 · Metil ionona 3 · Citronellol 2 · Ambrettolide 0,5 · Vainillina 0,3  
+Rosa empolvada, como un lápiz labial. Florales empolvados.
+
+**A45 Rosa oscura** · serie PEA / Pachulí  
+PEA 4 · Pachulí 2 · Citronellol 2 · Labdano 0,5 · Rosa absoluto 0,3  
+Rosa y pachulí, profunda y moderna. Orientales florales.
+
+**A46 Rosa e incienso** · serie PEA / Incienso  
+PEA 4 · Incienso 2 · Citronellol 2 · Benjuí 1  
+Rosa litúrgica entre resinas. Florales resinosos.
+
+**A47 Tallo de rosa** · serie Geranio / PEA  
+Geranio 3 · Citronellol 3 · PEA 3 · Vetiver 0,3  
+Rosa verde, tallo y hoja. Florales verdes.
+
+**A48 Rosa sobre madera** · serie PEA / Sándalo  
+PEA 4 · Iso E Super 3 · Citronellol 2 · Sándalo 2 · Ebanol 0,1  
+Rosa cremosa sobre sándalo. Florales amaderados.
+
+**A49 Rosa metálica** · serie Citronellol / Iso E Super  
+Citronellol 3 · PEA 3 · Iso E Super 3 · DHM 1 · Rosa absoluto 0,1  
+Rosa fría y moderna. Florales minimalistas.
+
+**A50 Rosa y vino** · serie Rosa absoluto / Labdano  
+PEA 4 · Benjuí 1 · Labdano 0,5 · Rosa absoluto 0,5 · Aldehído C-16 0,2  
+Rosa con vino tinto y bálsamo. Florales nocturnos.
+
+### Floral aireado (5)
+
+**A01 Té de jazmín** · serie Hedione / Bergamota  
+Hedione 7 · Bergamota 3  
+Jazmín aireado con té cítrico. El corazón de muchas colonias modernas. Salida y corazón de frescos y florales.
+
+**A51 Jazmín de té verde** · serie Hedione / DHM  
+Hedione 7 · Iso E Super 1,5 · DHM 1 · Lavanda 0,5  
+Jazmín transparente con té verde. Frescos florales.
+
+**A52 Flor de piel** · serie Hedione / Ethylene brassylate  
+Hedione 5 · Ethylene brassylate 3 · Ambrettolide 1 · PEA 1  
+Floral difuso que se funde con la piel. Skin scents florales.
+
+**A53 Floral cremoso** · serie Hedione / Sándalo  
+Hedione 5 · Sándalo 3 · PEA 1 · Ambrettolide 0,5 · Vainillina 0,3  
+Flor blanca cremosa. Florales cálidos.
+
+**A54 Magnolia imaginaria** · serie Hedione / Limón  
+Hedione 6 · Limón 1 · Citronellol 1 · Metil ionona 1 · Bergamota 1  
+Flor grande, limonada y cremosa. Florales luminosos.
+
+### Empolvado (5)
+
+**A04 Violeta empolvada** · serie Metil ionona / Iso E Super  
+Metil ionona 6 · Iso E Super 3 · Ambrettolide 1  
+Violeta e iris sobre madera suave y almizcle. Florales empolvados, cosméticos, lápiz labial.
+
+**A55 Iris de madera** · serie Metil ionona / Fixamber  
+Metil ionona 5 · Iso E Super 4 · Ambrettolide 1 · Fixamber 0,5  
+Iris y violeta sobre madera seca. Empolvados amaderados.
+
+**A56 Polvo de arroz** · serie Metil ionona / Ethylene brassylate  
+Metil ionona 4 · Ethylene brassylate 4 · Hedione 1,5 · Vainillina 0,5  
+Polvo cosmético suave. Empolvados femeninos.
+
+**A57 Caramelo de violeta** · serie Metil ionona / Etil maltol  
+Metil ionona 5 · Ethylene brassylate 3 · Aldehído C-16 0,2 · Etil maltol 0,15  
+Pastilla de violeta. Empolvados gourmand.
+
+**A58 Talco** · serie Galaxolide / Metil ionona  
+Galaxolide 3 · Metil ionona 3 · Ethylene brassylate 3 · Lavanda 0,5 · Vainillina 0,3  
+Talco de bebé. Fondos limpios y empolvados.
+
+### Frutal (4)
+
+**A59 Frutilla silvestre** · serie Aldehído C-16 / Hedione  
+Hedione 4 · Naranja 2 · Aldehído C-16 1 · Geranio 0,3  
+Frutilla fresca con hoja verde. Frutales frescos.
+
+**A60 Fruta tropical imaginaria** · serie Naranja / Aldehído C-16  
+Naranja 4 · Hedione 3 · Aldehído C-16 0,5 · Etil maltol 0,1 · Calone 0,05  
+Mezcla de melón, sandía y naranja. Frutales veraniegos.
+
+**A61 Mermelada** · serie Aldehído C-16 / Benjuí  
+Benjuí 2 · Aldehído C-16 1 · Vainillina 1 · Etil maltol 0,3  
+Mermelada de frutilla. Frutales gourmand.
+
+**A62 Pera almizclada** · serie Ambrettolide / Hedione  
+Hedione 3 · Ambrettolide 2 · Ethylene brassylate 2 · Naranja 1 · Aldehído C-16 0,1  
+Pera suave, aprovechando la faceta frutal del Ambrettolide. Frutales almizclados.
+
+### Gourmand (9)
+
+**A07 Caramelo** · serie Vainillina / Etil maltol  
+Vainillina 4 · Benjuí 3 · Etil maltol 0,3  
+Caramelo de vainilla, azúcar quemada. Gourmands. Sube el etil maltol de a poco: empalaga rápido.
+
+**A08 Frutilla con crema** · serie Aldehído C-16 / Vainillina  
+Ethylene brassylate 4 · Vainillina 2 · Aldehído C-16 1 · Etil maltol 0,2  
+Frutilla con crema y algo de algodón de azúcar. Gourmands frutales.
+
+**A19 Pachulí chocolate** · serie Pachulí / Vainillina  
+Pachulí 3 · Vainillina 2 · Labdano 1 · Etil maltol 0,1  
+Cacao oscuro, tierra dulce. Orientales modernos y gourmands oscuros.
+
+**A63 Algodón de azúcar** · serie Etil maltol / Ethylene brassylate  
+Ethylene brassylate 4 · Vainillina 1 · Etil maltol 0,5 · Aldehído C-16 0,2  
+Algodón de azúcar de feria. Gourmands juveniles.
+
+**A64 Vainilla bourbon** · serie Vainillina / Fixamber  
+Vainillina 3 · Benjuí 3 · Sándalo 1 · Labdano 0,5 · Fixamber 0,5  
+Vainilla oscura y licorosa. Gourmands adultos.
+
+**A65 Crème brûlée** · serie Vainillina / Sándalo  
+Vainillina 3 · Sándalo 2 · Benjuí 1 · Ambrettolide 0,5 · Etil maltol 0,3  
+Crema quemada con costra de azúcar. Gourmands cremosos.
+
+**A66 Chocolate con naranja** · serie Pachulí / Naranja  
+Naranja 3 · Pachulí 2 · Vainillina 2 · Labdano 0,5 · Etil maltol 0,1  
+Chocolate amargo con cáscara de naranja. Gourmands oscuros.
+
+**A67 Leche de vainilla** · serie Vainillina / Ethylene brassylate  
+Sándalo 3 · Ethylene brassylate 3 · Vainillina 2 · Ebanol 0,1  
+Leche tibia con vainilla. Gourmands suaves.
+
+**A68 Pan de pascua** · serie Cardamomo / Vainillina  
+Vainillina 2 · Benjuí 2 · Cardamomo 1 · Naranja 1 · Etil maltol 0,1  
+Pan dulce con especias y fruta confitada. Gourmands especiados.
+
+### Especiado (5)
+
+**A15 Té especiado** · serie Hedione / Cardamomo  
+Hedione 6 · Cardamomo 2 · Bergamota 2  
+Té con cardamomo, fresco y luminoso. Salida especiada de frescos y amaderados.
+
+**A22 Naranja especiada** · serie Naranja / Cardamomo  
+Naranja 6 · Cardamomo 1 · Incienso 1  
+Naranja con especias y resina, navideño. Salida de orientales e inciensos.
+
+**A69 Chai** · serie Cardamomo / Benjuí  
+Hedione 3 · Cardamomo 1,5 · Vainillina 1 · Benjuí 1 · Sándalo 1  
+Té especiado con leche. Especiados cálidos.
+
+**A70 Especia resinosa** · serie Cardamomo / Incienso  
+Incienso 3 · Iso E Super 3 · Labdano 1 · Cardamomo 1  
+Especias y resinas secas. Orientales especiados.
+
+**A71 Rosa persa** · serie Cardamomo / PEA  
+PEA 3 · Sándalo 2 · Cardamomo 1 · Citronellol 1 · Rosa absoluto 0,2  
+Rosa con cardamomo y sándalo. Orientales florales.
+
+### Amaderado seco (6)
+
+**A16 Vetiver fresco** · serie Bergamota / Vetiver  
+Bergamota 5 · Vetiver 3 · Iso E Super 2  
+Raíz limpia con cítrico; masculino clásico. Amaderados frescos.
+
+**A23 Madera ambarada seca** · serie Iso E Super / Fixamber  
+Iso E Super 5 · Fixamber 2 · Vetiver 1  
+Madera seca y ambarada, moderna. Fondo de masculinos modernos.
+
+**A72 Lápiz recién tajado** · serie Iso E Super / Vetiver  
+Iso E Super 6 · Fixamber 1 · Vetiver 0,5 · Cardamomo 0,2  
+Madera de lápiz y viruta. Amaderados limpios.
+
+**A73 Madera ahumada** · serie Vetiver / Incienso  
+Vetiver 3 · Iso E Super 3 · Fixamber 2 · Incienso 1  
+Madera con humo. Amaderados oscuros.
+
+**A74 Tierra seca** · serie Vetiver / Pachulí  
+Iso E Super 4 · Vetiver 2 · Pachulí 2 · Veramoss 0,3  
+Tierra caliente y raíces. Amaderados terrosos.
+
+**A75 Madera de barco** · serie Fixamber / DHM  
+Iso E Super 5 · Fixamber 2 · Vetiver 1 · DHM 1 · Calone 0,05  
+Madera gastada por la sal. Amaderados acuáticos.
+
+### Amaderado cremoso (4)
+
+**A17 Sándalo lácteo** · serie Sándalo / Vainillina  
+Sándalo 5 · Ambrettolide 1 · Vainillina 0,5 · Ebanol 0,1  
+Madera cremosa, leche tibia. Orientales cremosos, florales blancos.
+
+**A76 Sándalo seco** · serie Sándalo / Iso E Super  
+Sándalo 4 · Iso E Super 3 · Vetiver 0,5 · Ebanol 0,2  
+Sándalo con borde seco. Amaderados unisex.
+
+**A77 Sándalo ambarado** · serie Sándalo / Labdano  
+Sándalo 4 · Benjuí 2 · Iso E Super 2 · Labdano 1  
+Sándalo cálido y resinoso. Orientales amaderados.
+
+**A78 Cachemira** · serie Sándalo / Ambrettolide  
+Sándalo 3 · Ethylene brassylate 3 · Ambrettolide 1 · Fixamber 1 · Vainillina 0,3  
+Suéter suave y tibio. Fondos envolventes.
+
+### Resinoso (5)
+
+**A14 Incienso de iglesia** · serie Incienso / Benjuí  
+Incienso 5 · Benjuí 3 · Labdano 2  
+Iglesia antigua, resinas quemadas, dulzor balsámico. Resinosos, amaderados oscuros.
+
+**A79 Incienso frío** · serie Incienso / Iso E Super  
+Incienso 5 · Iso E Super 3 · DHM 1 · Vetiver 0,5  
+Incienso limpio y mineral. Resinosos modernos.
+
+**A80 Incienso cítrico** · serie Incienso / Bergamota  
+Incienso 4 · Bergamota 3 · Limón 1 · Labdano 1  
+Resina luminosa con cáscaras. Salidas resinosas.
+
+**A81 Resina dulce** · serie Benjuí / Labdano  
+Benjuí 4 · Labdano 2 · Vainillina 1 · Incienso 1  
+Bálsamo dulce y espeso. Orientales balsámicos.
+
+**A82 Humo de templo** · serie Incienso / Labdano  
+Incienso 4 · Labdano 2 · Vetiver 1 · Fixamber 1 · Pachulí 0,5  
+Templo con humo denso. Resinosos oscuros.
+
+### Ámbar (5)
+
+**A06 Ámbar clásico** · serie Labdano / Vainillina  
+Labdano 3 · Benjuí 3 · Vainillina 2  
+Ámbar resinoso, dulce y cálido. Orientales, gourmands, para darle calor a otras mezclas.
+
+**A83 Ámbar seco** · serie Labdano / Fixamber  
+Iso E Super 4 · Fixamber 3 · Labdano 2 · Vainillina 0,5  
+Ámbar seco y amaderado, poco dulce. Ámbares masculinos.
+
+**A84 Ámbar floral** · serie Labdano / PEA  
+Labdano 2 · Benjuí 2 · PEA 2 · Metil ionona 1 · Vainillina 1  
+Ámbar con flores. Orientales florales.
+
+**A85 Ámbar de piel** · serie Labdano / Ambrettolide  
+Iso E Super 4 · Labdano 1,5 · Ambrettolide 1,5 · Benjuí 1,5 · Vainillina 0,5  
+Ámbar tibio pegado a la piel. Fondos sensuales.
+
+**A86 Ámbar especiado** · serie Labdano / Cardamomo  
+Labdano 2 · Benjuí 2 · Naranja 1,5 · Vainillina 1 · Cardamomo 0,8  
+Ámbar con especias y naranja. Orientales navideños.
+
+### Chipre (4)
+
+**A13 Esqueleto de chipre** · serie Bergamota / Pachulí  
+Bergamota 6 · Pachulí 3 · Labdano 2 · Veramoss 1  
+Contraste entre cítrico brillante y musgo oscuro. Chipres. Súmale una rosa para un chipre floral.
+
+**A87 Chipre frutal** · serie Pachulí / Aldehído C-16  
+Bergamota 5 · Pachulí 2 · Labdano 1 · PEA 1 · Veramoss 0,8 · Aldehído C-16 0,3  
+Chipre con fruta roja. Chipres modernos.
+
+**A88 Chipre verde** · serie Geranio / Veramoss  
+Bergamota 4 · Geranio 1,5 · Vetiver 1,5 · Veramoss 1 · Pachulí 1  
+Musgo, hojas y raíces. Chipres verdes.
+
+**A89 Chipre de cuero** · serie Labdano / Veramoss  
+Labdano 3 · Bergamota 3 · Fixamber 2 · Veramoss 1 · Pachulí 1  
+Chipre oscuro con cuero. Chipres masculinos.
+
+### Fougère (4)
+
+**A12 Fougère sin cumarina** · serie Lavanda / Fixamber  
+Lavanda 4 · Fixamber 1 · Geranio 1 · Veramoss 0,3  
+Lavanda, heno seco y musgo. El Fixamber reemplaza a la cumarina que no tienes. Fougères y barberías.
+
+**A35 Barbería fresca** · serie Lavanda / Geranio  
+Lavanda 4 · Bergamota 3 · Geranio 2 · Fixamber 1  
+Lavanda y geranio de barbería. Fougères clásicas.
+
+**A90 Fougère ámbar** · serie Lavanda / Labdano  
+Lavanda 4 · Labdano 1 · Vainillina 1 · Fixamber 1 · Veramoss 0,3  
+Lavanda y heno sobre ámbar. Fougères orientales.
+
+**A91 Fougère acuática** · serie Iso E Super / Lavanda  
+Lavanda 3 · DHM 3 · Iso E Super 3 · Veramoss 0,2 · Calone 0,05  
+Fougère con aire de mar. Fougères modernas.
+
+### Almizclado (5)
+
+**A05 Piel tibia** · serie Iso E Super / Ambrettolide  
+Iso E Super 6 · Hedione 3 · Ambrettolide 1  
+Piel limpia y tibia, difusa. Fondo de casi cualquier perfume o skin scent solo.
+
+**A18 Almizcle limpio** · serie Galaxolide / Ethylene brassylate  
+Galaxolide 5 · Ethylene brassylate 3 · Ambrettolide 1  
+Ropa recién lavada, piel limpia. Fondo limpio; no lo combines con mucho DHM.
+
+**A92 Almizcle dulce** · serie Ethylene brassylate / Vainillina  
+Ethylene brassylate 5 · Hedione 2 · Ambrettolide 1 · Vainillina 0,5  
+Almizcle cremoso y dulce. Fondos suaves.
+
+**A93 Almizcle mineral** · serie Ethylene brassylate / DHM  
+Ethylene brassylate 4 · Iso E Super 4 · DHM 1 · Fixamber 1  
+Piedra limpia, casi sin dulzor. Fondos frescos.
+
+**A94 Segunda piel** · serie Iso E Super / Ethylene brassylate  
+Iso E Super 7 · Ambrettolide 1,5 · Ethylene brassylate 1,5  
+Casi nada: tu piel, pero mejor. Skin scents minimalistas.
+
+### Cuero, tabaco y animal (4)
+
+**A20 Tabaco dulce** · serie Fixamber / Benjuí  
+Fixamber 3 · Benjuí 2 · Labdano 1 · Vainillina 1  
+Hoja de tabaco seca endulzada con bálsamo. Orientales amaderados.
+
+**A95 Cuero suave** · serie Labdano / Iso E Super  
+Labdano 3 · Iso E Super 3 · Fixamber 2 · Benjuí 1 · Vetiver 0,5  
+Cuero de guante. Cueros elegantes.
+
+**A96 Heno seco** · serie Fixamber / Veramoss  
+Fixamber 3 · Lavanda 1 · Benjuí 1 · Veramoss 0,3 · Vetiver 0,3  
+Pajar en verano. Fougères y tabacos.
+
+**A97 Piel animal** · serie Ambrettolide / Pachulí  
+Labdano 2 · Ambrettolide 2 · Benjuí 1,5 · Pachulí 0,5 · Rosa absoluto 0,1  
+Calidez animal sin agresividad. Fondos sensuales.
+
+### Contraste experimental (3)
+
+**A98 Fogata en la playa** · serie Incienso / DHM  
+Iso E Super 4 · Incienso 3 · DHM 1 · Vetiver 0,5 · Calone 0,05  
+Humo de fogata con brisa de mar. Experimentos de contraste frío y cálido.
+
+**A99 Frutilla y tierra** · serie Aldehído C-16 / Vetiver  
+Pachulí 2 · Hedione 2 · Vainillina 1 · Aldehído C-16 0,5 · Vetiver 0,5  
+Frutilla recién sacada de la tierra. Experimentos de dulce contra terroso.
+
+**A100 Petricor imaginario** · serie Vetiver / Hedione  
+Iso E Super 4 · Hedione 2 · Vetiver 1,5 · Pachulí 0,5 · Veramoss 0,3 · Calone 0,03  
+Olor a tierra mojada después de la lluvia. Experimentos de efecto atmosférico.
 
 ## 3. Bases (nivel 2)
 

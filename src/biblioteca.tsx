@@ -39,7 +39,7 @@ const ratings = ["excelente", "buena", "experimental", "evitar"];
 const pairs = [...seed.compatibilidades].sort(
   (x, y) => ratings.indexOf(x.valoracion) - ratings.indexOf(y.valoracion),
 );
-export const family = (r: Recipe) => r.familia || r.tipo || "";
+export const family = (r: Recipe) => r.grupo || r.familia || r.tipo || "";
 export function available(lines: Line[]) {
   return flatten(lines)
     .filter((l) => mats().find((m) => m.id === l.ref)?.activo === false)
@@ -69,7 +69,12 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
     [only, O] = useState(true);
   const i = Math.max(0, groups.indexOf(tab || "")),
     rs = [seed.acordes, seed.bases, seed.perfumes][i] as Recipe[] | undefined;
-  const options = rs ? [...new Set(rs.map(family))] : ratings;
+  const order = seed.grupos_olfativos as string[];
+  const options = rs
+    ? [...new Set(rs.map(family))].sort(
+        (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99),
+      )
+    : ratings;
   const list = rs?.filter(
     (r) =>
       (!f || family(r) === f) &&
@@ -104,7 +109,9 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
       <Filter q={q} set={Q} hint="Aroma, fórmula o ingrediente" />
       <div className="two">
         <Select
-          title={i === 3 ? "Valoración" : i === 2 ? "Concentración" : "Familia"}
+          title={
+            ["Grupo olfativo", "Familia", "Concentración", "Valoración"][i]
+          }
           v={f}
           opts={[["", "Todas"], ...options]}
           set={F}

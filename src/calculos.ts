@@ -45,6 +45,7 @@ export type Recipe = {
   id: string;
   nombre: string;
   familia?: string;
+  grupo?: string;
   olor: string;
   uso?: string;
   serie_carles?: string[];

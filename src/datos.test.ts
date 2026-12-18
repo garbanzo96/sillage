@@ -59,7 +59,7 @@ it("rechaza respaldos inválidos sin cambiar datos locales", () => {
   expect(s.mixes).toEqual([]);
 });
 it("todas las fórmulas usan solo los 29 materiales de la guía", () => {
-  expect(recipes).toHaveLength(48);
+  expect(recipes).toHaveLength(124);
   for (const r of recipes)
     for (const l of flatten(parts(r)))
       expect(seed.materiales.some((m) => m.id === l.ref)).toBe(true);

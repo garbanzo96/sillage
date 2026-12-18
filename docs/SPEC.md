@@ -169,7 +169,7 @@ Navegación inferior fija con cuatro pestañas: **Inicio**, **Mezclas**, **Bibli
 
 ### Biblioteca
 - Pestañas: Acordes, Bases, Perfumes, Combinaciones.
-- Filtro por familia y buscador.
+- Filtro por grupo olfativo (campo `grupo` de los acordes y lista `grupos_olfativos` de la semilla) y buscador. La semilla trae 100 acordes.
 - Ficha: olor, fórmula con nombres de materiales, uso, par de la serie (en acordes), núcleo (en bases), desglose aplanado (en perfumes).
 - Acciones: **Preparar** (pide lote y crea una mezcla propia), **Hacer serie** (acordes), **Combinar con…** (bases: lista de compatibilidades ordenada por valoración; al elegir una, ofrece crear la mezcla con la proporción sugerida o una serie dentro del rango).
 - Las combinaciones marcadas "evitar" se muestran con su motivo y sin botón de crear.
