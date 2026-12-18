@@ -1,8 +1,24 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { ChevronRight, Search, X, Minus, Plus } from "lucide-react";
 import Dexie from "dexie";
-import { initial, materials, restore, type Data, photo } from "./datos";
-import { recipe, mix, asBase, type Line, type Mix, uid } from "./calculos";
+import {
+  reconcile,
+  initial,
+  materials,
+  restore,
+  type Data,
+  photo,
+} from "./datos";
+import {
+  resize,
+  finalMass,
+  recipe,
+  mix,
+  asBase,
+  type Line,
+  type Mix,
+  uid,
+} from "./calculos";
 const db = new Dexie("sillage-lab-v3");
 db.version(1).stores({ books: "id" });
 export const book = db.table<{ id: string; data: Data; revision: number }>(
@@ -14,7 +30,7 @@ export let s = initial(),
   problem = "";
 export const refresh = () => window.dispatchEvent(new Event("sillage"));
 export function load(data: Data, revision: number) {
-  s = data;
+  s = reconcile(data);
   rev = revision;
   refresh();
 }
@@ -25,7 +41,7 @@ export async function boot() {
     const draft = JSON.parse(pending);
     if (draft.revision > (b?.revision ?? 0)) {
       rev = b?.revision ?? 0;
-      save(draft.data);
+      save(reconcile(draft.data));
       return;
     }
     sessionStorage.removeItem("sillage-pending");
@@ -88,7 +104,24 @@ export const put = (m: Mix, open = false) => {
   });
   if (open) edit(m.id);
 };
-export const mats = () => materials(s);
+let lastEdits: Data["edits"] | undefined, cache: ReturnType<typeof materials>;
+export function mats() {
+  if (s.edits !== lastEdits) {
+    cache = materials(s);
+    lastEdits = s.edits;
+  }
+  return cache;
+}
+export const sortStock = (
+  a: { activo?: boolean; nombre: string },
+  b: { activo?: boolean; nombre: string },
+) =>
+  Number(a.activo === false) - Number(b.activo === false) ||
+  a.nombre.localeCompare(b.nombre, "es");
+export const fromStock = (ref: string, d = 10): Line => {
+  const b = s.bottles.find((x) => x.ref === ref);
+  return b ? { ref, p: 1, frasco: b.id, d: b.d, sol: b.sol } : { ref, p: 1, d };
+};
 export const find = (id: string) => s.mixes.find((m) => m.id === id);
 export const name = (id: string) =>
   recipe(id)?.nombre ??
@@ -98,15 +131,28 @@ export const name = (id: string) =>
 export const label = (l: Line) => l.alias || name(l.ref);
 export const line = (ref: string): Line => {
   const m = find(ref);
-  return m ? asBase(m) : { ref, p: 1 };
+  return m ? asBase(m) : fromStock(ref);
 };
 export const create = (list: Line[] = [], kind = "Acorde") => {
-  const m = mix("Mezcla " + (s.mixes.length + 1), list, kind);
+  const m = resize(
+    { ...mix("Mezcla " + (s.mixes.length + 1), list, kind), stock: 10 },
+    5,
+  );
   put(m);
-  go("mezclas/" + m.id + (list.length === 1 ? "/agregar" : ""));
+  go("mezclas/" + m.id);
 };
-export const fmt = (x: number, d = 3) =>
-  x.toLocaleString("es-CL", { maximumFractionDigits: d, useGrouping: false });
+const formats = new Map<number, Intl.NumberFormat>();
+export function fmt(x: number, d = 3) {
+  if (!formats.has(d))
+    formats.set(
+      d,
+      new Intl.NumberFormat("es-CL", {
+        maximumFractionDigits: d,
+        useGrouping: false,
+      }),
+    );
+  return formats.get(d)!.format(x);
+}
 export const date = (x: number) =>
   new Date(x).toLocaleDateString("es-CL", {
     day: "numeric",
@@ -125,6 +171,11 @@ export const kinds = ["Acorde", "Base", "Perfume", "Serie"];
 export const states = ["Borrador", "Pesada", "Macerando", "Lista"];
 export let notice: { text: string; undo?: () => void } | undefined;
 let timer = 0;
+export function dismiss() {
+  clearTimeout(timer);
+  notice = undefined;
+  refresh();
+}
 export function toast(text: string, undo?: () => void) {
   clearTimeout(timer);
   notice = { text, undo };
@@ -132,7 +183,7 @@ export function toast(text: string, undo?: () => void) {
   timer = window.setTimeout(() => {
     notice = undefined;
     refresh();
-  }, 5500);
+  }, 3200);
 }
 export function Num({
   v,
@@ -353,10 +404,19 @@ export function Sheet({
   );
 }
 export function Bottles({ l, set }: { l: Line; set: (x: Line) => void }) {
-  if (l.sub || recipe(l.ref)) return <small>Base al {fmt(l.d ?? 100)} %</small>;
+  if (l.sub) return <small>Mezcla al {fmt(l.d ?? 100)} %</small>;
   const bs = s.bottles.filter((b) => b.ref === l.ref);
-  const id = l.frasco || ((l.d ?? 100) < 100 ? "old" : "");
-  if (!bs.length && !id) return <small>Puro · 100 %</small>;
+  const id =
+    bs.find((b) => b.id === l.frasco)?.id || ((l.d ?? 100) < 100 ? "old" : "");
+  if (!bs.length)
+    return (
+      <Num
+        title="Dilución (%)"
+        v={l.d ?? 100}
+        max={100}
+        set={(d) => set({ ...l, d })}
+      />
+    );
   return (
     <Select
       title="Frasco"
@@ -381,7 +441,7 @@ export function Bottles({ l, set }: { l: Line; set: (x: Line) => void }) {
     />
   );
 }
-export const version = (m: Mix) => {
+export const version = (m: Mix, lines = m.lines) => {
   const next =
     Math.max(
       m.mod,
@@ -390,19 +450,24 @@ export const version = (m: Mix) => {
         .map((v) => v.mod),
     ) + 1;
   put(
-    {
-      ...mix(
-        m.name,
-        m.lines.map((l) => ({ ...l, real: undefined })),
-        m.kind,
-        m.g,
-        m.c,
-      ),
-      mod: next,
-      parent: m.id,
-      origin: m.origin,
-      note: m.note,
-    },
+    resize(
+      {
+        ...mix(
+          m.name,
+          lines.map((l) => ({ ...l, real: undefined })),
+          m.kind,
+          m.g,
+          m.c,
+        ),
+        bySolution: m.bySolution,
+        stock: m.stock,
+        mod: next,
+        parent: m.id,
+        origin: m.origin,
+        note: m.note,
+      },
+      finalMass(m),
+    ),
     true,
   );
 };

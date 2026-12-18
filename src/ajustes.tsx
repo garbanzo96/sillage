@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { s, save, fmt, label, toast, Select, Num, Sheet } from "./ui";
-import { restore, type Data } from "./datos";
-import { weigh } from "./calculos";
+import { materials, restore, type Data } from "./datos";
+import { finalMass, weigh, shownParts } from "./calculos";
 import { Dilution } from "./inventario";
 import { Install } from "./guia";
 function download(name: string, text: string, type: string) {
@@ -27,10 +27,12 @@ function csv() {
       "Mod",
       "Tipo",
       "Estado",
+      "Peso final g",
       "Lote puro g",
       "Objetivo %",
       "Ingrediente",
-      "Partes",
+      "Partes puras",
+      "Partes de frasco",
       "Frasco %",
       "Peso previsto g",
       "Peso real g",
@@ -43,10 +45,12 @@ function csv() {
         m.mod,
         m.kind,
         m.state,
-        fmt(m.g),
+        fmt(finalMass(m), 6),
+        fmt(m.g, 6),
         m.c ? fmt(m.c) : "",
         l ? label(l) : "",
-        l ? fmt(l.p) : "",
+        l ? fmt(l.p, 6) : "",
+        l ? fmt(shownParts(l, true), 6) : "",
         l ? fmt(l.d ?? 100) : "",
         l ? fmt(l.grams) : "",
         l?.real ? fmt(l.real) : "",
@@ -207,8 +211,11 @@ export function Settings() {
               : "Se reemplazarán los datos de este navegador. Primero se descargará una copia de lo actual."}
           </p>
           <b>
-            Resultado · {preview.mixes.length} mezclas, {preview.bottles.length}{" "}
-            frascos y {preview.reviews.length} evaluaciones
+            Resultado ·{" "}
+            {materials(preview).filter((x) => x.activo !== false).length}{" "}
+            materias disponibles, {preview.mixes.length} mezclas,{" "}
+            {preview.bottles.length} frascos y {preview.reviews.length}{" "}
+            evaluaciones
           </b>
           <button
             className="primary"

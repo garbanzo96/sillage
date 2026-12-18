@@ -1,0 +1,570 @@
+[
+  {
+    "id": "anterior-2",
+    "nombre": "Lima destilada",
+    "familia": "cítrico",
+    "nivel": "salida",
+    "olor": "Ácida, seca y verde",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-4",
+    "nombre": "Pomelo blanco",
+    "familia": "cítrico",
+    "nivel": "salida",
+    "olor": "Amargo y chispeante",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-5",
+    "nombre": "Petitgrain",
+    "familia": "verde",
+    "nivel": "salida-corazón",
+    "olor": "Hoja amarga, floral",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-8",
+    "nombre": "Pimienta rosa",
+    "familia": "especiado",
+    "nivel": "salida-corazón",
+    "olor": "Picante, rosada y frutal",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-10",
+    "nombre": "Cedro de Virginia",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Viruta seca y lápiz",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-14",
+    "nombre": "Benjuí de Sumatra",
+    "familia": "resinoso",
+    "nivel": "fondo",
+    "olor": "Bálsamo dulce y vainilla",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-15",
+    "nombre": "Ládano absoluto",
+    "familia": "resinoso",
+    "nivel": "fondo",
+    "olor": "Cuero, ámbar y resina",
+    "tipo": "natural"
+  },
+  {
+    "id": "anterior-18",
+    "nombre": "Ambrofix",
+    "familia": "ámbar",
+    "nivel": "fondo",
+    "olor": "Ámbar gris seco y mineral",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-21",
+    "nombre": "Acetato de linalilo",
+    "familia": "aromático",
+    "nivel": "salida-corazón",
+    "olor": "Lavanda y bergamota",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-23",
+    "nombre": "Cedramber",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Cedro seco y ámbar",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-24",
+    "nombre": "Cashmeran",
+    "familia": "amaderado",
+    "nivel": "corazón-fondo",
+    "olor": "Textil cálido y especiado",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-25",
+    "nombre": "Cumarina",
+    "familia": "gourmand",
+    "nivel": "fondo",
+    "olor": "Heno, tonka y almendra",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-30",
+    "nombre": "Fructone",
+    "familia": "frutal",
+    "nivel": "salida-corazón",
+    "olor": "Manzana y fruta tropical",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-32",
+    "nombre": "Helional",
+    "familia": "acuático",
+    "nivel": "corazón",
+    "olor": "Agua fría y hojas húmedas",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-33",
+    "nombre": "Amyl Salicylate",
+    "familia": "floral",
+    "nivel": "corazón-fondo",
+    "olor": "Trébol, heno y flores verdes",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-35",
+    "nombre": "Vertofix Cœur",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Cedro seco, cuero y raíz",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-37",
+    "nombre": "Aurantiol",
+    "familia": "floral",
+    "nivel": "corazón-fondo",
+    "olor": "Azahar meloso y cálido",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-39",
+    "nombre": "Florol",
+    "familia": "floral",
+    "nivel": "corazón",
+    "olor": "Muguet fresco y limpio",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-40",
+    "nombre": "Anisaldehído",
+    "familia": "especiado",
+    "nivel": "corazón-fondo",
+    "olor": "Anís dulce y polvo floral",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-41",
+    "nombre": "Aldehído C-18",
+    "familia": "gourmand",
+    "nivel": "corazón-fondo",
+    "olor": "Coco y pulpa cremosa",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-42",
+    "nombre": "Cassis Base 345B",
+    "familia": "frutal",
+    "nivel": "salida-corazón",
+    "olor": "Grosella negra, hoja ácida",
+    "tipo": "base"
+  },
+  {
+    "id": "anterior-43",
+    "nombre": "Acetato de vetiverilo",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Vetiver limpio y seco",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-44",
+    "nombre": "Javanol",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Sándalo radiante y rosado",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-46",
+    "nombre": "Linalool",
+    "familia": "aromático",
+    "nivel": "salida-corazón",
+    "olor": "Lavanda, cítrico y flor",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-47",
+    "nombre": "Salicilato de bencilo",
+    "familia": "floral",
+    "nivel": "fondo",
+    "olor": "Bálsamo floral tenue",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-49",
+    "nombre": "Cis-3-hexenol",
+    "familia": "verde",
+    "nivel": "salida",
+    "olor": "Pasto recién cortado",
+    "tipo": "molécula"
+  },
+  {
+    "id": "anterior-50",
+    "nombre": "Ambroxan",
+    "familia": "ámbar",
+    "nivel": "fondo",
+    "olor": "Ámbar gris seco y salino",
+    "tipo": "molécula"
+  },
+  {
+    "id": "mandarina",
+    "nombre": "Mandarina",
+    "familia": "cítrico",
+    "nivel": "salida",
+    "olor": "Gajos dulces y cáscara chispeante",
+    "tipo": "natural"
+  },
+  {
+    "id": "neroli",
+    "nombre": "Nerolí",
+    "familia": "floral",
+    "nivel": "salida-corazón",
+    "olor": "Flor de naranjo verde y luminosa",
+    "tipo": "natural"
+  },
+  {
+    "id": "jazmin",
+    "nombre": "Jazmín absoluto",
+    "familia": "floral",
+    "nivel": "corazón-fondo",
+    "olor": "Pétalos cremosos con un lado animal",
+    "tipo": "natural"
+  },
+  {
+    "id": "ylang",
+    "nombre": "Ylang-ylang",
+    "familia": "floral",
+    "nivel": "corazón",
+    "olor": "Flores solares y plátano maduro",
+    "tipo": "natural"
+  },
+  {
+    "id": "salvia",
+    "nombre": "Salvia esclarea",
+    "familia": "aromático",
+    "nivel": "salida-corazón",
+    "olor": "Heno, té y hierbas tibias",
+    "tipo": "natural"
+  },
+  {
+    "id": "romero",
+    "nombre": "Romero",
+    "familia": "aromático",
+    "nivel": "salida",
+    "olor": "Ramitas alcanforadas y secas",
+    "tipo": "natural"
+  },
+  {
+    "id": "menta",
+    "nombre": "Menta piperita",
+    "familia": "aromático",
+    "nivel": "salida",
+    "olor": "Frío mentolado y hojas frescas",
+    "tipo": "natural"
+  },
+  {
+    "id": "eucalipto",
+    "nombre": "Eucalipto",
+    "familia": "aromático",
+    "nivel": "salida",
+    "olor": "Vapor frío y alcanfor",
+    "tipo": "natural"
+  },
+  {
+    "id": "enebro",
+    "nombre": "Enebro",
+    "familia": "aromático",
+    "nivel": "salida-corazón",
+    "olor": "Ginebra, madera y bayas",
+    "tipo": "natural"
+  },
+  {
+    "id": "jengibre",
+    "nombre": "Jengibre",
+    "familia": "especiado",
+    "nivel": "salida-corazón",
+    "olor": "Raíz picante con brillo de limón",
+    "tipo": "natural"
+  },
+  {
+    "id": "pimienta",
+    "nombre": "Pimienta negra",
+    "familia": "especiado",
+    "nivel": "salida-corazón",
+    "olor": "Chispa seca y leñosa",
+    "tipo": "natural"
+  },
+  {
+    "id": "canela",
+    "nombre": "Canela de corteza",
+    "familia": "especiado",
+    "nivel": "corazón",
+    "olor": "Corteza dulce y caliente",
+    "tipo": "natural"
+  },
+  {
+    "id": "clavo",
+    "nombre": "Clavo de olor",
+    "familia": "especiado",
+    "nivel": "corazón",
+    "olor": "Especia intensa, cálida y medicinal",
+    "tipo": "natural"
+  },
+  {
+    "id": "nuez",
+    "nombre": "Nuez moscada",
+    "familia": "especiado",
+    "nivel": "corazón",
+    "olor": "Polvo cálido y seco",
+    "tipo": "natural"
+  },
+  {
+    "id": "cilantro",
+    "nombre": "Semilla de cilantro",
+    "familia": "especiado",
+    "nivel": "salida-corazón",
+    "olor": "Semillas cítricas y algo florales",
+    "tipo": "natural"
+  },
+  {
+    "id": "manzanilla",
+    "nombre": "Manzanilla romana",
+    "familia": "aromático",
+    "nivel": "corazón",
+    "olor": "Tisana de manzana y hierbas",
+    "tipo": "natural"
+  },
+  {
+    "id": "tonka",
+    "nombre": "Haba tonka absoluta",
+    "familia": "gourmand",
+    "nivel": "fondo",
+    "olor": "Heno dulce y almendra",
+    "tipo": "natural"
+  },
+  {
+    "id": "mirra",
+    "nombre": "Mirra",
+    "familia": "resinoso",
+    "nivel": "fondo",
+    "olor": "Bálsamo amargo y ahumado",
+    "tipo": "natural"
+  },
+  {
+    "id": "elemi",
+    "nombre": "Elemí",
+    "familia": "resinoso",
+    "nivel": "salida-corazón",
+    "olor": "Resina fresca con pimienta y limón",
+    "tipo": "natural"
+  },
+  {
+    "id": "cipres",
+    "nombre": "Ciprés",
+    "familia": "amaderado",
+    "nivel": "salida-corazón",
+    "olor": "Ramas verdes y madera seca",
+    "tipo": "natural"
+  },
+  {
+    "id": "pino",
+    "nombre": "Pino silvestre",
+    "familia": "aromático",
+    "nivel": "salida",
+    "olor": "Agujas verdes y resina",
+    "tipo": "natural"
+  },
+  {
+    "id": "guayaco",
+    "nombre": "Madera de guayaco",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Leña ahumada y cremosa",
+    "tipo": "natural"
+  },
+  {
+    "id": "atlas",
+    "nombre": "Cedro del Atlas",
+    "familia": "amaderado",
+    "nivel": "fondo",
+    "olor": "Madera cálida y balsámica",
+    "tipo": "natural"
+  },
+  {
+    "id": "iris",
+    "nombre": "Iris · manteca de orris",
+    "familia": "floral",
+    "nivel": "fondo",
+    "olor": "Raíz, polvo de arroz y violeta",
+    "tipo": "natural"
+  },
+  {
+    "id": "osmanthus",
+    "nombre": "Osmanto absoluto",
+    "familia": "floral",
+    "nivel": "corazón-fondo",
+    "olor": "Damasco, té y cuero",
+    "tipo": "natural"
+  },
+  {
+    "id": "cera",
+    "nombre": "Cera de abeja absoluta",
+    "familia": "gourmand",
+    "nivel": "fondo",
+    "olor": "Panal, polen y miel tibia",
+    "tipo": "natural"
+  },
+  {
+    "id": "cacao",
+    "nombre": "Cacao absoluto",
+    "familia": "gourmand",
+    "nivel": "fondo",
+    "olor": "Polvo de cacao oscuro y amargo",
+    "tipo": "natural"
+  },
+  {
+    "id": "vainilla",
+    "nombre": "Vainilla absoluta",
+    "familia": "gourmand",
+    "nivel": "fondo",
+    "olor": "Vaina balsámica, dulce y profunda",
+    "tipo": "natural"
+  },
+  {
+    "id": "cafe",
+    "nombre": "Café CO₂",
+    "familia": "gourmand",
+    "nivel": "corazón-fondo",
+    "olor": "Grano tostado recién molido",
+    "tipo": "natural"
+  },
+  {
+    "id": "musgo",
+    "nombre": "Musgo de roble absoluto",
+    "familia": "verde",
+    "nivel": "fondo",
+    "olor": "Corteza húmeda y sotobosque",
+    "tipo": "natural"
+  },
+  {
+    "id": "bencil_ac",
+    "nombre": "Acetato de bencilo",
+    "familia": "floral",
+    "nivel": "salida-corazón",
+    "olor": "Jazmín frutal con pera",
+    "tipo": "molécula"
+  },
+  {
+    "id": "bencil",
+    "nombre": "Alcohol bencílico",
+    "familia": "floral",
+    "nivel": "corazón",
+    "olor": "Floral muy tenue y balsámico",
+    "tipo": "molécula"
+  },
+  {
+    "id": "hexil",
+    "nombre": "Hexil cinamal",
+    "familia": "floral",
+    "nivel": "corazón-fondo",
+    "olor": "Magnolia y jazmín verde",
+    "tipo": "molécula"
+  },
+  {
+    "id": "antranilato",
+    "nombre": "Antranilato de metilo",
+    "familia": "floral",
+    "nivel": "corazón",
+    "olor": "Uva negra y azahar",
+    "tipo": "molécula"
+  },
+  {
+    "id": "hidroxi",
+    "nombre": "Hidroxicitronelal",
+    "familia": "floral",
+    "nivel": "corazón",
+    "olor": "Muguete fresco y húmedo",
+    "tipo": "molécula"
+  },
+  {
+    "id": "geraniol",
+    "nombre": "Geraniol",
+    "familia": "floral",
+    "nivel": "corazón",
+    "olor": "Rosa fresca y hoja de geranio",
+    "tipo": "molécula"
+  },
+  {
+    "id": "verde_ac",
+    "nombre": "Acetato de cis-3-hexenilo",
+    "familia": "verde",
+    "nivel": "salida",
+    "olor": "Fruta verde y hojas cortadas",
+    "tipo": "molécula"
+  },
+  {
+    "id": "citral",
+    "nombre": "Citral",
+    "familia": "cítrico",
+    "nivel": "salida",
+    "olor": "Cáscara de limón intensa",
+    "tipo": "molécula"
+  },
+  {
+    "id": "ionona",
+    "nombre": "Beta ionona",
+    "familia": "floral",
+    "nivel": "corazón-fondo",
+    "olor": "Violetas, frutos rojos y madera",
+    "tipo": "molécula"
+  },
+  {
+    "id": "c10",
+    "nombre": "Aldehído C-10 · decanal",
+    "familia": "aldehídico",
+    "nivel": "salida",
+    "olor": "Cáscara de naranja y cera",
+    "tipo": "molécula"
+  },
+  {
+    "id": "c12",
+    "nombre": "Aldehído C-12 MNA",
+    "familia": "aldehídico",
+    "nivel": "salida",
+    "olor": "Brillo metálico y limpio",
+    "tipo": "molécula"
+  },
+  {
+    "id": "etilvainilla",
+    "nombre": "Etilvainillina",
+    "familia": "gourmand",
+    "nivel": "fondo",
+    "olor": "Vainilla intensa, dulce y seca",
+    "tipo": "molécula"
+  },
+  {
+    "id": "habanolide",
+    "nombre": "Habanolide",
+    "familia": "almizcle",
+    "nivel": "fondo",
+    "olor": "Tela limpia y metal tibio",
+    "tipo": "molécula"
+  },
+  {
+    "id": "helvetolide",
+    "nombre": "Helvetolide",
+    "familia": "almizcle",
+    "nivel": "corazón-fondo",
+    "olor": "Almizcle suave y pera jugosa",
+    "tipo": "molécula"
+  }
+]

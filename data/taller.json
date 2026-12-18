@@ -1,0 +1,1660 @@
+{
+  "acordes": [
+    {
+      "id": "A101",
+      "nombre": "Tónica de pomelo",
+      "familia": "cítrico",
+      "olor": "Pomelo amargo con un filo de enebro.",
+      "componentes": [
+        {
+          "ref": "anterior-4",
+          "partes": 6
+        },
+        {
+          "ref": "enebro",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-2",
+          "partes": 2
+        },
+        {
+          "ref": "hedione",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A102",
+      "nombre": "Patio de azahar",
+      "familia": "floral",
+      "olor": "Pétalos blancos sobre hojas de naranjo.",
+      "componentes": [
+        {
+          "ref": "neroli",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-5",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-21",
+          "partes": 2
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A103",
+      "nombre": "Lima y hielo",
+      "familia": "cítrico",
+      "olor": "Un golpe de lima, frío al final.",
+      "componentes": [
+        {
+          "ref": "anterior-2",
+          "partes": 6
+        },
+        {
+          "ref": "anterior-4",
+          "partes": 3
+        },
+        {
+          "ref": "menta",
+          "partes": 0.3
+        },
+        {
+          "ref": "anterior-32",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A104",
+      "nombre": "Pera recién cortada",
+      "familia": "frutal",
+      "olor": "Pulpa húmeda y cáscara verde.",
+      "componentes": [
+        {
+          "ref": "anterior-30",
+          "partes": 2
+        },
+        {
+          "ref": "verde_ac",
+          "partes": 0.4
+        },
+        {
+          "ref": "helvetolide",
+          "partes": 6
+        },
+        {
+          "ref": "anterior-49",
+          "partes": 0.1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A105",
+      "nombre": "Cedro de lápiz",
+      "familia": "amaderado",
+      "olor": "Viruta seca y limpia.",
+      "componentes": [
+        {
+          "ref": "anterior-10",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-23",
+          "partes": 2
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A106",
+      "nombre": "Suéter de otoño",
+      "familia": "amaderado",
+      "olor": "Madera cálida y textura de lana.",
+      "componentes": [
+        {
+          "ref": "anterior-24",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-18",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-35",
+          "partes": 2
+        },
+        {
+          "ref": "ethylene_brassylate",
+          "partes": 7
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A107",
+      "nombre": "Caramelo de coco",
+      "familia": "gourmand",
+      "olor": "Coco tostado y azúcar rubia.",
+      "componentes": [
+        {
+          "ref": "anterior-41",
+          "partes": 0.5
+        },
+        {
+          "ref": "anterior-14",
+          "partes": 4
+        },
+        {
+          "ref": "vainillina",
+          "partes": 1
+        },
+        {
+          "ref": "etil_maltol",
+          "partes": 0.08
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A108",
+      "nombre": "Rosa de pimienta",
+      "familia": "floral",
+      "olor": "Una rosa que abre con especias.",
+      "componentes": [
+        {
+          "ref": "anterior-8",
+          "partes": 2
+        },
+        {
+          "ref": "pea",
+          "partes": 8
+        },
+        {
+          "ref": "geraniol",
+          "partes": 1
+        },
+        {
+          "ref": "citronellol",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A109",
+      "nombre": "Muguete en agua",
+      "familia": "floral",
+      "olor": "Flores pequeñas y tallos mojados.",
+      "componentes": [
+        {
+          "ref": "anterior-39",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-32",
+          "partes": 1
+        },
+        {
+          "ref": "hidroxi",
+          "partes": 2
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A110",
+      "nombre": "Bosque húmedo",
+      "familia": "verde",
+      "olor": "Musgo oscuro bajo agujas verdes.",
+      "componentes": [
+        {
+          "ref": "pino",
+          "partes": 3
+        },
+        {
+          "ref": "musgo",
+          "partes": 0.2
+        },
+        {
+          "ref": "cipres",
+          "partes": 3
+        },
+        {
+          "ref": "vetiver",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A111",
+      "nombre": "Té de la tarde",
+      "familia": "aromático",
+      "olor": "Una infusión con cáscara amarga.",
+      "componentes": [
+        {
+          "ref": "bergamota_fcf",
+          "partes": 4
+        },
+        {
+          "ref": "manzanilla",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-5",
+          "partes": 1
+        },
+        {
+          "ref": "hedione",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A112",
+      "nombre": "Camisa de lino",
+      "familia": "almizcle",
+      "olor": "Tela ventilada y flores tenues.",
+      "componentes": [
+        {
+          "ref": "habanolide",
+          "partes": 6
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 2
+        },
+        {
+          "ref": "c12",
+          "partes": 0.04
+        },
+        {
+          "ref": "anterior-39",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A113",
+      "nombre": "Jardín nocturno",
+      "familia": "floral",
+      "olor": "Jazmín maduro con fondo cremoso.",
+      "componentes": [
+        {
+          "ref": "jazmin",
+          "partes": 1
+        },
+        {
+          "ref": "bencil_ac",
+          "partes": 2
+        },
+        {
+          "ref": "ylang",
+          "partes": 1
+        },
+        {
+          "ref": "hedione",
+          "partes": 8
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A114",
+      "nombre": "Cacao amargo",
+      "familia": "gourmand",
+      "olor": "Polvo oscuro y haba tibia.",
+      "componentes": [
+        {
+          "ref": "cacao",
+          "partes": 4
+        },
+        {
+          "ref": "tonka",
+          "partes": 2
+        },
+        {
+          "ref": "pachuli",
+          "partes": 1
+        },
+        {
+          "ref": "vainilla",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A115",
+      "nombre": "Café con leche",
+      "familia": "gourmand",
+      "olor": "Grano tostado y espuma dulce.",
+      "componentes": [
+        {
+          "ref": "cafe",
+          "partes": 2
+        },
+        {
+          "ref": "vainillina",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-41",
+          "partes": 0.2
+        },
+        {
+          "ref": "sandalo",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A116",
+      "nombre": "Mandarina verde",
+      "familia": "cítrico",
+      "olor": "Jugo dulce sobre hojas amargas.",
+      "componentes": [
+        {
+          "ref": "mandarina",
+          "partes": 6
+        },
+        {
+          "ref": "anterior-5",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-2",
+          "partes": 1
+        },
+        {
+          "ref": "citral",
+          "partes": 0.08
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A117",
+      "nombre": "Cuero de damasco",
+      "familia": "frutal",
+      "olor": "Fruta seca sobre resinas oscuras.",
+      "componentes": [
+        {
+          "ref": "osmanthus",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-15",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-35",
+          "partes": 3
+        },
+        {
+          "ref": "ionona",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A118",
+      "nombre": "Violeta de papel",
+      "familia": "floral",
+      "olor": "Pétalo empolvado y madera clara.",
+      "componentes": [
+        {
+          "ref": "ionona",
+          "partes": 2
+        },
+        {
+          "ref": "iris",
+          "partes": 1
+        },
+        {
+          "ref": "metil_ionona_gamma",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-10",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A119",
+      "nombre": "Ámbar de capilla",
+      "familia": "resinoso",
+      "olor": "Humo tenue y bálsamos secos.",
+      "componentes": [
+        {
+          "ref": "mirra",
+          "partes": 2
+        },
+        {
+          "ref": "incienso",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-15",
+          "partes": 2
+        },
+        {
+          "ref": "elemi",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A120",
+      "nombre": "Rama de romero",
+      "familia": "aromático",
+      "olor": "Jardín de hierbas al sol.",
+      "componentes": [
+        {
+          "ref": "romero",
+          "partes": 2
+        },
+        {
+          "ref": "salvia",
+          "partes": 3
+        },
+        {
+          "ref": "lavanda",
+          "partes": 5
+        },
+        {
+          "ref": "eucalipto",
+          "partes": 0.3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A121",
+      "nombre": "Pimienta fresca",
+      "familia": "especiado",
+      "olor": "Raíz fresca y especias cítricas.",
+      "componentes": [
+        {
+          "ref": "jengibre",
+          "partes": 3
+        },
+        {
+          "ref": "cilantro",
+          "partes": 2
+        },
+        {
+          "ref": "pimienta",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-4",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A122",
+      "nombre": "Sidra tibia",
+      "familia": "especiado",
+      "olor": "Manzana dulce con especias de invierno.",
+      "componentes": [
+        {
+          "ref": "anterior-30",
+          "partes": 3
+        },
+        {
+          "ref": "naranja_dulce",
+          "partes": 6
+        },
+        {
+          "ref": "canela",
+          "partes": 0.08
+        },
+        {
+          "ref": "clavo",
+          "partes": 0.04
+        },
+        {
+          "ref": "nuez",
+          "partes": 0.4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A123",
+      "nombre": "Panal de azahar",
+      "familia": "floral",
+      "olor": "Miel, polen y flor de naranjo.",
+      "componentes": [
+        {
+          "ref": "cera",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-37",
+          "partes": 2
+        },
+        {
+          "ref": "neroli",
+          "partes": 3
+        },
+        {
+          "ref": "antranilato",
+          "partes": 0.1
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A124",
+      "nombre": "Grosella escarchada",
+      "familia": "frutal",
+      "olor": "Baya ácida sobre agua fría.",
+      "componentes": [
+        {
+          "ref": "anterior-42",
+          "partes": 0.3
+        },
+        {
+          "ref": "anterior-30",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-32",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-4",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A125",
+      "nombre": "Trébol blanco",
+      "familia": "verde",
+      "olor": "Heno, tallos y flores de pradera.",
+      "componentes": [
+        {
+          "ref": "anterior-33",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-25",
+          "partes": 0.6
+        },
+        {
+          "ref": "anterior-49",
+          "partes": 0.15
+        },
+        {
+          "ref": "anterior-39",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A126",
+      "nombre": "Madera salina",
+      "familia": "amaderado",
+      "olor": "Sal seca sobre sándalo.",
+      "componentes": [
+        {
+          "ref": "anterior-50",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-44",
+          "partes": 0.3
+        },
+        {
+          "ref": "anterior-43",
+          "partes": 4
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A127",
+      "nombre": "Arroz con anís",
+      "familia": "gourmand",
+      "olor": "Crema tibia y polvo anisado.",
+      "componentes": [
+        {
+          "ref": "anterior-40",
+          "partes": 0.2
+        },
+        {
+          "ref": "etilvainilla",
+          "partes": 0.6
+        },
+        {
+          "ref": "sandalo",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A128",
+      "nombre": "Guayaco ahumado",
+      "familia": "amaderado",
+      "olor": "Leña recién apagada.",
+      "componentes": [
+        {
+          "ref": "guayaco",
+          "partes": 4
+        },
+        {
+          "ref": "atlas",
+          "partes": 3
+        },
+        {
+          "ref": "incienso",
+          "partes": 2
+        },
+        {
+          "ref": "vetiver",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A129",
+      "nombre": "Magnolia de seda",
+      "familia": "floral",
+      "olor": "Flor blanca, suave y verde.",
+      "componentes": [
+        {
+          "ref": "hexil",
+          "partes": 3
+        },
+        {
+          "ref": "bencil",
+          "partes": 2
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A130",
+      "nombre": "Pompas de naranja",
+      "familia": "aldehídico",
+      "olor": "Cáscara de cítrico y espuma.",
+      "componentes": [
+        {
+          "ref": "c10",
+          "partes": 0.08
+        },
+        {
+          "ref": "naranja_dulce",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-21",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A131",
+      "nombre": "Jazmín de lluvia",
+      "familia": "floral",
+      "olor": "Dulzor acuático, casi transparente.",
+      "componentes": [
+        {
+          "ref": "hedione",
+          "partes": 7
+        },
+        {
+          "ref": "anterior-32",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-39",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A132",
+      "nombre": "Vetiver blanco",
+      "familia": "amaderado",
+      "olor": "Raíces secas y almizcle de algodón.",
+      "componentes": [
+        {
+          "ref": "anterior-43",
+          "partes": 4
+        },
+        {
+          "ref": "vetiver",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-10",
+          "partes": 2
+        },
+        {
+          "ref": "galaxolide",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A133",
+      "nombre": "Lavanda de campo",
+      "familia": "aromático",
+      "olor": "Espigas frescas sobre heno.",
+      "componentes": [
+        {
+          "ref": "lavanda",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-21",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-25",
+          "partes": 0.5
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A134",
+      "nombre": "Bálsamo de invierno",
+      "familia": "resinoso",
+      "olor": "Resinas dulces y madera ámbar.",
+      "componentes": [
+        {
+          "ref": "anterior-14",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-15",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-18",
+          "partes": 2
+        },
+        {
+          "ref": "vainillina",
+          "partes": 0.5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A135",
+      "nombre": "Limonada rosada",
+      "familia": "cítrico",
+      "olor": "Burbujas rosadas y gajos amargos.",
+      "componentes": [
+        {
+          "ref": "limon",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-4",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-8",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-2",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A136",
+      "nombre": "Flores de algodón",
+      "familia": "almizcle",
+      "olor": "Pétalos limpios y suaves.",
+      "componentes": [
+        {
+          "ref": "anterior-39",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 3
+        },
+        {
+          "ref": "ambrettolide",
+          "partes": 5
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A137",
+      "nombre": "Ciruela violeta",
+      "familia": "frutal",
+      "olor": "Fruta morada y violeta empolvada.",
+      "componentes": [
+        {
+          "ref": "anterior-42",
+          "partes": 0.2
+        },
+        {
+          "ref": "anterior-30",
+          "partes": 1
+        },
+        {
+          "ref": "metil_ionona_gamma",
+          "partes": 4
+        },
+        {
+          "ref": "pea",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A138",
+      "nombre": "Mar de pinos",
+      "familia": "acuático",
+      "olor": "Brisa fría entre ramas verdes.",
+      "componentes": [
+        {
+          "ref": "pino",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-32",
+          "partes": 2
+        },
+        {
+          "ref": "calone",
+          "partes": 0.1
+        },
+        {
+          "ref": "anterior-50",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A139",
+      "nombre": "Crema de sándalo",
+      "familia": "amaderado",
+      "olor": "Madera lechosa con coco.",
+      "componentes": [
+        {
+          "ref": "anterior-44",
+          "partes": 0.2
+        },
+        {
+          "ref": "sandalo",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-41",
+          "partes": 0.3
+        },
+        {
+          "ref": "anterior-24",
+          "partes": 1
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "A140",
+      "nombre": "Pétalo de té",
+      "familia": "floral",
+      "olor": "Té verde y pétalo de rosa.",
+      "componentes": [
+        {
+          "ref": "anterior-5",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 3
+        },
+        {
+          "ref": "pea",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-8",
+          "partes": 0.5
+        }
+      ],
+      "experimental": true
+    }
+  ],
+  "bases": [
+    {
+      "id": "B15",
+      "nombre": "Colonia de jardín",
+      "familia": "cítrico",
+      "olor": "Para abrir un floral con hojas amargas.",
+      "componentes": [
+        {
+          "ref": "A102",
+          "partes": 4
+        },
+        {
+          "ref": "A116",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 2
+        },
+        {
+          "ref": "bergamota_fcf",
+          "partes": 4
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B16",
+      "nombre": "Brisa austral",
+      "familia": "acuático",
+      "olor": "Un fondo salino para cítricos y verdes.",
+      "componentes": [
+        {
+          "ref": "A138",
+          "partes": 3
+        },
+        {
+          "ref": "A126",
+          "partes": 4
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        },
+        {
+          "ref": "anterior-4",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B17",
+      "nombre": "Piel de pera",
+      "familia": "frutal",
+      "olor": "Fruta verde que se funde con almizcle.",
+      "componentes": [
+        {
+          "ref": "A104",
+          "partes": 3
+        },
+        {
+          "ref": "A136",
+          "partes": 4
+        },
+        {
+          "ref": "hedione",
+          "partes": 4
+        },
+        {
+          "ref": "ambrettolide",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B18",
+      "nombre": "Maderas de biblioteca",
+      "familia": "amaderado",
+      "olor": "Madera seca para añadir a una rosa.",
+      "componentes": [
+        {
+          "ref": "A105",
+          "partes": 4
+        },
+        {
+          "ref": "A128",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-43",
+          "partes": 3
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B19",
+      "nombre": "Rosa de terciopelo",
+      "familia": "floral",
+      "olor": "Rosa especiada sobre madera suave.",
+      "componentes": [
+        {
+          "ref": "A108",
+          "partes": 5
+        },
+        {
+          "ref": "A106",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 2
+        },
+        {
+          "ref": "hedione",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B20",
+      "nombre": "Lluvia blanca",
+      "familia": "floral",
+      "olor": "Transparencia para florales densos.",
+      "componentes": [
+        {
+          "ref": "A109",
+          "partes": 4
+        },
+        {
+          "ref": "A131",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-46",
+          "partes": 2
+        },
+        {
+          "ref": "ethylene_brassylate",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B21",
+      "nombre": "Café de sobremesa",
+      "familia": "gourmand",
+      "olor": "Un tostado suave para contrastar con cítricos.",
+      "componentes": [
+        {
+          "ref": "A115",
+          "partes": 3
+        },
+        {
+          "ref": "A114",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-14",
+          "partes": 2
+        },
+        {
+          "ref": "galaxolide",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B22",
+      "nombre": "Heno dorado",
+      "familia": "aromático",
+      "olor": "Lavanda seca con fondo de pradera.",
+      "componentes": [
+        {
+          "ref": "A133",
+          "partes": 4
+        },
+        {
+          "ref": "A125",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-10",
+          "partes": 3
+        },
+        {
+          "ref": "ethylene_brassylate",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B23",
+      "nombre": "Pétalos solares",
+      "familia": "floral",
+      "olor": "Corazón cálido de flores y coco.",
+      "componentes": [
+        {
+          "ref": "A113",
+          "partes": 4
+        },
+        {
+          "ref": "A139",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 3
+        },
+        {
+          "ref": "hedione",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B24",
+      "nombre": "Incienso frío",
+      "familia": "resinoso",
+      "olor": "Un fondo de humo con salida aromática.",
+      "componentes": [
+        {
+          "ref": "A119",
+          "partes": 4
+        },
+        {
+          "ref": "A120",
+          "partes": 1
+        },
+        {
+          "ref": "anterior-50",
+          "partes": 2
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B25",
+      "nombre": "Violeta almizclada",
+      "familia": "almizcle",
+      "olor": "Un velo de polvo para un perfume de piel.",
+      "componentes": [
+        {
+          "ref": "A118",
+          "partes": 3
+        },
+        {
+          "ref": "A112",
+          "partes": 2
+        },
+        {
+          "ref": "galaxolide",
+          "partes": 4
+        },
+        {
+          "ref": "ambrettolide",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B26",
+      "nombre": "Jugo de bayas",
+      "familia": "frutal",
+      "olor": "Da acidez a un floral dulce.",
+      "componentes": [
+        {
+          "ref": "A137",
+          "partes": 3
+        },
+        {
+          "ref": "A124",
+          "partes": 1
+        },
+        {
+          "ref": "hedione",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 2
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B27",
+      "nombre": "Ámbar de lana",
+      "familia": "ámbar",
+      "olor": "Resina redonda para suavizar especias.",
+      "componentes": [
+        {
+          "ref": "A134",
+          "partes": 4
+        },
+        {
+          "ref": "A106",
+          "partes": 4
+        },
+        {
+          "ref": "ethylene_brassylate",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B28",
+      "nombre": "Cuero de té",
+      "familia": "amaderado",
+      "olor": "Flor de damasco y madera curtida.",
+      "componentes": [
+        {
+          "ref": "A117",
+          "partes": 3
+        },
+        {
+          "ref": "A111",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-35",
+          "partes": 2
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B29",
+      "nombre": "Espuma cítrica",
+      "familia": "aldehídico",
+      "olor": "Un inicio chispeante sobre tela limpia.",
+      "componentes": [
+        {
+          "ref": "A130",
+          "partes": 3
+        },
+        {
+          "ref": "A112",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-21",
+          "partes": 3
+        },
+        {
+          "ref": "hedione",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B30",
+      "nombre": "Tónica especiada",
+      "familia": "especiado",
+      "olor": "Une cítricos y maderas secas.",
+      "componentes": [
+        {
+          "ref": "A101",
+          "partes": 4
+        },
+        {
+          "ref": "A121",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-43",
+          "partes": 2
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B31",
+      "nombre": "Sombra de helecho",
+      "familia": "verde",
+      "olor": "Base húmeda para un aromático.",
+      "componentes": [
+        {
+          "ref": "A110",
+          "partes": 2
+        },
+        {
+          "ref": "A133",
+          "partes": 4
+        },
+        {
+          "ref": "pachuli",
+          "partes": 1
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B32",
+      "nombre": "Nube de vainilla",
+      "familia": "gourmand",
+      "olor": "Crema anisada sobre bálsamos.",
+      "componentes": [
+        {
+          "ref": "A127",
+          "partes": 2
+        },
+        {
+          "ref": "A107",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-14",
+          "partes": 2
+        },
+        {
+          "ref": "ethylene_brassylate",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B33",
+      "nombre": "Naranjo en flor",
+      "familia": "floral",
+      "olor": "Un corazón de miel y flores luminosas.",
+      "componentes": [
+        {
+          "ref": "A123",
+          "partes": 2
+        },
+        {
+          "ref": "A102",
+          "partes": 3
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 3
+        },
+        {
+          "ref": "hedione",
+          "partes": 6
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B34",
+      "nombre": "Sándalo de piel",
+      "familia": "amaderado",
+      "olor": "Madera cremosa y persistente.",
+      "componentes": [
+        {
+          "ref": "A139",
+          "partes": 3
+        },
+        {
+          "ref": "A132",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-18",
+          "partes": 2
+        },
+        {
+          "ref": "ambrettolide",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B35",
+      "nombre": "Jardín de madrugada",
+      "familia": "verde",
+      "olor": "Hoja cítrica y pétalos húmedos.",
+      "componentes": [
+        {
+          "ref": "A140",
+          "partes": 3
+        },
+        {
+          "ref": "A131",
+          "partes": 4
+        },
+        {
+          "ref": "anterior-21",
+          "partes": 2
+        },
+        {
+          "ref": "galaxolide",
+          "partes": 4
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B36",
+      "nombre": "Raíces y lluvia",
+      "familia": "amaderado",
+      "olor": "Una base mineral para perfumes frescos.",
+      "componentes": [
+        {
+          "ref": "A132",
+          "partes": 4
+        },
+        {
+          "ref": "A126",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-32",
+          "partes": 2
+        },
+        {
+          "ref": "iso_e_super",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B37",
+      "nombre": "Madera de magnolia",
+      "familia": "floral",
+      "olor": "Un floral verde sobre cedro.",
+      "componentes": [
+        {
+          "ref": "A129",
+          "partes": 4
+        },
+        {
+          "ref": "A105",
+          "partes": 3
+        },
+        {
+          "ref": "hedione",
+          "partes": 5
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B38",
+      "nombre": "Compota especiada",
+      "familia": "gourmand",
+      "olor": "Fruta cálida con un fondo suave.",
+      "componentes": [
+        {
+          "ref": "A122",
+          "partes": 3
+        },
+        {
+          "ref": "A134",
+          "partes": 2
+        },
+        {
+          "ref": "anterior-47",
+          "partes": 2
+        },
+        {
+          "ref": "galaxolide",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B39",
+      "nombre": "Vidrio verde",
+      "familia": "cítrico",
+      "olor": "Una apertura fría para temas marinos.",
+      "componentes": [
+        {
+          "ref": "A103",
+          "partes": 3
+        },
+        {
+          "ref": "A135",
+          "partes": 3
+        },
+        {
+          "ref": "dhm",
+          "partes": 2
+        },
+        {
+          "ref": "hedione",
+          "partes": 5
+        }
+      ],
+      "experimental": true
+    },
+    {
+      "id": "B40",
+      "nombre": "Muselina rosa",
+      "familia": "almizcle",
+      "olor": "Almizcle rosado y té verde.",
+      "componentes": [
+        {
+          "ref": "A140",
+          "partes": 3
+        },
+        {
+          "ref": "A136",
+          "partes": 4
+        },
+        {
+          "ref": "pea",
+          "partes": 2
+        },
+        {
+          "ref": "ambrettolide",
+          "partes": 3
+        }
+      ],
+      "experimental": true
+    }
+  ]
+}

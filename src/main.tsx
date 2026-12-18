@@ -10,13 +10,22 @@ import {
   LibraryBig,
   Plus,
   ArrowRight,
-  Scale,
   Blend,
   ChevronRight,
 } from "lucide-react";
-import { seed, recipe, type Mix } from "./calculos";
+import {
+  seed,
+  recipe,
+  recipes,
+  actual,
+  finalMass,
+  flatten,
+  parts,
+  type Mix,
+} from "./calculos";
 import {
   s,
+  mats,
   load,
   rev,
   book,
@@ -25,6 +34,7 @@ import {
   save,
   problem,
   notice,
+  dismiss,
   saving,
   go,
   edit,
@@ -37,18 +47,18 @@ import {
   Row,
   Filter,
   Select,
-  Sheet,
   kinds,
   states,
   Picture,
 } from "./ui";
 import { Settings, backup } from "./ajustes";
 import { Editor, Weigh } from "./editor";
-import { Library, Detail, Series, Picker } from "./biblioteca";
+import { Library, Detail, Series, RecipeRow, available } from "./biblioteca";
 import { Inventory, MaterialPage } from "./inventario";
 import { Compare, Evaluate, due } from "./evaluar";
-import { Install } from "./guia";
+import { Install, Pyramid } from "./guia";
 import "./style.css";
+import "./mesa.css";
 const tabs = ["Inicio", "Mezclas", "Biblioteca", "Inventario"];
 const paths = ["", "mezclas", "biblioteca", "inventario"];
 const exercises = seed.programa_carles.flatMap((m, i) =>
@@ -65,60 +75,27 @@ function MixRow({ m }: { m: Mix }) {
         m.mod +
         " · " +
         m.state +
+        " · " +
+        fmt(finalMass(m)) +
+        " g" +
         (r ? " · " + r.like + "/5" : "")
       }
-      tail={<small>{fmt(m.g)} g</small>}
+      icon={
+        m.lines.length ? (
+          <Picture id={flatten(m.lines)[0].ref} />
+        ) : (
+          <FlaskConical />
+        )
+      }
+      tail={<Pyramid ls={actual(m).ls} mini />}
       action={() => edit(m.id)}
     />
-  );
-}
-function NewMix({ close }: { close: () => void }) {
-  const [pick, P] = useState(false);
-  return pick ? (
-    <Picker
-      close={close}
-      pick={(x) => {
-        close();
-        create([x], "Perfume");
-      }}
-    />
-  ) : (
-    <Sheet title="Nueva mezcla" close={close}>
-      <Row
-        icon={<Plus />}
-        title="Empezar de cero"
-        desc="Agrega materiales, acordes o bases."
-        action={() => {
-          close();
-          create();
-        }}
-      />
-      <Row
-        icon={<BookOpen />}
-        title="Usar una fórmula"
-        desc="Elige una copia de la biblioteca."
-        action={() => go("biblioteca")}
-      />
-      <Row
-        icon={<Blend />}
-        title="Combinar mezclas"
-        desc="Elige la primera y agrega otra en el editor."
-        action={() => P(true)}
-      />
-      <Row
-        icon={<Scale />}
-        title="Serie de Carles"
-        desc="Compara cinco proporciones de un par."
-        action={() => go("serie")}
-      />
-    </Sheet>
   );
 }
 function Mixes() {
   const [q, Q] = useState(""),
     [type, T] = useState(""),
-    [state, S] = useState(""),
-    [add, A] = useState(false);
+    [state, S] = useState("");
   const list = s.mixes.filter(
     (m) =>
       matches([m.name, m.note, ...m.lines.map(label)].join(" "), q) &&
@@ -162,12 +139,11 @@ function Mixes() {
       )}
       <button
         className={"primary " + (s.mixes.length ? "fab" : "")}
-        onClick={() => A(true)}
+        onClick={() => create()}
       >
         <Plus />
-        Nueva mezcla
+        Nueva fórmula
       </button>
-      {add && <NewMix close={() => A(false)} />}
     </>
   );
 }
@@ -248,9 +224,17 @@ function Program({ id }: { id?: string }) {
   );
 }
 function Home({ now }: { now: number }) {
-  const [add, A] = useState(false);
   const next = exercises.find((x) => !s.done.includes(x.id)),
     pending = s.mixes.filter((m) => due(m, now).length);
+  const ready = recipes.filter((r) => !available(parts(r)).length);
+  const [index, spin] = useState(0);
+  const all = ready.length ? ready : recipes;
+  const picks = [0, 1, 2]
+    .slice(0, all.length)
+    .map(
+      (_, i) =>
+        all[(index + i * Math.max(1, Math.floor(all.length / 3))) % all.length],
+    );
   return (
     <>
       {now - s.backup > 14 * 86400000 && (
@@ -258,30 +242,53 @@ function Home({ now }: { now: number }) {
           Han pasado 14 días. Exportar respaldo
         </button>
       )}
-      <section className="hero">
-        <h1>Mi laboratorio</h1>
-        <button onClick={() => A(true)}>
-          <Plus />
-          Nueva mezcla
-        </button>
+      <section className="intro">
+        <div className="introText">
+          <div className="eyebrow">Laboratorio de perfumería</div>
+          <h1>
+            Tu mesa de <em>mezclas</em>
+          </h1>
+          <p>
+            Elige ingredientes, ajusta sus proporciones y guarda cada prueba.
+          </p>
+          <button onClick={() => create()}>
+            <Plus /> Nueva fórmula
+          </button>
+        </div>
+        <div className="samples" aria-hidden="true">
+          {["mandarina", "iris", "tonka"].map((id, i) => (
+            <div key={id}>
+              <Picture id={id} />
+              <span>{["Salida", "Corazón", "Fondo"][i]}</span>
+            </div>
+          ))}
+        </div>
       </section>
-      <Install />
-      {!s.mixes.length && (
-        <section>
-          <h2>Cómo empezar</h2>
-          <ol className="howto">
-            <li>
-              En <a href="#/inventario">Inventario</a>, desmarca lo que no
-              tienes y registra tus diluciones.
-            </li>
-            <li>
-              Crea una mezcla, ajusta las partes y elige cuántos gramos harás.
-            </li>
-            <li>Pesa siguiendo la pantalla, huele y anota.</li>
-          </ol>
-        </section>
-      )}
-      {add && <NewMix close={() => A(false)} />}
+      <div className="routes">
+        <Row
+          title="Explorar fórmulas"
+          desc={ready.length + " con lo que tienes"}
+          icon={<BookOpen />}
+          action={() => go("biblioteca")}
+        />
+        <Row
+          title="Mi inventario"
+          desc={
+            mats().filter((m) => m.activo !== false).length +
+            " de " +
+            mats().length +
+            " materias"
+          }
+          icon={<LibraryBig />}
+          action={() => go("inventario")}
+        />
+        <Row
+          title="Probar un dúo"
+          desc="Dos aromas, cinco proporciones"
+          icon={<Blend />}
+          action={() => go("serie")}
+        />
+      </div>
       {!!pending.length && (
         <section>
           <h2>Para oler ahora</h2>
@@ -295,44 +302,49 @@ function Home({ now }: { now: number }) {
           ))}
         </section>
       )}
-      {!!s.mixes.length && (
+      <div className="homegrid">
         <section>
           <div className="spread">
-            <h2>Últimas mezclas</h2>
-            <a href="#/mezclas">Ver todas</a>
+            <h2>{ready.length ? "Con tus materias" : "Ideas para probar"}</h2>
+            <button
+              className="link"
+              onClick={() => spin((index + 1) % all.length)}
+            >
+              Otra selección
+            </button>
           </div>
-          {s.mixes.slice(0, 5).map((m) => (
-            <MixRow key={m.id} m={m} />
+          {picks.map((r) => (
+            <RecipeRow r={r} key={r.id} />
           ))}
+          <a href="#/biblioteca">
+            Ver las {recipes.length} fórmulas <ArrowRight />
+          </a>
         </section>
-      )}
-      <section>
-        <div className="spread">
-          <h2>{s.mixes.length ? "De la biblioteca" : "Elige una fórmula"}</h2>
-          <a href="#/biblioteca">Ver las 48</a>
-        </div>
-        {["A01", "B01", "P01"].map((id, i) => {
-          const r = recipe(id)!;
-          return (
-            <Row
-              key={id}
-              title={r.nombre}
-              icon={
-                <Picture
-                  id={["bergamota_fcf", "rosa_absoluto", "vetiver"][i]}
-                />
-              }
-              desc={
-                kinds[i] +
-                " · " +
-                r.componentes.length +
-                (i === 2 ? " bases" : " materiales")
-              }
-              action={() => go("ficha/" + id)}
-            />
-          );
-        })}
-      </section>
+        <section>
+          {s.mixes.length ? (
+            <>
+              <div className="spread">
+                <h2>Últimas mezclas</h2>
+                <a href="#/mezclas">Ver todas</a>
+              </div>
+              {s.mixes.slice(0, 3).map((m) => (
+                <MixRow m={m} key={m.id} />
+              ))}
+            </>
+          ) : (
+            <div className="stack surface">
+              <h2>Tu primer acorde</h2>
+              <p>
+                Prueba cómo cambia un cítrico al sumarle una flor. Mueve las
+                barras, compara versiones y anota lo que hueles.
+              </p>
+              <button onClick={() => go("ficha/A01")}>
+                Explorar {recipe("A01")?.nombre} <ArrowRight />
+              </button>
+            </div>
+          )}
+        </section>
+      </div>
       <section className="lesson">
         <div className="spread">
           <h2>Siguiente paso</h2>
@@ -351,6 +363,8 @@ function Home({ now }: { now: number }) {
           <ChevronRight />
         </button>
       </section>
+
+      <Install />
     </>
   );
 }
@@ -378,6 +392,7 @@ function App() {
   }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (notice) dismiss();
   }, [pathname]);
   useEffect(() => {
     document.documentElement.dataset.theme = s.theme;
@@ -419,7 +434,7 @@ function App() {
       case "serie":
         return <Series a={id} b={b} />;
       case "mezclas":
-        return m ? <Editor m={m} add={b === "agregar"} /> : <Mixes />;
+        return m ? <Editor m={m} /> : <Mixes />;
       case "pesar":
         return m?.lines.length ? <Weigh m={m} /> : <Mixes />;
       case "inventario":
@@ -463,7 +478,17 @@ function App() {
           {problem}
         </div>
       )}
-      <main className={"stack " + (editor ? "editor" : "")} key={pathname}>
+      <main
+        className={
+          "stack " +
+          (editor
+            ? "editor wide"
+            : !path || (path === "inventario" && !id) || path === "biblioteca"
+              ? "wide"
+              : "")
+        }
+        key={pathname}
+      >
         {page()}
       </main>
       {notice && (

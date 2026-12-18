@@ -4,6 +4,16 @@ import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   base: "./",
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("/node_modules/")) return "vendor";
+          if (id.endsWith(".json") && id.includes("/data/")) return "catalogo";
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwind(),

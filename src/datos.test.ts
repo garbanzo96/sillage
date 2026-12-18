@@ -58,8 +58,8 @@ it("rechaza respaldos inválidos sin cambiar datos locales", () => {
     expect(() => restore(JSON.stringify(bad), s)).toThrow();
   expect(s.mixes).toEqual([]);
 });
-it("todas las fórmulas usan solo los 29 materiales de la guía", () => {
-  expect(recipes).toHaveLength(124);
+it("todas las fórmulas usan referencias del catálogo", () => {
+  expect(recipes).toHaveLength(190);
   for (const r of recipes)
     for (const l of flatten(parts(r)))
       expect(seed.materiales.some((m) => m.id === l.ref)).toBe(true);
@@ -68,11 +68,11 @@ it("todas las fórmulas usan solo los 29 materiales de la guía", () => {
 import { existsSync } from "node:fs";
 import { photo, blank } from "./datos";
 import old from "./anterior.json";
-it("incluye la foto y la familia de las 29 materias, incluso si se agotan", () => {
+it("incluye la foto y la familia de las 100 materias, incluso si se agotan", () => {
   const s = initial();
   s.edits = seed.materiales.map((m) => ({ ...m, activo: false, familia: "" }));
   const all = materials(s);
-  expect(all).toHaveLength(29);
+  expect(all).toHaveLength(100);
   const photos = new Set();
   for (const m of all) {
     expect(m.familia).toBeTruthy();
@@ -82,12 +82,12 @@ it("incluye la foto y la familia de las 29 materias, incluso si se agotan", () =
     expect(existsSync("public/" + path)).toBe(true);
     photos.add(path);
   }
-  expect(photos.size).toBe(29);
+  expect(photos.size).toBe(100);
 });
 it("restaura las imágenes y familias de las fichas antiguas sin alterar notas propias", () => {
   const s = initial();
   s.edits = old.map((x) => ({ ...blank(x.name), nota: "propia" }));
-  const result = materials(s).slice(29);
+  const result = materials(s).slice(100);
   expect(result).toHaveLength(50);
   for (const m of result) {
     expect(m.familia).toBeTruthy();
@@ -109,4 +109,47 @@ it("conserva ajustes de familia y rechaza imágenes remotas en respaldos", () =>
   expect(photo(m.id, m)).toBe(s.edits[0].foto);
   s.edits[0].foto = "https://example.org/img";
   expect(() => restore(JSON.stringify(s), initial())).toThrow();
+});
+
+it("integra fichas antiguas por nombre sin duplicar ni perder frascos o mezclas", () => {
+  const s = initial();
+  s.edits = old
+    .filter((x) => !x.id)
+    .slice(0, 15)
+    .map((x) => ({ ...blank(x.name), activo: true, nota: "mía" }));
+  const ref = s.edits[0].id;
+  s.bottles.push({ id: "old", ref, d: 5, date: "ayer", sol: "otro" });
+  s.mixes.push({
+    id: "x",
+    name: "X",
+    kind: "Acorde",
+    g: 2,
+    mod: 1,
+    state: "Borrador",
+    date: 5,
+    lines: [
+      { ref, p: 1 },
+      { ref: "mezcla", p: 2, sub: [{ ref, p: 1 }] },
+    ],
+  });
+  const result = restore(JSON.stringify(s), initial());
+  const catalog = materials(result);
+  expect(catalog).toHaveLength(100);
+  expect(catalog.filter((x) => x.activo !== false)).toHaveLength(44);
+  const id = catalog.find((x) => x.nombre === s.edits[0].nombre)!.id;
+  expect(result.bottles[0].ref).toBe(id);
+  expect(flatten(result.mixes[0].lines)).toEqual([{ ref: id, p: 100 }]);
+  expect(result.edits[0].nota).toBe("mía");
+  expect(restore(JSON.stringify(result), initial())).toEqual(result);
+});
+it("las 71 incorporaciones tienen una aplicación en el taller", () => {
+  const used = new Set(
+    recipes.flatMap((r) => flatten(parts(r)).map((l) => l.ref)),
+  );
+  expect(
+    seed.materiales
+      .slice(29)
+      .filter((m) => !used.has(m.id))
+      .map((m) => m.nombre),
+  ).toEqual([]);
 });

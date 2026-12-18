@@ -1,3 +1,4 @@
+import { Pyramid } from "./guia";
 import { useState } from "react";
 import { seed, uid, mix, pending, flatten, actual, type Mix } from "./calculos";
 import {
@@ -169,8 +170,8 @@ export function Compare({ initial }: { initial: string }) {
       {list.length >= 2 && (
         <>
           <p>
-            Partes por fórmula y porcentaje puro por material. Desliza para ver
-            todas las columnas.
+            Partes puras por fórmula y porcentaje puro por material. Desliza
+            para ver todas las columnas.
           </p>
           <div className="scroll">
             <table>
@@ -187,6 +188,14 @@ export function Compare({ initial }: { initial: string }) {
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <th>Pirámide</th>
+                  {list.map((m) => (
+                    <td key={m.id}>
+                      <Pyramid mini ls={actual(m).ls} />
+                    </td>
+                  ))}
+                </tr>
                 {refs.map((ref) => (
                   <tr key={ref}>
                     <th>

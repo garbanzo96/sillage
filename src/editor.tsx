@@ -9,6 +9,12 @@ import {
 } from "lucide-react";
 import {
   actual,
+  pyramid,
+  tiers,
+  resize,
+  strength,
+  finalMass,
+  shownParts,
   asBase,
   check,
   flatten,
@@ -25,6 +31,9 @@ import {
 } from "./calculos";
 import {
   s,
+  Picture,
+  Tabs,
+  fromStock,
   save,
   put,
   edit,
@@ -45,10 +54,10 @@ import {
   saving,
   problem,
 } from "./ui";
-import { available, Picker, Summary } from "./biblioteca";
+import { available, Palette, Summary } from "./biblioteca";
 import { Reviews } from "./evaluar";
-import { Steps, Pyramid } from "./guia";
-const lots = [0.5, 1, 2, 5, 10];
+import { Pyramid } from "./guia";
+
 function warnings(m: Mix) {
   const { ls, pure, weight } = actual(m),
     r = weigh(ls, pure, m.c, s.q),
@@ -98,21 +107,128 @@ function warnings(m: Mix) {
     });
   return { r, alerts, ls, pure, weight };
 }
-export function Editor({ m, add }: { m: Mix; add?: boolean }) {
-  const [panel, P] = useState(add && !m.weighed ? "add" : ""),
-    close = () => {
-      P("");
-      if (add) location.replace("#/mezclas/" + m.id);
-    },
-    change = (x: Partial<Mix>) => put({ ...m, ...x });
-  const { r, alerts, ls, pure, weight } = warnings(m),
-    locked = !!m.weighed || m.lines.some((l) => l.real != null),
-    has = !!ls.length;
-  const missing = has ? available(ls) : [];
-  const tooSmall = weigh(m.lines, m.g, 100, s.q).rows.find((l) => !l.grams);
+function Ideas({ m }: { m: Mix }) {
+  const all = mats();
+  const level = (id: string) => all.find((x) => x.id === id)?.nivel;
+  const grouped = pyramid(m.lines, level);
+  const flat = flatten(m.lines);
+  const pool = all.filter(
+    (x) => x.activo !== false && !flat.some((l) => l.ref === x.id),
+  );
+  const shares = m.lines.map((l) => pyramid([l], level).out);
+  const options = tiers.flatMap((t, i) => {
+    const ix = shares.findIndex((x) => x[t] > grouped.out[t] + 0.01);
+    const boost = ix >= 0;
+    const candidate =
+      pool.find((x) => x.nivel === t) ??
+      pool.find((x) => x.nivel.includes(t) && grouped.out[t] < 50);
+    if (grouped.out[t] > 99.99 || (!boost && !candidate)) return [];
+    const l = boost ? m.lines[ix] : fromStock(candidate!.id, m.stock);
+    const lines = boost
+      ? m.lines.map((x, j) => (j === ix ? { ...x, p: x.p * 1.5 } : x))
+      : [...m.lines, { ...l, p: total(m.lines) * 0.15 }];
+    return [
+      <button key={t} className="row" onClick={() => version(m, lines)}>
+        <span className="grow">
+          {["Más salida", "Más corazón", "Más fondo"][i]}
+          <small>
+            {boost ? "Subir un 50 % las partes de " : "Sumar "}
+            {label(l)}
+          </small>
+        </span>
+        <Pyramid mini ls={lines} />
+        <Plus />
+      </button>,
+    ];
+  });
+  return (
+    <div className="ideas">
+      <b>Prueba otra versión</b>
+      <small>Cada opción crea una copia para comparar.</small>
+      {m.lines.map((l, i) => {
+        const absent = all.find((x) => x.id === l.ref && x.activo === false);
+        if (!absent) return null;
+        const option =
+          pool.find(
+            (x) => x.familia === absent.familia && x.nivel === absent.nivel,
+          ) ?? pool.find((x) => x.familia === absent.familia);
+        if (!option) return null;
+        const lines = m.lines.map((x, j) =>
+          i === j ? { ...fromStock(option.id, m.stock), p: x.p } : x,
+        );
+        return (
+          <button key={i} className="row" onClick={() => version(m, lines)}>
+            <span className="grow">
+              Probar {option.nombre}
+              <small>
+                En vez de {absent.nombre}. Comparten familia, el olor cambia.
+              </small>
+            </span>
+            <Pyramid mini ls={lines} />
+            <Plus />
+          </button>
+        );
+      })}
+      {options}
+      {!options.length && (
+        <small>Agrega otra materia para probar variaciones.</small>
+      )}
+    </div>
+  );
+}
+
+export function Editor({ m }: { m: Mix }) {
+  const [panel, P] = useState(""),
+    close = () => P("");
+  const { r, alerts, ls, pure, weight } = warnings(m);
+  const has = !!ls.length,
+    locked = !!m.weighed || m.lines.some((l) => l.real != null);
+  const grams = finalMass(m),
+    stock = m.stock ?? 10,
+    by = m.bySolution;
+  const change = (x: Partial<Mix>, target = grams) => {
+    const next = { ...m, ...x };
+    put(locked ? next : resize(next, target));
+  };
+  const missing = available(ls.filter((l) => !l.sub || !find(l.ref)?.weighed));
+  const rows = weigh(m.lines, m.g, 100, s.q).rows;
+  const tooSmall = rows.find((x) => !x.grams);
+  if (missing.length)
+    alerts.unshift({
+      t:
+        "Falta en inventario · " +
+        missing.join(", ") +
+        ". En Variantes puedes probar otra materia de la misma familia si la tienes.",
+    });
   const update = (i: number, l: Line) =>
-    change({ lines: m.lines.map((v, j) => (j === i ? l : v)) });
+    change({ lines: m.lines.map((x, j) => (i === j ? l : x)) });
+  function add(l: Line) {
+    const p = by ? (l.d ?? 100) / 100 : 1;
+    change({ lines: [...m.lines, { ...l, p }] });
+  }
   const group = s.mixes.filter((x) => m.series && m.series === x.series);
+  const palette = (
+    <Palette
+      omit={m.id}
+      selected={m.lines}
+      stock={stock}
+      pick={add}
+      close={panel === "add" ? close : undefined}
+    />
+  );
+  const sumParts = sum(m.lines.map((l) => shownParts(l, by)));
+  function remove(i: number) {
+    const l = m.lines[i];
+    change({ lines: m.lines.filter((_, j) => j !== i) });
+    toast("Quitaste " + label(l), () => {
+      const v = find(m.id);
+      if (v && !v.weighed && !v.lines.some((x) => x.real != null)) {
+        const lines = v.lines.slice();
+        lines.splice(i, 0, l);
+        put(resize({ ...v, lines }, finalMass(v)));
+      }
+    });
+  }
   function start() {
     if (!m.name.trim()) change({ name: "Sin nombre" });
     go("pesar/" + m.id);
@@ -120,300 +236,513 @@ export function Editor({ m, add }: { m: Mix; add?: boolean }) {
   return (
     <>
       <div className="spread">
-        <a href="#/mezclas">‹ Mezclas</a>
+        <a href="#/mezclas">
+          <ChevronLeft />
+          Guardar y salir
+        </a>
         <small>
-          {m.state} · Mod {m.mod} ·{" "}
-          {problem ? "Error" : saving ? "Guardando…" : "Guardado"}
+          Versión {m.mod} ·{" "}
+          {problem ? "Sin guardar" : saving ? "Guardando…" : "Autoguardado"}
         </small>
       </div>
-      <input
-        className="heading"
-        aria-label="Nombre de la mezcla"
-        placeholder="Nombre de la mezcla"
-        value={m.name}
-        onChange={(e) => change({ name: e.target.value })}
-        onFocus={(e) => e.target.select()}
-      />
-      <Steps m={m} />
-      {!locked ? (
-        <>
-          <div className="two">
-            <Select
-              title="Tipo"
-              v={m.kind}
-              opts={kinds}
-              set={(kind) => change({ kind })}
-            />
-            <Num
-              title="Concentrado a hacer (g puros)"
-              step={0.5}
-              v={m.g}
-              set={(g) => change({ g })}
-            />
-          </div>
-          <div className="chips" aria-label="Tamaños de concentrado">
-            {lots.map((g) => (
-              <button
-                key={g}
-                aria-pressed={m.g === g}
-                onClick={() => change({ g })}
-              >
-                {fmt(g)} g
-              </button>
-            ))}
-          </div>
-        </>
-      ) : (
-        <p>
-          {m.kind} · {fmt(pure)} g puros{" "}
-          {m.weighed
-            ? "· Crea una versión para cambiar la fórmula."
-            : "· Pesaje en curso"}
-        </p>
-      )}
-      {ls.length === 2 && !locked && (
-        <div className="blend">
-          <div className="spread">
-            <b>{fmt((100 * m.lines[0].p) / total(m.lines), 1)} %</b>
-            <span>Proporción</span>
-            <b>{fmt((100 * m.lines[1].p) / total(m.lines), 1)} %</b>
-          </div>
-          <input
-            type="range"
-            aria-label="Proporción del primer ingrediente"
-            min="1"
-            max="99"
-            value={(100 * m.lines[0].p) / total(m.lines)}
-            onChange={(e) =>
-              change({
-                lines: m.lines.map((l, i) => ({
-                  ...l,
-                  p: +(
-                    (total(m.lines) *
-                      (i
-                        ? 100 - Number(e.target.value)
-                        : Number(e.target.value))) /
-                    100
-                  ).toPrecision(10),
-                })),
-              })
-            }
+      <div className="spread titleline">
+        <input
+          className="heading"
+          aria-label="Nombre de la mezcla"
+          placeholder="Nombra tu mezcla"
+          value={m.name}
+          onChange={(e) => change({ name: e.target.value })}
+          onFocus={(e) => e.target.select()}
+        />
+        {!locked ? (
+          <Select
+            title="Tipo"
+            v={m.kind}
+            opts={kinds}
+            set={(kind) => change({ kind })}
           />
-          <div className="spread">
-            <small>{label(ls[0])}</small>
-            <small>{label(ls[1])}</small>
-          </div>
-        </div>
-      )}
-      <div>
-        {m.lines.map((l, i) => (
-          <div key={l.ref + "-" + i} className="ingredient">
-            <div className="spread">
-              <b>{label(l)}</b>
-              {!locked && (
-                <button
-                  className="plain"
-                  aria-label={"Quitar " + label(l)}
-                  onClick={() => {
-                    change({ lines: m.lines.filter((_, j) => j !== i) });
-                    toast("Ingrediente eliminado", () => {
-                      const v = find(m.id);
-                      if (v && !v.weighed) {
-                        const lines = v.lines.slice();
-                        lines.splice(i, 0, l);
-                        put({ ...v, lines });
-                      }
-                    });
-                  }}
-                >
-                  <Trash2 />
-                </button>
-              )}
-            </div>
-            <div className="two">
+        ) : (
+          <b>{m.state}</b>
+        )}
+      </div>
+      <div className={"workbench" + (locked ? " locked" : "")}>
+        <div className="stack bench">
+          <div className="readout">
+            <div>
               {locked ? (
-                <small>
-                  {fmt(l.p)} partes · {fmt(l.d ?? 100)} %
-                </small>
+                <h2>{fmt(grams)} g</h2>
               ) : (
                 <Num
-                  title="Partes"
-                  v={l.p}
-                  step={1}
-                  set={(p) => update(i, { ...l, p })}
+                  title="Peso final (g)"
+                  v={grams}
+                  set={(g) => change({}, g)}
                 />
               )}
-              <div className="amount">
-                {fmt(l.real ?? weigh(m.lines, m.g, 100, s.q).rows[i].grams)} g
+              {has && (
                 <small>
-                  {(l.d ?? 100) < 100
-                    ? "del frasco al " +
-                      fmt(l.d!) +
-                      " % = " +
-                      fmt(ls[i].p) +
-                      " g puros"
-                    : "puro"}{" "}
-                  · {fmt((ls[i].p / total(ls)) * 100, 1)} %
+                  {fmt(pure, 3)} g puros ·{" "}
+                  {fmt(m.c && !r.blocked ? m.c : r.max, 2)}%
                 </small>
-              </div>
+              )}
             </div>
-            {!locked && <Bottles l={l} set={(x) => update(i, x)} />}
-            {(l.sub || recipe(l.ref)) && !locked && (
-              <button
-                className="link"
-                onClick={() => {
-                  if (
-                    (l.d ?? 100) < 99.99999 &&
-                    !confirm(
-                      "Se reemplazará la mezcla diluida por sus materiales puros. ¿Continuar?",
-                    )
-                  )
-                    return;
-                  change({
-                    lines: m.lines.flatMap((v, j) =>
-                      j !== i
-                        ? v
-                        : flatten([l]).map((x) => ({
-                            ...x,
-                            p: (x.p * l.p) / 100,
-                          })),
-                    ),
-                  });
-                }}
-              >
-                Separar en materiales
-              </button>
+            {has ? (
+              <Pyramid ls={ls} />
+            ) : (
+              <div>
+                <b>Tu primera nota</b>
+                <small>Agrega una materia para ver la pirámide.</small>
+              </div>
             )}
           </div>
-        ))}
-      </div>
-      {has && <Pyramid ls={ls} kind={m.kind} />}
-      {!locked && (
-        <button className={has ? "" : "primary"} onClick={() => P("add")}>
-          <Plus />
-          Agregar material o mezcla
-        </button>
-      )}
-      {!has && (
-        <p>
-          Agrega un ingrediente o elige un acorde guardado en Mis mezclas. Cada
-          cambio se guarda en este dispositivo.
-        </p>
-      )}
-      {tooSmall && (
-        <div className="warn">
-          {label(tooSmall)} queda en 0 g al redondear. Aumenta el lote o usa un
-          frasco más diluido.
+          {!locked && (
+            <>
+              {!has ? (
+                <div className="stockline">
+                  <span>
+                    <b>Dilución de partida</b>
+                    <small>
+                      Ejemplo editable. Si tienes un frasco guardado, se usa el
+                      más reciente.
+                    </small>
+                  </span>
+                  <Num
+                    title="Frasco (%)"
+                    v={stock}
+                    max={100}
+                    set={(stock) => change({ stock })}
+                  />
+                </div>
+              ) : (
+                <div className="tools">
+                  <button onClick={() => P("stock")}>Diluciones</button>
+                  <button onClick={() => P("ideas")}>Variantes</button>
+                  <button onClick={() => P("notes")}>Notas</button>
+                  <button onClick={() => P("dilute")}>
+                    {m.c ? "Meta " + fmt(m.c) + " %" : "Alcohol"}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+          {!has && <div className="mobilePalette">{palette}</div>}
+          {has && (
+            <>
+              {!locked && (
+                <div className="stack mode">
+                  <Tabs
+                    items={["Partes puras", "Partes de frasco"]}
+                    v={by ? "Partes de frasco" : "Partes puras"}
+                    set={(x) =>
+                      change({ bySolution: x === "Partes de frasco" })
+                    }
+                  />
+                  <small>
+                    {by
+                      ? "Mismas partes, mismos gramos de líquido. La dilución cambia el aroma."
+                      : "El aroma se mantiene al diluir. La app ajusta los gramos de cada frasco."}
+                  </small>
+                </div>
+              )}
+              <div className="lines">
+                {m.lines.map((l, i) => {
+                  const share = (shownParts(l, by) / sumParts) * 100;
+                  const setP = (p: number) =>
+                    update(i, { ...l, p: p * (by ? (l.d ?? 100) / 100 : 1) });
+                  const bs = s.bottles.filter((x) => x.ref === l.ref);
+                  const id = flatten([l])[0].ref;
+                  const mat = mats().find((x) => x.id === id);
+                  return (
+                    <section className="ingredient" key={i + "-" + l.ref}>
+                      <div className="spread">
+                        <Picture id={id} />
+                        <span className="grow">
+                          <b>{label(l)}</b>
+                          <small>
+                            {l.sub
+                              ? "Mezcla guardada"
+                              : recipe(l.ref)
+                                ? "Fórmula"
+                                : mat?.nivel}{" "}
+                            · {fmt(share, 1)} % de partes
+                            {!l.sub && mat?.activo === false ? " · Falta" : ""}
+                          </small>
+                        </span>
+                        {!locked && (
+                          <button
+                            className="plain"
+                            aria-label={"Quitar " + label(l)}
+                            onClick={() => remove(i)}
+                          >
+                            <Trash2 />
+                          </button>
+                        )}
+                      </div>
+                      <div className="ingredientsGrid">
+                        {locked ? (
+                          <b>{fmt(shownParts(l, by))} partes</b>
+                        ) : (
+                          <Num
+                            title="Partes"
+                            v={shownParts(l, by)}
+                            set={setP}
+                          />
+                        )}
+                        {locked ? (
+                          <b>Al {fmt(l.d ?? 100)} %</b>
+                        ) : (
+                          <Num
+                            title="Dilución (%)"
+                            v={l.d ?? 100}
+                            max={100}
+                            set={(d) => update(i, strength(l, d, by))}
+                          />
+                        )}
+                        <div className="amount">
+                          <small>{l.real ? "Pesado" : "Agregar"}</small>
+                          {fmt(l.real ?? rows[i].grams)} g
+                          <small>{fmt(ls[i].p, 5)} g puros</small>
+                        </div>
+                      </div>
+                      {!locked && m.lines.length > 1 && (
+                        <input
+                          type="range"
+                          aria-label={"Proporción de " + label(l)}
+                          min={0.1}
+                          max={99.9}
+                          step={0.1}
+                          value={share}
+                          onChange={(e) => {
+                            const pct = +e.target.value;
+                            const rest = sum(
+                              m.lines.map((v, j) =>
+                                i === j ? 0 : shownParts(v, by),
+                              ),
+                            );
+                            change({
+                              lines: m.lines.map((x, j) => ({
+                                ...x,
+                                p:
+                                  i === j
+                                    ? ((sumParts * pct) / 100) *
+                                      (by ? (l.d ?? 100) / 100 : 1)
+                                    : (x.p * (sumParts * (1 - pct / 100))) /
+                                      rest,
+                              })),
+                            });
+                          }}
+                        />
+                      )}
+                      {!locked && !!bs.length && (
+                        <Bottles
+                          l={l}
+                          set={(x) =>
+                            update(i, {
+                              ...x,
+                              p: strength(l, x.d ?? 100, by).p,
+                            })
+                          }
+                        />
+                      )}
+                      {!locked && (l.sub || recipe(l.ref)) && (
+                        <button
+                          className="link"
+                          onClick={() => {
+                            const lines = m.lines.flatMap((v, j) =>
+                              j !== i
+                                ? v
+                                : flatten([l]).map((x) => ({
+                                    ...fromStock(x.ref, stock),
+                                    p: (x.p * l.p) / 100,
+                                  })),
+                            );
+                            change({ lines });
+                          }}
+                        >
+                          Separar en materias con mis diluciones
+                        </button>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+              {!locked && (
+                <button className="primary mobileAdd" onClick={() => P("add")}>
+                  <Plus />
+                  Agregar otra materia o mezcla
+                </button>
+              )}
+              {!locked && (
+                <small>
+                  Pesos redondeados a {fmt(s.q)} g. Confirma la dilución de cada
+                  frasco antes de prepararlo. Los ensayos son para tira
+                  olfativa. Las alertas no certifican el uso en piel.
+                </small>
+              )}
+              {tooSmall && (
+                <p className="warn">
+                  {label(tooSmall)} queda en 0 g. Sube el peso final o baja la
+                  concentración del frasco.
+                </p>
+              )}
+              {!!missing.length && (
+                <p className="warn">
+                  Falta en inventario · {missing.join(", ")}. Puedes seguir
+                  probando la fórmula.
+                </p>
+              )}
+              {alerts
+                .filter((a) => a.red && !r.blocked)
+                .map((a) => (
+                  <p key={a.t} className="error">
+                    {a.t}
+                  </p>
+                ))}
+              {m.c && (
+                <p className={r.blocked ? "error" : "panel"}>
+                  {r.blocked
+                    ? "Con estos frascos puedes llegar al " +
+                      fmt(r.max) +
+                      " %. Baja el objetivo o usa frascos más concentrados."
+                    : (m.alcohol != null
+                        ? "Alcohol añadido · "
+                        : "Alcohol por añadir · ") +
+                      fmt(m.alcohol ?? r.alcohol, 4) +
+                      " g"}
+                </p>
+              )}
+              <details>
+                <summary>Cómo leer la pirámide</summary>Salida es la primera
+                impresión, corazón es el cuerpo y fondo es lo que permanece. La
+                superficie de cada color representa la proporción en peso puro.
+                Las notas mixtas se dividen por igual. Es una guía, no mide
+                intensidad ni duración.
+              </details>
+            </>
+          )}
+          <label>
+            Notas
+            <textarea
+              value={m.note || ""}
+              placeholder="¿Qué hueles? ¿Qué probarías después?"
+              onChange={(e) => change({ note: e.target.value })}
+            />
+          </label>
+          {has && (
+            <>
+              {!locked && <Ideas m={m} />}
+              <div className="two">
+                <button
+                  disabled={locked && !m.weighed}
+                  onClick={() => create([asBase(m)], "Perfume")}
+                >
+                  Combinar con otra
+                </button>
+                <button onClick={() => version(m)}>
+                  <GitBranch />
+                  Duplicar versión
+                </button>
+                <button onClick={() => go("evaluar/" + m.id)}>
+                  Anotar evaluación
+                </button>
+                <button onClick={() => P("dilute")}>
+                  {m.alcohol != null ? "Dilución final" : "Diluir a perfume"}
+                </button>
+              </div>
+              {m.parent && find(m.parent) && (
+                <button onClick={() => go("comparar/" + m.parent + "," + m.id)}>
+                  Comparar con versión anterior
+                </button>
+              )}
+              {!!group.length && (
+                <button
+                  onClick={() =>
+                    go("comparar/" + group.map((x) => x.id).join(","))
+                  }
+                >
+                  Comparar serie
+                </button>
+              )}
+              {m.weighed && m.state !== "Lista" && (
+                <button onClick={() => change({ state: "Lista" })}>
+                  Marcar como lista
+                </button>
+              )}
+              <details>
+                <summary>Desglose por material</summary>
+                <Summary lines={ls} c={m.c} />
+              </details>
+            </>
+          )}
+          <Reviews ids={[m.id]} />
+          <button
+            className="plain danger"
+            onClick={() => {
+              if (confirm("¿Eliminar esta mezcla y sus evaluaciones?")) {
+                save({
+                  mixes: s.mixes.filter((x) => x.id !== m.id),
+                  reviews: s.reviews.filter((x) => x.mix !== m.id),
+                });
+                go("mezclas");
+              }
+            }}
+          >
+            Eliminar mezcla
+          </button>
         </div>
-      )}
-      {missing.length > 0 && (
-        <div className="warn">Te falta {missing.join(", ")}</div>
-      )}
-      {has && (
-        <>
-          <div className="two">
-            <button
-              disabled={locked && !m.weighed}
-              onClick={() => create([asBase(m)], "Perfume")}
-            >
-              Combinar con…
-            </button>
-            <button onClick={() => version(m)}>
-              <GitBranch />
-              Nueva versión
-            </button>
-            <button onClick={() => go("evaluar/" + m.id)}>Evaluar</button>
-            <button
-              onClick={() => {
-                if (!m.c) change({ c: seed.concentraciones.EDP[0] });
-                P("dilute");
-              }}
-            >
-              {m.alcohol != null ? "Dilución final" : "Diluir a perfume"}
-            </button>
-          </div>
-          {m.parent && find(m.parent) && (
-            <button onClick={() => go("comparar/" + m.parent + "," + m.id)}>
-              Comparar con versión anterior
-            </button>
-          )}
-          {!!group.length && (
-            <button
-              onClick={() => go("comparar/" + group.map((x) => x.id).join(","))}
-            >
-              Comparar serie
-            </button>
-          )}
-          {m.weighed && m.state !== "Lista" && (
-            <button onClick={() => change({ state: "Lista" })}>
-              Marcar como lista
-            </button>
-          )}
-          <details>
-            <summary>Desglose por material</summary>
-            <Summary lines={ls} c={m.c} />
-          </details>
-        </>
-      )}
-      <label>
-        Notas
-        <textarea
-          value={m.note || ""}
-          placeholder="Qué cambiarías en la próxima versión"
-          onChange={(e) => change({ note: e.target.value })}
-        />
-      </label>
-      <Reviews ids={[m.id]} />
-      <button
-        className="plain danger"
-        onClick={() => {
-          if (confirm("¿Eliminar esta mezcla y sus evaluaciones?")) {
-            save({
-              mixes: s.mixes.filter((x) => x.id !== m.id),
-              reviews: s.reviews.filter((x) => x.mix !== m.id),
-            });
-            go("mezclas");
-          }
-        }}
-      >
-        Eliminar mezcla
-      </button>
+        {!locked && (
+          <aside className="desktopPalette surface">
+            <h2>Agregar a la mezcla</h2>
+            {palette}
+          </aside>
+        )}
+      </div>
       {has && (
         <div className="dock">
           <button className="totals" onClick={() => P("alerts")}>
             <b>
-              {fmt(total(m.lines))} partes · {fmt(weight)} g
+              {fmt(grams)} g · {ls.length} filas
             </b>
             <small>
-              Máx. {fmt(r.max, 2)} % · {alerts.length}{" "}
-              {alerts.length === 1 ? "alerta" : "alertas"}
+              {missing.length
+                ? "Ver faltantes"
+                : m.c && r.blocked
+                  ? "Revisar meta"
+                  : tooSmall
+                    ? "Revisar pesos"
+                    : "Revisar · " + alerts.length + " avisos"}
             </small>
           </button>
           {m.weighed ? (
-            <button className="primary" onClick={() => go("evaluar/" + m.id)}>
-              Evaluar
-            </button>
-          ) : (
             <button
               className="primary"
-              disabled={!!missing.length || !!tooSmall}
-              onClick={start}
+              onClick={() =>
+                m.c && m.alcohol == null ? P("dilute") : go("evaluar/" + m.id)
+              }
             >
-              <Scale />
-              {locked ? "Seguir" : "Pesar"}
+              {m.c && m.alcohol == null
+                ? "Completar dilución"
+                : "Evaluar aroma"}
             </button>
+          ) : (
+            <>
+              <button
+                className="mobilePlus"
+                disabled={locked}
+                aria-label="Agregar ingrediente"
+                onClick={() => P("add")}
+              >
+                <Plus />
+              </button>
+              <button
+                className="primary"
+                disabled={
+                  !!missing.length || !!tooSmall || !!(m.c && r.blocked)
+                }
+                onClick={start}
+              >
+                <Scale />
+                {locked ? "Continuar" : "Usar balanza"}
+              </button>
+            </>
           )}
         </div>
       )}
+
+      {panel === "stock" && (
+        <Sheet title="Diluciones" close={close}>
+          <div className="stockline">
+            <span>
+              <b>Dilución de partida</b>
+              <small>
+                Ejemplo editable. Si tienes un frasco guardado, se usa el más
+                reciente.
+              </small>
+            </span>
+            <Num
+              title="Frasco (%)"
+              v={stock}
+              max={100}
+              set={(stock) => change({ stock })}
+            />
+          </div>
+
+          <div className="chips">
+            {[1, 10, 100].map((d) => (
+              <button
+                key={d}
+                aria-pressed={d === stock}
+                onClick={() => change({ stock: d })}
+              >
+                {d === 100 ? "Puro" : d + " %"}
+              </button>
+            ))}
+          </div>
+          <p>
+            Usa el porcentaje real que dice tu frasco. Al 10 %, cada gramo
+            contiene 0,1 g de materia y 0,9 g de solvente.
+          </p>
+          <button className="primary" onClick={close}>
+            Usar en nuevos ingredientes
+          </button>
+          <button
+            onClick={() => {
+              const previous = m.lines;
+              change({
+                lines: m.lines.map((l) => (l.sub ? l : strength(l, stock, by))),
+              });
+              close();
+              toast("Diluciones actualizadas", () => {
+                const v = find(m.id);
+                if (
+                  v &&
+                  !v.weighed &&
+                  v.lines.length === previous.length &&
+                  v.lines.every(
+                    (l, i) => l.ref === previous[i].ref && l.real == null,
+                  )
+                )
+                  put(
+                    resize(
+                      {
+                        ...v,
+                        lines: v.lines.map((l, i) => ({
+                          ...strength(l, previous[i].d ?? 100, v.bySolution),
+                          sol: previous[i].sol,
+                          frasco: previous[i].frasco,
+                        })),
+                      },
+                      finalMass(v),
+                    ),
+                  );
+              });
+            }}
+          >
+            Aplicar {fmt(stock)} % excepto en mezclas guardadas
+          </button>
+        </Sheet>
+      )}
+      {panel === "notes" && (
+        <Sheet title="Notas rápidas" close={close}>
+          <textarea
+            aria-label="Notas rápidas"
+            placeholder="¿Qué quieres recordar?"
+            value={m.note ?? ""}
+            onChange={(e) => change({ note: e.target.value })}
+          />
+          <button className="primary" onClick={close}>
+            Listo
+          </button>
+        </Sheet>
+      )}
+      {panel === "ideas" && (
+        <Sheet title="Variantes" close={close}>
+          <Ideas m={m} />
+        </Sheet>
+      )}
       {panel === "add" && (
-        <Picker
-          omit={m.id}
-          close={close}
-          pick={(l) => {
-            change({ lines: [...m.lines, l] });
-            close();
-          }}
-        />
+        <Sheet title="Agregar ingredientes" close={close}>
+          {palette}
+        </Sheet>
       )}
       {(panel === "alerts" || panel === "dilute") && (
         <Sheet
@@ -431,15 +760,32 @@ export function Editor({ m, add }: { m: Mix; add?: boolean }) {
               </div>
               <Num
                 title="Concentración final (%)"
-                v={m.c!}
+                v={m.c ?? Math.min(10, r.max)}
                 max={100}
                 set={(c) => change({ c })}
               />
-              {!r.blocked && (
+              {m.c && !r.blocked && (
                 <div className="panel">
                   <h2>Agrega {fmt(r.alcohol, 4)} g de alcohol</h2>
                   <p>Total final de {fmt(weight + r.alcohol, 4)} g</p>
                 </div>
+              )}
+              {!m.c && (
+                <button
+                  className="primary"
+                  onClick={() => change({ c: Math.min(10, r.max) })}
+                >
+                  Usar {fmt(Math.min(10, r.max))} %
+                </button>
+              )}
+              {!m.weighed && !!m.c && (
+                <button
+                  className="primary"
+                  disabled={r.blocked}
+                  onClick={close}
+                >
+                  Volver a la fórmula
+                </button>
               )}
               {!m.weighed && (
                 <small>
@@ -448,7 +794,9 @@ export function Editor({ m, add }: { m: Mix; add?: boolean }) {
               )}
               <button
                 className="primary"
-                disabled={!m.weighed || r.blocked || alerts.some((a) => a.red)}
+                disabled={
+                  !m.c || !m.weighed || r.blocked || alerts.some((a) => a.red)
+                }
                 onClick={() => {
                   change({
                     alcohol: r.alcohol,
@@ -657,7 +1005,13 @@ export function Weigh({ m }: { m: Mix }) {
               </button>
             )
           )}
-          <button onClick={() => go("evaluar/" + m.id)}>Evaluar ahora</button>
+          {m.c && m.alcohol == null ? (
+            <button className="primary" onClick={() => edit(m.id)}>
+              Volver para completar la dilución
+            </button>
+          ) : (
+            <button onClick={() => go("evaluar/" + m.id)}>Evaluar ahora</button>
+          )}
           <button onClick={() => edit(m.id)}>Ver mezcla</button>
           {m.alcohol == null && (
             <button className="plain" onClick={back}>

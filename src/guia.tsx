@@ -1,92 +1,74 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
-import { carles, pyramid, tiers, type Line, type Mix } from "./calculos";
+import { pyramid, tiers, type Line } from "./calculos";
 import { mats, name, fmt, refresh, Sheet } from "./ui";
 
-const steps = ["Ingredientes", "Proporción", "Pesar", "Oler"];
-const hints = [
-  "Agrega materiales, acordes o tus mezclas guardadas.",
-  "Ajusta las partes, revisa la pirámide y elige cuánto concentrado harás.",
-  "Toca Pesar. La app te dice cuánto agregar de cada frasco.",
-  "Huele en tira a distintos tiempos y anota qué cambiarías.",
-];
-export function Steps({ m }: { m: Mix }) {
-  const i = !m.lines.length
-    ? 0
-    : m.weighed
-      ? 3
-      : m.lines.some((l) => l.real != null)
-        ? 2
-        : 1;
-  return (
-    <div className="steps">
-      <ol>
-        {steps.map((x, j) => (
-          <li key={x} aria-current={i === j ? "step" : undefined}>
-            {j + 1}. {x}
-          </li>
-        ))}
-      </ol>
-      <small>{hints[i]}</small>
-    </div>
+export function Pyramid({ ls, mini = false }: { ls: Line[]; mini?: boolean }) {
+  if (!ls.length) return null;
+  const { out, who } = pyramid(
+    ls,
+    (ref) => mats().find((m) => m.id === ref)?.nivel,
   );
-}
-
-const level = (ref: string) => mats().find((m) => m.id === ref)?.nivel;
-const short = (ref: string) => name(ref).replace(/ \(.*\)/, "");
-export function Pyramid({ ls, kind }: { ls: Line[]; kind: string }) {
-  const { out, who } = pyramid(ls, level);
-  const whole = kind === "Perfume",
-    empty = whole ? tiers.filter((t) => !out[t]) : [];
+  const keys: (keyof typeof out)[] = [...tiers];
+  if (out.sin > 0) keys.push("sin");
+  const names = {
+    salida: "Salida",
+    corazón: "Corazón",
+    fondo: "Fondo",
+    sin: "Sin nivel",
+  };
+  const values = keys.map((t) => out[t]);
+  // Boundaries use sqrt so the *area* of each band matches its fraction.
+  const boundary = (n: number) =>
+    Math.sqrt(values.slice(0, n).reduce((a, b) => a + b, 0) / 100);
+  const desc = keys
+    .map((t) => names[t] + " " + fmt(out[t], 1) + " %")
+    .join(", ");
   return (
-    <div className="panel pyramid">
-      <div className="spread">
-        <b>Pirámide</b>
-        <small>Referencia de Carles: 25 · 20 · 55 %</small>
-      </div>
-      {tiers.map((t) => (
-        <div key={t}>
-          <span>
-            {t[0].toUpperCase() + t.slice(1)} · {fmt(out[t], 0)} %
+    <span
+      className={mini ? "profile mini" : "profile"}
+      aria-label={desc}
+      role="img"
+    >
+      <svg viewBox="0 0 104 94" aria-hidden="true">
+        {keys.map((t, i) => {
+          const a = boundary(i),
+            b = boundary(i + 1);
+          return b > a ? (
+            <path
+              key={t}
+              fill={"var(--tier" + i + ")"}
+              d={[
+                "M",
+                52 - 50 * a,
+                2 + a * 90,
+                "H",
+                52 + 50 * a,
+                "L",
+                52 + 50 * b,
+                2 + b * 90,
+                "H",
+                52 - 50 * b,
+                "Z",
+              ].join(" ")}
+            />
+          ) : null;
+        })}
+      </svg>
+      <span className="legend">
+        {keys.map((t, i) => (
+          <span key={t} title={who[t].map(name).join(", ")}>
+            <i style={{ background: "var(--tier" + i + ")" }} />
+            {names[t]}
+            <b>
+              {out[t] > 0 && out[t] < 0.5 ? "<1" : fmt(out[t], mini ? 0 : 1)}%
+            </b>
           </span>
-          <div className="bar">
-            <i style={{ width: out[t] + "%" }} />
-            <u style={{ left: carles[t] + "%" }} />
-          </div>
-          <small>{who[t].map(short).join(", ") || "Nada todavía"}</small>
-        </div>
-      ))}
-      {out.sin > 0 && (
-        <small>
-          Sin nivel: {who.sin.map(short).join(", ")}. Asígnalo en su ficha.
-        </small>
-      )}
-      {empty.map((t) => {
-        const ideas = mats()
-          .filter((m) => m.activo !== false && m.nivel?.includes(t))
-          .slice(0, 4)
-          .map((m) => m.nombre.replace(/ \(.*\)/, ""));
-        return (
-          <p key={t} className="warn">
-            Te falta {t}.{ideas.length ? " Prueba con " + ideas.join(", ") + "." : ""}
-          </p>
-        );
-      })}
-      {!whole && (
-        <small>
-          Es un {kind.toLowerCase()}: el equilibrio se revisa en el perfume
-          que lo use.
-        </small>
-      )}
-      {whole && out.fondo > 0 && out.fondo < 20 && (
-        <p className="warn">
-          Poco fondo: Carles advierte que así el perfume dura poco.
-        </p>
-      )}
-    </div>
+        ))}
+      </span>
+    </span>
   );
 }
-
 type Prompt = Event & { prompt: () => Promise<void> };
 let deferred: Prompt | undefined;
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -133,9 +115,9 @@ export function Install() {
           )}
           <small>
             Queda como un ícono más. Deja la app abierta unos 20 segundos la
-            primera vez; después funciona sin conexión. Tus datos se
-            guardan solo en ese teléfono: usa Exportar respaldo en Ajustes para
-            pasarlos de un aparato a otro.
+            primera vez; después funciona sin conexión. Tus datos se guardan
+            solo en ese teléfono: usa Exportar respaldo en Ajustes para pasarlos
+            de un aparato a otro.
           </small>
         </Sheet>
       )}

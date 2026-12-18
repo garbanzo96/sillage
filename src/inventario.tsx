@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Check } from "lucide-react";
 import { dilution, seed, mix, uid, type Material } from "./calculos";
 import { blank, photo } from "./datos";
 import {
   s,
+  sortStock,
+  create,
+  fromStock,
+  Tabs,
   save,
   put,
   go,
@@ -22,9 +26,11 @@ import { Reviews } from "./evaluar";
 export function Inventory() {
   const [q, Q] = useState(""),
     [family, F] = useState("");
-  const all = mats(),
+  const [tab, T] = useState("Todo");
+  const all = mats().slice().sort(sortStock),
     list = all.filter(
       (m) =>
+        (tab === "Todo" || (tab === "Tengo") === (m.activo !== false)) &&
         (!family || m.familia === family) &&
         matches([m.nombre, m.familia, m.olor, m.nivel].join(" "), q),
     );
@@ -40,48 +46,87 @@ export function Inventory() {
         </button>
       </div>
       <p>
-        {all.filter((m) => m.activo !== false).length} materiales disponibles ·{" "}
-        {s.bottles.length} frascos registrados
+        Marca lo que tienes en casa. Toca la foto o el nombre para ver la ficha
+        y guardar diluciones.
       </p>
-      <Filter q={q} set={Q} />
-      <Select
-        title="Familia olfativa"
-        v={family}
-        set={F}
-        opts={[
-          ["", "Todas las familias"],
-          ...new Set(
-            all
-              .map((m) => m.familia)
-              .filter(Boolean)
-              .sort((a, b) => a.localeCompare(b, "es")),
-          ),
-        ]}
-      />
-      {["salida", "corazón", "fondo", "sin dato"].map((n) => {
-        const group = list.filter(
-          (m) => (m.nivel.split("-")[0] || "sin dato") === n,
-        );
+      <div className="filters">
+        <Filter q={q} set={Q} />
+        <Select
+          title="Familia olfativa"
+          v={family}
+          set={F}
+          opts={[
+            ["", "Todas las familias"],
+            ...new Set(
+              all
+                .map((m) => m.familia)
+                .filter(Boolean)
+                .sort((a, b) => a.localeCompare(b, "es")),
+            ),
+          ]}
+        />
+        <Tabs items={["Todo", "Tengo", "Me falta"]} v={tab} set={T} />
+      </div>
+      {[true, false].map((on) => {
+        const group = list.filter((m) => (m.activo !== false) === on);
         return (
           !!group.length && (
-            <div key={n}>
-              <h2 className="capitalize">{n}</h2>
-              {group.map((m) => (
-                <Row
-                  key={m.id}
-                  icon={<Picture id={m.id} />}
-                  title={m.nombre}
-                  desc={[
-                    m.familia || "Completar familia",
-                    ...(m.activo === false ? ["Agotado"] : []),
-                    ...s.bottles
-                      .filter((b) => b.ref === m.id)
-                      .map((b) => fmt(b.d) + " %"),
-                  ].join(" · ")}
-                  action={() => go("inventario/" + m.id)}
-                />
-              ))}
-            </div>
+            <section key={String(on)}>
+              <div className="spread">
+                <h2>
+                  {on ? "En mi mesa" : "Por conseguir"} · {group.length}
+                </h2>
+                <small>{all.length} en catálogo</small>
+              </div>
+              <div className="inventory">
+                {group.map((m) => (
+                  <div className={"stock" + (on ? "" : " absent")} key={m.id}>
+                    <button
+                      className="plain identity"
+                      onClick={() => go("inventario/" + m.id)}
+                    >
+                      <Picture id={m.id} />
+                      <span>
+                        {m.nombre}
+                        <small>
+                          {[
+                            m.familia,
+                            m.nivel,
+                            ...s.bottles
+                              .filter((b) => b.ref === m.id)
+                              .map((b) => fmt(b.d) + " %"),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </small>
+                      </span>
+                    </button>
+                    <button
+                      className="stockcheck"
+                      aria-label={"Tengo " + m.nombre}
+                      aria-pressed={on}
+                      onClick={() => {
+                        const toggle = (enabled: boolean) =>
+                          save({
+                            edits: [
+                              ...s.edits.filter((x) => x.id !== m.id),
+                              { ...m, activo: enabled },
+                            ],
+                          });
+                        toggle(!on);
+                        toast(
+                          m.nombre +
+                            (on ? " · Por conseguir" : " · En mi mesa"),
+                          () => toggle(on),
+                        );
+                      }}
+                    >
+                      {on ? <Check /> : <Plus />}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
           )
         );
       })}
@@ -337,6 +382,9 @@ export function MaterialPage({ id }: { id: string }) {
         <button onClick={() => D(m)}>Completar foto y familia</button>
       )}
       <p>{m.olor || "Olor sin dato"}</p>
+      <button className="primary" onClick={() => create([fromStock(m.id)])}>
+        Crear mezcla con esta materia
+      </button>
       <label className="tick">
         <input
           type="checkbox"

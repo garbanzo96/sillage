@@ -42,8 +42,8 @@ try {
     try {
       await page.goto(url + "#/inventario");
       await page.getByRole("combobox", { name: "Familia olfativa" }).waitFor();
-      const rows = page.locator("main .row");
-      assert.equal(await rows.count(), 29);
+      const rows = page.locator("main .stock");
+      assert.equal(await rows.count(), 100);
       const images = await rows.locator("img").evaluateAll(async (imgs) =>
         Promise.all(
           imgs.map(async (img) => {
@@ -52,11 +52,17 @@ try {
           }),
         ),
       );
-      assert.equal(images.filter(Boolean).length, 29);
+      assert.equal(images.filter(Boolean).length, 100);
       assert.equal(
         await rows.filter({ hasText: /Sin familia|Completar familia/ }).count(),
         0,
       );
+      await shot("inventory");
+      const toggle = page.getByRole("button", { name: /Tengo Mandarina/ });
+      await toggle.click();
+      assert.equal(await rows.locator("[aria-pressed=true]").count(), 30);
+      await toggle.click();
+      assert.equal(await rows.locator("[aria-pressed=true]").count(), 29);
       await page
         .getByRole("combobox", { name: "Familia olfativa" })
         .selectOption("frutal");
@@ -66,16 +72,75 @@ try {
       await page.goto(url + "#/inventario");
       await page.getByRole("combobox", { name: "Familia olfativa" }).waitFor();
       assert.equal(
-        await rows.filter({ hasText: "frutal · Agotado" }).count(),
+        await rows
+          .filter({ hasText: "Aldehído C-16" })
+          .locator("[aria-pressed=false]")
+          .count(),
         1,
       );
       await tap("Aldehído C-16");
       await page.getByLabel("Lo tengo disponible").check();
       await shot("foto");
-      await visit("", "Mi laboratorio");
+      await visit("", "Nueva fórmula");
       await shot("home");
-      await tap("Té de jazmín");
-      await page.getByRole("button", { name: "Pesar", exact: true }).click();
+      await tap("Nueva fórmula");
+      await page.getByLabel("Peso final (g)", { exact: true }).fill("7,37");
+      await shot("blank");
+      const add = async (name) =>
+        page
+          .getByRole("button", { name: new RegExp("^Agregar " + name) })
+          .first()
+          .click();
+      await add("Hedione");
+      if (width < 900) await tap("Agregar ingrediente");
+      await add("Bergamota");
+      if (width < 900) await tap("Volver a la fórmula");
+      await page
+        .locator(".ingredient")
+        .first()
+        .getByLabel("Dilución (%)")
+        .fill("25");
+      await shot("lab");
+      await tap("Partes de frasco");
+      await page
+        .locator(".ingredient")
+        .first()
+        .getByLabel("Dilución (%)")
+        .fill("12");
+      await page.reload();
+      await loc("Partes de frasco").waitFor();
+      assert.equal(
+        await page.getByLabel("Peso final (g)").inputValue(),
+        "7,37",
+      );
+      await tap("Diluciones");
+      await page.getByRole("dialog").getByLabel("Frasco (%)").fill("7,5");
+      await tap("Aplicar 7,5 %");
+      assert.deepEqual(
+        await page
+          .locator(".ingredient")
+          .getByLabel("Dilución (%)")
+          .evaluateAll((els) => els.map((e) => e.value)),
+        ["7,5", "7,5"],
+      );
+      await page.getByRole("slider").first().press("ArrowRight");
+      await tap("Notas");
+      await page
+        .getByRole("dialog")
+        .locator("textarea")
+        .fill("Notas de prueba");
+      await tap("Listo");
+      await tap("Variantes");
+      await page
+        .getByRole("dialog")
+        .getByText("Más salida", { exact: false })
+        .first()
+        .click();
+      await loc("Comparar con versión anterior").waitFor();
+      await visit("ficha/A01", "Probar esta fórmula");
+      await page.getByLabel("Peso final (g)").fill("1");
+      await tap("Probar esta fórmula");
+      await tap("Usar balanza");
       await loc("0,7 g").first().waitFor();
       await page.getByRole("button", { name: "Listo", exact: true }).click();
       await loc("0,3 g").waitFor();
@@ -89,7 +154,7 @@ try {
         .click();
       await page.getByRole("button", { name: "5", exact: true }).last().click();
       await tap("Guardar evaluación");
-      await tap("Nueva versión");
+      await tap("Duplicar versión");
       await loc("Comparar con versión anterior").waitFor();
       await shot("editor");
       await tap("Comparar con versión anterior");
@@ -99,22 +164,26 @@ try {
       await tap("Ya lo preparé · Guardar frasco");
       await visit("biblioteca", "Con lo que tengo");
       await shot("library");
+      assert.equal(await page.locator(".catalogList .profile").count(), 140);
       await tap("Té de jazmín");
-      await tap("Editar copia");
+      await tap("Probar esta fórmula");
       await page
-        .getByRole("combobox", { name: "Frasco" })
-        .selectOption({ index: 1 });
+        .getByRole("combobox", { name: "Frasco", exact: true })
+        .waitFor();
       await tap("Diluir a perfume");
+      await page.getByLabel("Concentración final (%)").fill("35");
       await page.getByText(/Con estas diluciones/).waitFor();
       await page.keyboard.press("Escape");
-      await tap("Combinar con…");
+      await tap("Combinar con otra");
+      if (width < 900) await tap("Agregar ingrediente");
       await page.getByRole("button", { name: "Bases", exact: true }).click();
-      await tap("Base rosa");
+      await add("Base rosa");
+      if (width < 900) await tap("Volver a la fórmula");
       await shot("blend");
       await visit("serie/hedione/bergamota_fcf", "Continuar");
       await tap("Continuar");
       await tap("Continuar");
-      await tap("Guardar y pesar la serie");
+      await tap("Preparar los cinco frascos");
       for (let i = 0; i < 5; i++) {
         await page.getByRole("button", { name: "Listo", exact: true }).click();
         await page.getByRole("button", { name: "Listo", exact: true }).click();

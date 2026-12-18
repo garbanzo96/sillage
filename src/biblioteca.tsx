@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FlaskConical, Scale, ArrowRight } from "lucide-react";
+import { Pyramid } from "./guia";
+import { FlaskConical, Plus, Check, ArrowRight } from "lucide-react";
 import {
   seed,
   recipe,
@@ -7,6 +8,8 @@ import {
   parts,
   flatten,
   mix,
+  resize,
+  actual,
   range,
   series,
   weigh,
@@ -15,6 +18,8 @@ import {
 } from "./calculos";
 import {
   s,
+  sortStock,
+  fromStock,
   go,
   save,
   put,
@@ -41,6 +46,7 @@ const pairs = [...seed.compatibilidades].sort(
 );
 export const family = (r: Recipe) => r.grupo || r.familia || r.tipo || "";
 export function available(lines: Line[]) {
+  if (!lines.length) return [];
   return flatten(lines)
     .filter((l) => mats().find((m) => m.id === l.ref)?.activo === false)
     .map(label);
@@ -66,7 +72,8 @@ export function Summary({ lines, c }: { lines: Line[]; c?: number }) {
 export function Library({ tab, filter }: { tab?: string; filter?: string }) {
   const [q, Q] = useState(""),
     [f, F] = useState(""),
-    [only, O] = useState(true);
+    [only, O] = useState(false),
+    [newOnly, New] = useState(false);
   const i = Math.max(0, groups.indexOf(tab || "")),
     rs = [seed.acordes, seed.bases, seed.perfumes][i] as Recipe[] | undefined;
   const order = seed.grupos_olfativos as string[];
@@ -75,21 +82,24 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
         (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99),
       )
     : ratings;
-  const list = rs?.filter(
-    (r) =>
-      (!f || family(r) === f) &&
-      matches(
-        [
-          r.id,
-          r.nombre,
-          r.olor,
-          family(r),
-          ...flatten(parts(r)).map(label),
-        ].join(" "),
-        q,
-      ) &&
-      (!only || !available(parts(r)).length),
-  );
+  const list = rs
+    ?.filter(
+      (r) =>
+        (!newOnly || r.experimental) &&
+        (!f || family(r) === f) &&
+        matches(
+          [
+            r.id,
+            r.nombre,
+            r.olor,
+            family(r),
+            ...flatten(parts(r)).map(label),
+          ].join(" "),
+          q,
+        ) &&
+        (!only || !available(parts(r)).length),
+    )
+    .sort((a, b) => available(parts(a)).length - available(parts(b)).length);
   const combos = pairs.filter(
     (p) =>
       (!filter || [p.a, p.b].includes(filter)) &&
@@ -100,14 +110,24 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
   return (
     <>
       <h1>Biblioteca</h1>
+      <p>
+        {
+          [
+            "Un acorde combina materias para crear un olor. Elige uno para probarlo en tu mesa.",
+            "Una base es una fórmula que puedes reutilizar en otros perfumes.",
+            "Explora perfumes completos y ajusta sus ingredientes.",
+            "Prueba dos bases juntas y compara distintas proporciones.",
+          ][i]
+        }
+      </p>
       <Tabs items={groups} v={groups[i]} set={(x) => go("biblioteca/" + x)} />
       {filter && (
         <button onClick={() => go("biblioteca/Combinaciones")}>
           Con {name(filter)} · Quitar filtro
         </button>
       )}
-      <Filter q={q} set={Q} hint="Aroma, fórmula o ingrediente" />
-      <div className="two">
+      <div className="filters">
+        <Filter q={q} set={Q} hint="Aroma, fórmula o ingrediente" />
         <Select
           title={
             ["Grupo olfativo", "Familia", "Concentración", "Valoración"][i]
@@ -121,39 +141,37 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
           Con lo que tengo
         </label>
       </div>
-      <div>
+      <div className="spread">
+        <b>
+          {(list ?? combos).length} {groups[i].toLowerCase()}
+        </b>
+        {i < 2 && (
+          <label className="tick">
+            <input
+              type="checkbox"
+              checked={newOnly}
+              onChange={() => New(!newOnly)}
+            />
+            Solo nuevos
+          </label>
+        )}
+      </div>
+      <div className="catalogList">
         {list
-          ? list.map((r) => (
-              <Row
-                key={r.id}
-                icon={
-                  <Picture
-                    id={
-                      flatten(parts(r)).find((l) =>
-                        [
-                          "bergamota_fcf",
-                          "limon",
-                          "rosa_absoluto",
-                          "lavanda",
-                          "geranio",
-                          "vetiver",
-                          "pachuli",
-                          "naranja_dulce",
-                          "incienso",
-                        ].includes(l.ref),
-                      )?.ref || flatten(parts(r))[0].ref
-                    }
-                  />
-                }
-                title={r.nombre}
-                desc={r.id + " · " + family(r) + " · " + r.olor}
-                action={() => go("ficha/" + r.id)}
-              />
-            ))
+          ? list.map((r) => <RecipeRow r={r} key={r.id} />)
           : combos.map((p) => (
               <Row
                 key={p.a + p.b}
                 title={name(p.a) + " + " + name(p.b)}
+                tail={
+                  <Pyramid
+                    mini
+                    ls={[
+                      { ref: p.a, p: p.ratio[0] },
+                      { ref: p.b, p: p.ratio[1] },
+                    ]}
+                  />
+                }
                 desc={p.valoracion + " · " + p.resultado}
                 action={() => go("par/" + p.a + "/" + p.b)}
               />
@@ -165,11 +183,35 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
     </>
   );
 }
+export function RecipeRow({ r }: { r: Recipe }) {
+  const ls = parts(r),
+    missing = available(ls);
+  return (
+    <Row
+      action={() => go("ficha/" + r.id)}
+      icon={<Picture id={flatten(ls)[0].ref} />}
+      title={r.nombre}
+      desc={[
+        r.experimental ? "Nuevo" : "",
+        family(r),
+        missing.length
+          ? missing.length === 1
+            ? "Falta 1"
+            : "Faltan " + missing.length
+          : "Disponible",
+      ]
+        .filter(Boolean)
+        .join(" · ")}
+      tail={<Pyramid mini ls={ls} />}
+    />
+  );
+}
 export function Detail({ id, b }: { id: string; b?: string }) {
   const r = recipe(id)!,
     pair = pairs.find((p) => p.a === id && p.b === b);
-  const [g, G] = useState(1),
-    [flat, F] = useState(false);
+  const [g, G] = useState(5),
+    [flat, F] = useState(true);
+  const [stock, D] = useState(r?.concentracion ? 100 : 10);
   if (!r || (b && !pair)) return <p>Fórmula no encontrada.</p>;
   const lines = pair
     ? [
@@ -181,9 +223,12 @@ export function Detail({ id, b }: { id: string; b?: string }) {
   const missing = available(lines),
     avoid = pair?.valoracion === "evitar",
     compound = lines.some((l) => recipe(l.ref));
-  const use = flat ? flatten(lines) : lines,
-    small = weigh(use, g, 100, s.q).rows.some((l) => !l.grams);
-  function start(now: boolean) {
+
+  const use = (compound && flat ? flatten(lines) : lines).map((l) => ({
+    ...fromStock(l.ref, stock),
+    p: l.p,
+  }));
+  function start() {
     const m = {
       ...mix(
         title,
@@ -194,8 +239,7 @@ export function Detail({ id, b }: { id: string; b?: string }) {
       ),
       origin: pair ? id + "+" + b : id,
     };
-    put(m);
-    go((now ? "pesar/" : "mezclas/") + m.id);
+    put(resize({ ...m, stock: stock }, g), true);
   }
   return (
     <>
@@ -208,8 +252,27 @@ export function Detail({ id, b }: { id: string; b?: string }) {
         <div className="warn">Evita esta combinación.</div>
       ) : (
         <>
-          <div className="panel stack">
-            <Num title="Lote puro (g)" v={g} set={G} step={0.5} />
+          <div className="surface stack">
+            <div className="two">
+              <Pyramid ls={lines} />
+              <Num title="Peso final (g)" v={g} set={G} />
+            </div>
+            <div className="stockline">
+              <span>
+                <b>Dilución inicial</b>
+                <small>
+                  Solo para ingredientes sin frasco registrado. Puedes cambiar
+                  cada uno en tu copia.
+                </small>
+              </span>
+              <Num title="Frasco (%)" v={stock} set={D} max={100} />
+            </div>
+            {r.experimental && (
+              <small>
+                Ensayo para tira olfativa. Fórmula experimental sin validar para
+                piel.
+              </small>
+            )}
             {compound && (
               <label className="tick">
                 <input
@@ -217,38 +280,23 @@ export function Detail({ id, b }: { id: string; b?: string }) {
                   checked={flat}
                   onChange={() => F(!flat)}
                 />
-                Pesar material por material
+                {flat
+                  ? "Usar las materias por separado"
+                  : "Usar acordes o bases ya preparados"}
               </label>
             )}
-            {compound && !flat && (
+            {!!missing.length && (
               <small>
-                Para usar bases ya preparadas al 100 %. Si están diluidas,
-                selecciónalas desde Tus mezclas en el editor.
+                Te falta · {missing.join(", ")}. Puedes probar cambios en tu
+                copia.
               </small>
             )}
-            {missing.length > 0 && (
-              <p className="warn">Te falta {missing.join(", ")}</p>
-            )}
-            {small && (
-              <p className="warn">
-                Algún peso se redondea a 0 g. Aumenta el lote o edita la copia
-                para elegir una dilución.
-              </p>
-            )}
-            <div className="two">
-              <button onClick={() => start(false)}>Editar copia</button>
-              <button
-                className="primary"
-                disabled={!!missing.length || small}
-                onClick={() => start(true)}
-              >
-                <Scale />
-                Pesar
-              </button>
-            </div>
+            <button className="primary" onClick={start}>
+              Probar esta fórmula <ArrowRight />
+            </button>
             <small>
-              Ambas opciones guardan una copia en Mezclas. Para elegir frascos
-              diluidos, edita la copia.
+              Se guarda una copia en Mezclas. Ajusta las diluciones y
+              proporciones antes de usar la balanza.
             </small>
           </div>
           <h2>
@@ -259,6 +307,7 @@ export function Detail({ id, b }: { id: string; b?: string }) {
               <Row
                 key={l.ref}
                 title={label(l)}
+                icon={<Picture id={flatten([l])[0].ref} />}
                 desc={fmt(l.p) + " partes"}
                 action={() =>
                   go((recipe(l.ref) ? "ficha/" : "inventario/") + l.ref)
@@ -308,69 +357,144 @@ export function Detail({ id, b }: { id: string; b?: string }) {
   );
 }
 const group = (id: string) => groups["ABP".indexOf(id[0])];
-export function Picker({
+
+export function Palette({
   pick,
-  close,
   omit,
+  selected = [],
+  stock = 10,
+  close,
 }: {
   pick: (x: Line) => void;
-  close: () => void;
   omit?: string;
+  selected?: Line[];
+  stock?: number;
+  close?: () => void;
 }) {
   const [q, Q] = useState(""),
-    [tab, T] = useState("Materiales");
-  const ms = mats().sort(
-    (a, b) => Number(a.activo === false) - Number(b.activo === false),
-  );
+    [tab, T] = useState("Materias"),
+    [only, O] = useState(false);
+  const ms = mats().slice().sort(sortStock);
   const own = s.mixes.filter(
     (x) =>
-      x.lines.length &&
       x.id !== omit &&
-      !x.lines.some((l) => l.real !== undefined && !x.weighed),
+      x.lines.length &&
+      (x.weighed || !x.lines.some((l) => l.real != null)),
   );
-  const options =
-    tab === "Materiales"
+  const options: {
+    id: string;
+    n: string;
+    desc: string;
+    img: string;
+    missing: boolean;
+    ls?: Line[];
+    search?: string;
+  }[] =
+    tab === "Materias"
       ? ms.map((m) => ({
           id: m.id,
           n: m.nombre,
-          d:
-            (m.activo === false ? "Agotado · " : "") +
-            (m.familia || "Familia pendiente") +
-            " · " +
-            m.olor,
+          desc: [m.familia, m.nivel].filter(Boolean).join(" · "),
+          search: m.olor,
+          img: m.id,
+          missing: m.activo === false,
         }))
-      : tab === "Mis mezclas"
+      : tab === "Mías"
         ? own.map((m) => ({
             id: m.id,
             n: m.name,
-            d: "Mod " + m.mod + " · " + m.state,
+            desc: m.kind + " · Mod " + m.mod,
+            img: flatten(m.lines)[0].ref,
+            missing: !m.weighed && !!available(m.lines).length,
+            ls: actual(m).ls,
           }))
         : recipes
             .filter((r) => group(r.id) === tab)
-            .map((r) => ({ id: r.id, n: r.nombre, d: r.olor }));
-  const list = options.filter((o) => matches(o.n + " " + o.d, q));
+            .map((r) => ({
+              id: r.id,
+              n: r.nombre,
+              desc: family(r),
+              search: r.olor + " " + flatten(parts(r)).map(label).join(" "),
+              img: flatten(parts(r))[0].ref,
+              missing: !!available(parts(r)).length,
+              ls: parts(r),
+            }));
+  const list = options
+    .filter(
+      (o) =>
+        (!only || !o.missing) && matches([o.n, o.desc, o.search].join(" "), q),
+    )
+    .sort((a, b) => Number(a.missing) - Number(b.missing));
   return (
-    <Sheet title="Agregar a la fórmula" close={close}>
-      <Filter q={q} set={Q} />
+    <div className="palette">
       <Tabs
-        items={["Materiales", "Mis mezclas", "Acordes", "Bases"]}
+        items={["Materias", "Acordes", "Bases", "Mías"]}
         v={tab}
-        set={T}
+        set={(x) => {
+          T(x);
+          Q("");
+        }}
       />
-      <div>
-        {list.map((o) => (
-          <Row
-            key={o.id}
-            icon={tab === "Materiales" ? <Picture id={o.id} /> : undefined}
-            title={o.n}
-            desc={o.d}
-            action={() => pick(line(o.id))}
-          />
-        ))}
+      <Filter q={q} set={Q} hint="Nombre, familia o aroma" />
+      <div className="spread">
+        <label className="tick">
+          <input type="checkbox" checked={only} onChange={() => O(!only)} />
+          Con lo que tengo
+        </label>
+        <small>{list.length} opciones</small>
+      </div>
+      <div className="picks" key={tab + q + only}>
+        {list.map((o) => {
+          const picked = selected.some((l) => l.ref === o.id);
+          return (
+            <button
+              key={o.id}
+              className={"row" + (o.missing ? " absent" : "")}
+              onClick={() =>
+                pick(tab === "Mías" ? line(o.id) : fromStock(o.id, stock))
+              }
+              aria-label={"Agregar " + o.n}
+            >
+              <Picture id={o.img} />
+              <span className="grow">
+                {o.n}
+                <small>
+                  {o.desc}
+                  {o.missing ? " · Falta" : ""}
+                  {picked ? " · Añadido" : ""}
+                </small>
+              </span>
+              {o.ls && <Pyramid mini ls={o.ls} />}
+              {picked ? <Check /> : <Plus />}
+            </button>
+          );
+        })}
         {!list.length && (
-          <p>No hay coincidencias. Revisa tus otras pestañas.</p>
+          <p>
+            {tab === "Mías" && !q
+              ? "Tus otras mezclas aparecerán aquí cuando tengan ingredientes."
+              : "Sin resultados. Prueba otra búsqueda."}
+          </p>
         )}
       </div>
+      {close && (
+        <button className="primary" onClick={close}>
+          Volver a la fórmula · {selected.length}
+        </button>
+      )}
+    </div>
+  );
+}
+export function Picker({
+  pick,
+  close,
+}: {
+  pick: (x: Line) => void;
+  close: () => void;
+}) {
+  return (
+    <Sheet title="Elegir ingrediente" close={close}>
+      <Palette pick={pick} />
     </Sheet>
   );
 }
@@ -391,10 +515,12 @@ export function Series({ a, b }: { a?: string; b?: string }) {
     L(copy);
     P(-1);
   };
-  const batch = valid ? series(ls[0], ls[1], g, ratios, path) : [];
+  const batch = valid
+    ? series(ls[0], ls[1], g, ratios, path).map((m) => resize(m, g))
+    : [];
   const missing = valid ? available(ls) : [],
     tooSmall = batch.some((m) =>
-      weigh(m.lines, g, 100, s.q).rows.some((l) => !l.grams),
+      weigh(m.lines, m.g, 100, s.q).rows.some((l) => !l.grams),
     );
   if (pair?.valoracion === "evitar") return <p>{pair.resultado}</p>;
   return (
@@ -425,7 +551,7 @@ export function Series({ a, b }: { a?: string; b?: string }) {
       {pick !== -1 && <Picker close={() => P(-1)} pick={(l) => set(pick, l)} />}
       {step === 2 && (
         <>
-          <Num v={g} set={G} step={0.1} title="Gramos puros por frasco" />
+          <Num v={g} set={G} step={0.1} title="Peso final por frasco (g)" />
           {ratios.map((r, i) => (
             <div key={i} className="two">
               {r.map((n, j) =>
@@ -457,7 +583,7 @@ export function Series({ a, b }: { a?: string; b?: string }) {
           <div className="rule" key={i}>
             <b>{ratios[i].map((x) => fmt(x)).join(" : ")}</b>
             <span>
-              {weigh(m.lines, g, 100, s.q)
+              {weigh(m.lines, m.g, 100, s.q)
                 .rows.map((l) => fmt(l.grams) + " g")
                 .join(" + ")}
             </span>
@@ -484,7 +610,7 @@ export function Series({ a, b }: { a?: string; b?: string }) {
         }}
       >
         <FlaskConical />
-        {step === 3 ? "Guardar y pesar la serie" : "Continuar"}
+        {step === 3 ? "Preparar los cinco frascos" : "Continuar"}
       </button>
       {step > 1 && <button onClick={() => S(step - 1)}>Atrás</button>}
     </>

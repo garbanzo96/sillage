@@ -61,6 +61,41 @@ export const blank = (nombre: string, id = uid() as string): Material => ({
 const catalog = new Map(seed.materiales.map((m) => [m.id, m]));
 const previous = (m: Material) =>
   old.find((x) => x.name.toLowerCase() === m.nombre.trim().toLowerCase());
+// Early imports assigned random IDs to entries now in the extended palette.
+// Migrate only unambiguous matches and their references, including nested snapshots.
+export function reconcile(s: Data): Data {
+  const ids = new Set(s.edits.map((x) => x.id));
+  const remap = new Map<string, string>();
+  const edits = s.edits.map((m) => {
+    if (catalog.has(m.id)) return m;
+    const base = seed.materiales.find(
+      (x) =>
+        "activo" in x &&
+        x.nombre.toLowerCase() === m.nombre.trim().toLowerCase(),
+    );
+    if (!base || ids.has(base.id)) return m;
+    ids.add(base.id);
+    remap.set(m.id, base.id);
+    return {
+      ...m,
+      id: base.id,
+      semilla: true,
+      activo: m.activo !== false,
+      olor: m.olor || base.olor,
+      tipo: m.tipo || base.tipo,
+    };
+  });
+  if (!remap.size) return s;
+  const ref = (id: string) => remap.get(id) ?? id;
+  const convert = (l: Line): Line =>
+    l.sub ? { ...l, sub: l.sub.map(convert) } : { ...l, ref: ref(l.ref) };
+  return {
+    ...s,
+    edits,
+    bottles: s.bottles.map((b) => ({ ...b, ref: ref(b.ref) })),
+    mixes: s.mixes.map((m) => ({ ...m, lines: m.lines.map(convert) })),
+  };
+}
 function enrich(m: Material): Material {
   const base = catalog.get(m.id);
   const legacy = base ? undefined : previous(m);
@@ -267,6 +302,9 @@ export function restore(raw: string, current: Data) {
     assert(
       [m.name, m.kind, m.state, m.note ?? ""].every(str) &&
         num(m.g) &&
+        (m.bySolution === undefined || typeof m.bySolution === "boolean") &&
+        num(m.stock ?? 100) &&
+        (m.stock ?? 100) <= 100 &&
         num(m.mod) &&
         (m.alcohol == null || (Number.isFinite(m.alcohol) && m.alcohol >= 0)) &&
         (m.weighed == null || Number.isFinite(m.weighed)) &&
@@ -287,5 +325,5 @@ export function restore(raw: string, current: Data) {
         num(r.like) &&
         Number.isFinite(r.date),
     );
-  return s;
+  return reconcile(s);
 }

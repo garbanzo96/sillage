@@ -14,6 +14,10 @@ import {
   mix,
   pending,
   pyramid,
+  finalMass,
+  resize,
+  strength,
+  shownParts,
 } from "./calculos";
 const a = { ref: "A", p: 6, d: 10 },
   b = { ref: "B", p: 3 },
@@ -105,4 +109,58 @@ it("pirámide reparte niveles mixtos y marca los que faltan", () => {
   expect(out.corazón).toBe(0);
   expect(out.sin).toBeCloseTo(25);
   expect(who.fondo).toEqual(["b"]);
+});
+
+it("ajusta el peso final entre soluciones y conserva la proporción pura", () => {
+  const m = resize(
+    mix("Ensayo", [
+      { ref: "hedione", p: 1, d: 25 },
+      { ref: "limon", p: 1, d: 10 },
+    ]),
+    7.37,
+  );
+  expect(finalMass(m)).toBeCloseTo(7.37);
+  expect(m.g).toBeCloseTo(7.37 / 7);
+  const r = weigh(m.lines, m.g);
+  expect(r.rows[0].grams).toBeCloseTo(2.11);
+  expect(r.rows[1].grams).toBeCloseTo(5.26);
+  expect(r.rows[0].pure).toBeCloseTo(r.rows[1].pure);
+  const adjusted = resize({ ...m, c: 5 }, 7.37);
+  expect(adjusted.g).toBeCloseTo(0.3685);
+  expect(weigh(adjusted.lines, adjusted.g, adjusted.c).alcohol).toBeCloseTo(
+    7.37 - 0.18425 / 0.25 - 0.18425 / 0.1,
+  );
+  expect(asBase(adjusted).d).toBeCloseTo(5);
+  const blocked = resize({ ...m, c: 30 }, 7.37);
+  expect(weigh(blocked.lines, blocked.g, blocked.c).blocked).toBe(true);
+  expect(finalMass(blocked)).toBeCloseTo(7.37);
+});
+it("partes de frasco conserva masas y cambia la pirámide", () => {
+  const first = { ref: "limon", p: 1, d: 10, frasco: "f" };
+  const l = strength(first, 5, true);
+  expect(l.frasco).toBeUndefined();
+  expect(shownParts(l, true)).toBe(shownParts(first, true));
+  const m = resize(mix("Ensayo", [l, { ref: "hedione", p: 1, d: 10 }]), 3);
+  const rows = weigh(m.lines, m.g).rows;
+  expect(rows[0].grams).toBe(rows[1].grams);
+  expect(
+    pyramid(m.lines, (x) => (x === "limon" ? "salida" : "corazón")).out.salida,
+  ).toBeCloseTo(100 / 3);
+});
+it("la balanza conserva el total redondeado de las filas en todo el catálogo", () => {
+  for (const r of [...seed.acordes, ...seed.bases, ...seed.perfumes]) {
+    const m = resize(
+      mix(
+        "X",
+        flatten(parts(r)).map((l, i) => ({ ...l, d: i % 2 ? 17.5 : 8 })),
+      ),
+      3.77,
+    );
+    for (const q of [0.01, 0.001]) {
+      const rows = weigh(m.lines, m.g, 100, q).rows;
+      expect(rows.reduce((n, l) => n + l.grams, 0)).toBeCloseTo(3.77, 6);
+      for (const l of rows)
+        expect(Math.abs(l.w - l.grams)).toBeLessThan(q + 1e-9);
+    }
+  }
 });

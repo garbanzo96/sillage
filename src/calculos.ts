@@ -1,5 +1,25 @@
-import seed from "../data/perfumeria-datos.json";
-export { seed };
+import original from "../data/perfumeria-datos.json";
+import extra from "../data/paleta.json";
+import taller from "../data/taller.json";
+export const seed = {
+  ...original,
+  materiales: [
+    ...original.materiales,
+    ...extra.map((m) => ({
+      ...m,
+      activo: false,
+      forma: "",
+      dosis_min: null,
+      dosis_max: null,
+      dilucion_trabajo: null,
+      ifra_cat4: null,
+      ifra_fuente: null,
+      cuidados: [] as string[],
+    })),
+  ],
+  acordes: [...original.acordes, ...taller.acordes],
+  bases: [...original.bases, ...taller.bases],
+};
 export type Material = Omit<
   (typeof seed.materiales)[number],
   "ifra_cat4" | "dosis_min" | "dosis_max" | "dilucion_trabajo"
@@ -40,12 +60,15 @@ export type Mix = {
   state: string;
   alcohol?: number;
   startG?: number;
+  bySolution?: boolean;
+  stock?: number;
 };
 export type Recipe = {
   id: string;
   nombre: string;
   familia?: string;
   grupo?: string;
+  experimental?: boolean;
   olor: string;
   uso?: string;
   serie_carles?: string[];
@@ -65,7 +88,8 @@ export const recipes: Recipe[] = [
   ...seed.bases,
   ...seed.perfumes,
 ];
-export const recipe = (id: string) => recipes.find((r) => r.id === id);
+const recipeById = new Map(recipes.map((r) => [r.id, r]));
+export const recipe = (id: string) => recipeById.get(id);
 export const parts = (r: Recipe) =>
   r.componentes.map((x) => ({
     ref: "material" in x ? x.material : x.ref,
@@ -124,6 +148,16 @@ export function weigh(ls: Line[], g: number, c = 100, q = 0.01) {
   const W = sum(rows.map((x) => x.w)),
     max = W ? (100 * g) / W : 0,
     alcohol = (g * 100) / c - W;
+  // Distribute scale increments by largest remainder, so rows sum to the rounded batch.
+  const delta = Math.round((round(W, q) - sum(rows.map((x) => x.grams))) / q);
+  if (delta) {
+    const direction = Math.sign(delta);
+    const ranked = rows
+      .slice()
+      .sort((a, b) => direction * (b.w - b.grams - (a.w - a.grams)));
+    for (const row of ranked.slice(0, Math.abs(delta)))
+      row.grams = round(row.grams + direction * q, q);
+  }
   return {
     rows,
     W,
@@ -199,7 +233,11 @@ export function asBase(m: Mix): Line {
     alias: m.name + " · Mod " + m.mod,
     sub: flatten(ls),
     p: 1,
-    d: (100 * pure) / (weight + (m.alcohol || 0)),
+    d: Math.min(
+      100,
+      (100 * pure) /
+        (weight + (m.alcohol ?? (m.c ? weigh(ls, pure, m.c).alcohol : 0))),
+    ),
     sol: "mezcla",
   };
 }
@@ -217,7 +255,10 @@ export const tiers = ["salida", "corazón", "fondo"] as const;
 // Carles (1961) ilustra su método con 25 % salida, 20 % modificadores y 55 % fondo.
 export const carles = { salida: 25, corazón: 20, fondo: 55 };
 // Reparte el material puro entre salida, corazón y fondo. Un nivel mixto se divide en partes iguales.
-export function pyramid(ls: Line[], level: (ref: string) => string | undefined) {
+export function pyramid(
+  ls: Line[],
+  level: (ref: string) => string | undefined,
+) {
   const out = { salida: 0, corazón: 0, fondo: 0, sin: 0 },
     who = { salida: [], corazón: [], fondo: [], sin: [] } as Record<
       keyof typeof out,
@@ -231,4 +272,29 @@ export function pyramid(ls: Line[], level: (ref: string) => string | undefined) 
     }
   }
   return { out, who };
+}
+
+// Internally all parts represent pure material. Resizing preserves that ratio.
+export function finalMass(m: Mix) {
+  if (!m.lines.length) return m.g;
+  const { pure, weight, ls } = actual(m);
+  return weight + (m.alcohol ?? (m.c ? weigh(ls, pure, m.c).alcohol : 0));
+}
+export function resize(m: Mix, grams: number): Mix {
+  const max = m.lines.length ? weigh(m.lines, 1).max : 100;
+  return {
+    ...m,
+    g: (grams * Math.min(max, m.lines.length ? (m.c ?? max) : 100)) / 100,
+  };
+}
+export const shownParts = (l: Line, bySolution?: boolean) =>
+  bySolution ? (l.p * 100) / (l.d ?? 100) : l.p;
+export function strength(l: Line, d: number, bySolution?: boolean): Line {
+  return {
+    ...l,
+    d,
+    sol: undefined,
+    frasco: undefined,
+    p: bySolution ? (l.p * d) / (l.d ?? 100) : l.p,
+  };
 }

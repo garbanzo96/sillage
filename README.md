@@ -6,13 +6,17 @@ Laboratorio personal de perfumería. Se puede usar directamente desde GitHub Pag
 
 ## Preparar una primera mezcla
 
-1. Abre **Inventario** y registra las diluciones que ya preparaste. El catálogo comienza con los 29 materiales de la guía disponibles. Desmarca los que se agoten.
-2. En **Biblioteca** busca una nota o un ingrediente. Hay 24 acordes, 14 bases, 10 perfumes y 32 combinaciones de bases. Cuatro se muestran solo como advertencia.
-3. Usa **Editar copia** para elegir los frascos y ajustar las partes. **Pesar** desde una ficha supone ingredientes puros. Si el perfume lleva bases y quieres pesarlas desde cero, elige **Pesar material por material**.
-4. En **Mezclas**, abre un acorde y toca **Combinar con…**. Selecciona otro acorde, base o material. Con dos ingredientes puedes mover la barra de proporción. Se guarda una copia de la composición de cada mezcla en ese momento.
-5. Para comparar dos variantes, usa **Nueva versión**. Para estudiar un par en cinco proporciones, usa **Serie de Carles**.
+1. Marca en **Inventario** lo que tienes. Las materias pendientes se atenúan y pasan al final. Una instalación nueva parte con las 29 materias originales disponibles. Tu inventario anterior se conserva al actualizar.
+2. Toca **Nueva fórmula**, escribe el peso final en gramos y agrega materias, acordes, bases o mezclas tuyas. Con **Probar esta fórmula** en la biblioteca también puedes partir de una copia.
+3. Revisa la concentración de cada frasco. Una hoja nueva propone 10 % como ejemplo editable y da prioridad a la última dilución registrada. En **Partes puras**, la app ajusta cuánto líquido pesar para preservar las proporciones aromáticas. En **Partes de frasco**, esas proporciones dependen de las diluciones.
+4. Por ejemplo, para 7,37 g con dos partes puras iguales y frascos al 25 % y 10 %, agrega 2,11 g del primero y 5,26 g del segundo con una balanza de 0,01 g. La pirámide reparte cada materia entre los niveles de su ficha según la masa pura. Sirve de referencia visual, sin predecir intensidad ni duración.
+5. **Variantes** crea una copia para comparar. **Notas** guarda tus observaciones. Elige **Alcohol** para fijar una concentración final y **Usar balanza** para preparar el lote paso a paso. El alcohol adicional se recalcula con los pesos reales. Si te pasas, revisa también las filas ya pesadas.
 
-Las partes representan material puro por peso. Si te pasas durante el pesaje, ingresa los gramos del ingrediente que acabas de agregar. La app recalcula los pesos pendientes. Los ingredientes anteriores quedan registrados con sus pesos reales y pueden requerir corrección. Revisa el desglose antes de diluir. Solo hay cuatro límites IFRA en los datos originales. Las alertas son parciales y no certifican que la fórmula sea apta para la piel.
+## Qué incluye
+
+Hay 100 materias ilustradas, 140 acordes, 40 bases, 10 perfumes y 32 combinaciones de bases. La selección amplía la guía original con materias del catálogo anterior y referencias de aprendizaje como [Pell Wall](https://pellwall.com/products/100-essential-aroma-chemicals-all-five-kits-together) y [Fraterworks](https://fraterworks.com/products/learning-kit-one). Es una selección didáctica sin ranking de ventas. Las imágenes nuevas se generaron para evocar los aromas.
+
+Las 66 propuestas de [taller](data/taller.json) son ejercicios de formulación para evaluar en tira. Sus perfiles son orientativos. No se comprobó su desempeño en laboratorio ni su aptitud para la piel. Los límites disponibles son parciales. Consulta la documentación de cada proveedor y las [normas IFRA](https://ifrafragrance.org/using-the-standards) antes de decidir el uso de un producto terminado.
 
 ## Datos y respaldo
 
@@ -32,7 +36,7 @@ npm run build
 npm run preview
 ```
 
-Con Chrome instalado, ejecuta `node prueba.mjs` después de compilar. Usa perfiles temporales para probar en 360, 390 y 1280 px. El catálogo se mantiene en [data/perfumeria-datos.json](data/perfumeria-datos.json). Consulta también la [guía](docs/guia-de-acordes.md) y la [especificación original](docs/SPEC.md).
+Con Chrome instalado, ejecuta `node prueba.mjs` después de compilar. Usa perfiles temporales para probar en 360, 390 y 1280 px. La ampliación de materias está en [data/paleta.json](data/paleta.json) y el catálogo original en [data/perfumeria-datos.json](data/perfumeria-datos.json). Consulta también la [guía](docs/guia-de-acordes.md) y la [especificación original](docs/SPEC.md).
 
 ## Despliegue
 
