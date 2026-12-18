@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import {
   Scale,
+  Pipette,
+  SwatchBook,
+  NotebookPen,
+  Droplets,
   Plus,
   Trash2,
   Check,
@@ -314,10 +318,20 @@ export function Editor({ m }: { m: Mix }) {
                 </div>
               ) : (
                 <div className="tools">
-                  <button onClick={() => P("stock")}>Diluciones</button>
-                  <button onClick={() => P("ideas")}>Variantes</button>
-                  <button onClick={() => P("notes")}>Notas</button>
+                  <button onClick={() => P("stock")}>
+                    <Pipette />
+                    Diluciones
+                  </button>
+                  <button onClick={() => P("ideas")}>
+                    <SwatchBook />
+                    Variantes
+                  </button>
+                  <button onClick={() => P("notes")}>
+                    <NotebookPen />
+                    Notas
+                  </button>
                   <button onClick={() => P("dilute")}>
+                    <Droplets />
                     {m.c ? "Meta " + fmt(m.c) + " %" : "Alcohol"}
                   </button>
                 </div>
@@ -352,7 +366,11 @@ export function Editor({ m }: { m: Mix }) {
                   const id = flatten([l])[0].ref;
                   const mat = mats().find((x) => x.id === id);
                   return (
-                    <section className="ingredient" key={i + "-" + l.ref}>
+                    <section
+                      className="ingredient"
+                      data-tone={mat?.nivel.split("-")[0]}
+                      key={i + "-" + l.ref}
+                    >
                       <div className="spread">
                         <Picture id={id} />
                         <span className="grow">
@@ -410,6 +428,7 @@ export function Editor({ m }: { m: Mix }) {
                           min={0.1}
                           max={99.9}
                           step={0.1}
+                          style={{ backgroundSize: share + "% 4px,100% 4px" }}
                           value={share}
                           onChange={(e) => {
                             const pct = +e.target.value;

@@ -1,19 +1,4 @@
 /* Taller de perfumería */
-:root {
-  --tier0: #efac33;
-  --tier1: #de6976;
-  --tier2: #8174c6;
-  --tier3: var(--mut);
-  --radius: 20px;
-}
-:root[data-theme="Claro"] {
-  --bg: #f7f6f1;
-  --ink: #222a28;
-  --panel: #fff;
-  --soft: #e7efe8;
-  --mut: #57625e;
-  --button: #174a3d;
-}
 header,
 main.wide {
   width: min(100%, 1160px);
@@ -24,9 +9,6 @@ header {
 }
 .brand {
   font-size: 35px;
-}
-.brand img {
-  border-radius: 50%;
 }
 main {
   padding-top: 18px;
@@ -50,90 +32,6 @@ button:focus-visible {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
-}
-.intro {
-  background: #162f2a;
-  color: #fff9e9;
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: 2%;
-  border-radius: 26px;
-  align-items: center;
-  padding: clamp(24px, 4vw, 54px);
-  overflow: hidden;
-}
-.intro h1 {
-  font-size: clamp(46px, 5.4vw, 72px);
-  letter-spacing: -0.05em;
-  max-width: 8em;
-  line-height: 1;
-  margin: 16px 0;
-}
-.intro em {
-  color: #f6cd94;
-}
-.intro p {
-  color: #dae4dc;
-  max-width: 355px;
-}
-.intro button {
-  background: #f8d299;
-  color: #1c2c26;
-  border: 0;
-  padding: 15px 22px;
-  margin-top: 24px;
-}
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.19em;
-  font-size: 11px;
-  color: #f4dbb4;
-  font-weight: 600;
-}
-.samples {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  align-items: center;
-}
-.samples .thumb {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 0.62;
-  object-fit: cover;
-  border-radius: 200px;
-}
-.samples > div:nth-child(2) {
-  transform: translateY(-16px);
-}
-.samples span {
-  display: block;
-  text-align: center;
-  margin-top: 10px;
-  font: italic 18px Georgia;
-  color: #ffe1b1;
-}
-.routes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.routes .row {
-  background: var(--panel);
-  border-radius: 16px;
-  padding: 18px;
-  border: 1px solid var(--line);
-}
-.routes .row > svg:first-child {
-  color: var(--accent);
-  background: var(--soft);
-  border-radius: 12px;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-}
-.routes .row:hover {
-  border-color: var(--accent);
 }
 .homegrid,
 .catalogList,
@@ -500,27 +398,6 @@ dialog .picks {
   .mobilePalette {
     display: block;
   }
-  .routes {
-    gap: 6px;
-  }
-  .routes .row {
-    padding: 10px;
-    align-items: start;
-    flex-direction: column;
-    font-size: 14px;
-    gap: 6px;
-  }
-  .routes .row > svg:last-child {
-    display: none;
-  }
-  .routes .row > svg:first-child {
-    padding: 5px;
-    width: 32px;
-    height: 32px;
-  }
-  .routes .row small {
-    font-size: 12px;
-  }
   .homegrid {
     gap: 15px;
     margin: 0;
@@ -536,9 +413,6 @@ dialog .picks {
   }
   .filters:has(.tabs) label {
     grid-column: 1/-1;
-  }
-  .intro h1 {
-    font-size: 42px;
   }
   .picks {
     max-height: 50dvh;
@@ -568,40 +442,6 @@ dialog .picks {
   }
   main {
     padding-top: 8px;
-  }
-  .intro {
-    padding: 22px 18px;
-    grid-template-columns: 1.3fr 1fr;
-    border-radius: 19px;
-  }
-  .intro h1 {
-    font-size: clamp(35px, 9.5vw, 49px);
-    margin: 11px 0;
-  }
-  .intro p {
-    display: none;
-  }
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-  }
-  .intro button {
-    font-size: 14px;
-    padding: 10px 12px;
-    margin-top: 8px;
-    gap: 4px;
-  }
-  .samples {
-    gap: 4px;
-  }
-  .samples .thumb {
-    aspect-ratio: 0.34;
-  }
-  .samples span {
-    display: none;
-  }
-  .samples > div:nth-child(2) {
-    transform: translateY(-9px);
   }
   .inventory {
     grid-template-columns: 1fr;
@@ -706,18 +546,8 @@ dialog .picks {
   .profile:not(.mini) svg {
     width: 36px;
   }
-  .intro button svg,
-  .dock .primary svg {
-    display: none;
-  }
   .palette .row .mini svg {
     display: none;
-  }
-  .routes .row {
-    padding: 8px 6px;
-  }
-  .routes .row small {
-    font-size: 11px;
   }
   .legend > span {
     font-size: 11px;

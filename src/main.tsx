@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, useLocation } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -7,6 +7,10 @@ import {
   House,
   FlaskConical,
   Settings2,
+  Sun,
+  Moon,
+  Shuffle,
+  ArrowUpRight,
   LibraryBig,
   Plus,
   ArrowRight,
@@ -53,12 +57,13 @@ import {
 } from "./ui";
 import { Settings, backup } from "./ajustes";
 import { Editor, Weigh } from "./editor";
-import { Library, Detail, Series, RecipeRow, available } from "./biblioteca";
+import { Library, Detail, Series, available } from "./biblioteca";
 import { Inventory, MaterialPage } from "./inventario";
 import { Compare, Evaluate, due } from "./evaluar";
 import { Install, Pyramid } from "./guia";
 import "./style.css";
 import "./mesa.css";
+import "./cristal.css";
 const tabs = ["Inicio", "Mezclas", "Biblioteca", "Inventario"];
 const paths = ["", "mezclas", "biblioteca", "inventario"];
 const exercises = seed.programa_carles.flatMap((m, i) =>
@@ -229,12 +234,23 @@ function Home({ now }: { now: number }) {
   const ready = recipes.filter((r) => !available(parts(r)).length);
   const [index, spin] = useState(0);
   const all = ready.length ? ready : recipes;
-  const picks = [0, 1, 2]
-    .slice(0, all.length)
-    .map(
-      (_, i) =>
-        all[(index + i * Math.max(1, Math.floor(all.length / 3))) % all.length],
-    );
+  const slides = useRef<HTMLDivElement>(null);
+  const [activeSlide, setSlide] = useState(0);
+  const featured = new Set<string>();
+  const picks: typeof all = [];
+  for (let i = 0; i < all.length && picks.length < 3; i++) {
+    const start = index + picks.length * Math.floor(all.length / 3);
+    const r = all[(start + i) % all.length];
+    const note = flatten(parts(r))[0].ref;
+    if (!featured.has(note)) {
+      featured.add(note);
+      picks.push(r);
+    }
+  }
+  for (const r of all) {
+    if (picks.length >= 3) break;
+    if (!picks.includes(r)) picks.push(r);
+  }
   return (
     <>
       {now - s.backup > 14 * 86400000 && (
@@ -242,37 +258,46 @@ function Home({ now }: { now: number }) {
           Han pasado 14 días. Exportar respaldo
         </button>
       )}
-      <section className="intro">
+      <section
+        className="intro"
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          const box = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty(
+            "--beam",
+            ((event.clientX - box.left) / box.width) * 100 + "%",
+          );
+        }}
+      >
+        <div className="still" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span className="flacon">
+            <img src="./flacon.svg" alt="" />
+            <b />
+            <b />
+          </span>
+        </div>
+        <div className="glint" aria-hidden="true" />
         <div className="introText">
-          <div className="eyebrow">Laboratorio de perfumería</div>
           <h1>
-            Tu mesa de <em>mezclas</em>
+            Mesa de <em>mezclas</em>
           </h1>
-          <p>
-            Elige ingredientes, ajusta sus proporciones y guarda cada prueba.
-          </p>
-          <button onClick={() => create()}>
+          <button className="primary" onClick={() => create()}>
             <Plus /> Nueva fórmula
           </button>
-        </div>
-        <div className="samples" aria-hidden="true">
-          {["mandarina", "iris", "tonka"].map((id, i) => (
-            <div key={id}>
-              <Picture id={id} />
-              <span>{["Salida", "Corazón", "Fondo"][i]}</span>
-            </div>
-          ))}
         </div>
       </section>
       <div className="routes">
         <Row
-          title="Explorar fórmulas"
-          desc={ready.length + " con lo que tienes"}
+          title="Fórmulas"
+          desc={ready.length + " disponibles"}
           icon={<BookOpen />}
           action={() => go("biblioteca")}
         />
         <Row
-          title="Mi inventario"
+          title="Inventario"
           desc={
             mats().filter((m) => m.activo !== false).length +
             " de " +
@@ -284,7 +309,7 @@ function Home({ now }: { now: number }) {
         />
         <Row
           title="Probar un dúo"
-          desc="Dos aromas, cinco proporciones"
+          desc="5 proporciones"
           icon={<Blend />}
           action={() => go("serie")}
         />
@@ -302,24 +327,80 @@ function Home({ now }: { now: number }) {
           ))}
         </section>
       )}
-      <div className="homegrid">
-        <section>
-          <div className="spread">
-            <h2>{ready.length ? "Con tus materias" : "Ideas para probar"}</h2>
+      <section className="selection">
+        <div className="spread">
+          <h2>{ready.length ? "Con tus materias" : "Ideas para probar"}</h2>
+          <button
+            className="link"
+            onClick={() => {
+              setSlide(0);
+              spin((index + 1) % all.length);
+            }}
+          >
+            <Shuffle /> Otra selección
+          </button>
+        </div>
+        <div
+          className="gallery"
+          key={index}
+          ref={slides}
+          onScroll={(e) => {
+            const node = e.currentTarget;
+            setSlide(Math.round(node.scrollLeft / (node.clientWidth + 12)));
+          }}
+        >
+          {picks.map((r) => {
+            const ls = parts(r),
+              notes = flatten(ls);
+            return (
+              <button
+                key={r.id}
+                className="sample"
+                onClick={() => go("ficha/" + r.id)}
+              >
+                <span className="art">
+                  <Picture id={notes[0].ref} />
+                  {notes[1] && <Picture id={notes[1].ref} />}
+                  <span className="openSample">
+                    <ArrowUpRight />
+                  </span>
+                </span>
+                <span className="caption">
+                  <span className="grow">
+                    {r.nombre}
+                    <small>{r.grupo || r.familia || r.tipo}</small>
+                  </span>
+                  <Pyramid mini ls={ls} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="slideNav">
+          {picks.map((r, i) => (
             <button
-              className="link"
-              onClick={() => spin((index + 1) % all.length)}
-            >
-              Otra selección
-            </button>
-          </div>
-          {picks.map((r) => (
-            <RecipeRow r={r} key={r.id} />
+              key={r.id}
+              className="plain"
+              aria-label={"Mostrar " + r.nombre}
+              aria-current={i === activeSlide ? "true" : undefined}
+              onClick={() => {
+                const node = slides.current!;
+                node.scrollTo({
+                  left: (node.clientWidth + 12) * i,
+                  behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                    .matches
+                    ? "instant"
+                    : "smooth",
+                });
+              }}
+            />
           ))}
-          <a href="#/biblioteca">
-            Ver las {recipes.length} fórmulas <ArrowRight />
-          </a>
-        </section>
+        </div>
+        <a href="#/biblioteca">
+          Ver las {recipes.length} fórmulas <ArrowRight />
+        </a>
+      </section>
+      <div className="homegrid">
         <section>
           {s.mixes.length ? (
             <>
@@ -344,26 +425,25 @@ function Home({ now }: { now: number }) {
             </div>
           )}
         </section>
+        <section className="lesson">
+          <div className="spread">
+            <h2>Siguiente paso</h2>
+            <small>
+              {s.done.length} / {exercises.length}
+            </small>
+          </div>
+          <progress max={exercises.length} value={s.done.length} />
+          <button className="row" onClick={() => go("programa")}>
+            <span className="grow">
+              {next
+                ? "Carles · " + next.m.titulo + " · " + (next.j + 1)
+                : "Programa completado"}
+              <small>{next?.text}</small>
+            </span>
+            <ChevronRight />
+          </button>
+        </section>
       </div>
-      <section className="lesson">
-        <div className="spread">
-          <h2>Siguiente paso</h2>
-          <small>
-            {s.done.length} / {exercises.length}
-          </small>
-        </div>
-        <progress max={exercises.length} value={s.done.length} />
-        <button className="row" onClick={() => go("programa")}>
-          <span className="grow">
-            {next
-              ? "Carles · " + next.m.titulo + " · " + (next.j + 1)
-              : "Programa completado"}
-            <small>{next?.text}</small>
-          </span>
-          <ChevronRight />
-        </button>
-      </section>
-
       <Install />
     </>
   );
@@ -461,16 +541,31 @@ function App() {
       {!isScale && (
         <header>
           <a className="brand" href="#/">
-            <img src="./icon.svg" alt="" />
+            <span className="seal" aria-hidden="true" />
             Sillage
           </a>
-          <button
-            aria-label="Ajustes y calculadoras"
-            className="plain"
-            onClick={() => go("ajustes")}
-          >
-            <Settings2 />
-          </button>
+          <div className="headerTools">
+            <button
+              className="plain"
+              aria-label="Cambiar tema"
+              onClick={() => {
+                const dark =
+                  getComputedStyle(document.documentElement).colorScheme ===
+                  "dark";
+                save({ theme: dark ? "Claro" : "Oscuro" });
+              }}
+            >
+              <Moon className="night" />
+              <Sun className="day" />
+            </button>
+            <button
+              aria-label="Ajustes y calculadoras"
+              className="plain"
+              onClick={() => go("ajustes")}
+            >
+              <Settings2 />
+            </button>
+          </div>
         </header>
       )}
       {problem && (
@@ -487,6 +582,7 @@ function App() {
               ? "wide"
               : "")
         }
+        data-view={path || "inicio"}
         key={pathname}
       >
         {page()}

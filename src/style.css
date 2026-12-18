@@ -1,63 +1,109 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: Bodoni;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2")
+    format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Bodoni;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2")
+    format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2")
+    format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
 :root {
-  --bg: #faf9f5;
-  --panel: #fffefa;
-  --ink: #182e29;
-  --mut: #55655f;
-  --line: #d7dbd3;
-  --accent: #17604f;
-  --soft: #e8eee7;
-  --copper: #884823;
-  --danger: #982923;
-  --warn: #fff1d8;
-  --err: #ffe4df;
-  --button: #164f42;
-  --on: #fff;
-  --ring: #b25716;
+  --bg: #fcf8f4;
+  --panel: #fffdfa;
+  --ink: #311723;
+  --mut: #705560;
+  --line: #e4d2cf;
+  --accent: #98223d;
+  --button: #801438;
+  --on: #fffaf7;
+  --soft: #f6e6e2;
+  --danger: #9a1232;
+  --warn: #fff0d8;
+  --copper: #853618;
+  --err: #ffdfdc;
+  --ring: #b52c2c;
+  --halo: #ffcba964;
+  --sheen: #ffffffd1;
+  --hot: #bc2642;
+  --moon: block;
+  --sun: none;
+  --tier0: #f09413;
+  --tier1: #e93566;
+  --tier2: #6a49c4;
+  --tier3: var(--mut);
+  --shine0: #ffe090;
+  --shine1: #ffa1ae;
+  --shine2: #b9a1ff;
+  --glass: color-mix(in srgb, var(--panel) 81%, transparent);
+  --radius: 19px;
   font:
-    16px/1.48 system-ui,
+    16px/1.46 DM,
     sans-serif;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--bg);
   accent-color: var(--accent);
-  scrollbar-color: var(--mut) var(--bg);
+  scrollbar-color: var(--line) transparent;
   color-scheme: light;
 }
-
 :root[data-theme="Oscuro"] {
-  --bg: #101c19;
-  --ink: #f4f2e9;
-  --mut: #b8c7bf;
-  --line: #40534a;
-  --panel: #1b2c26;
-  --soft: #213831;
-  --accent: #a2e4ca;
-  --button: #a2e4ca;
-  --on: #102a21;
-  --warn: #422e1c;
-  --copper: #ffce96;
-  --err: #491e20;
-  --danger: #ffb8b4;
-  --ring: #ffc284;
+  --bg: #1b111b;
+  --ink: #fff3ea;
+  --panel: #2c1d2a;
+  --line: #59404f;
+  --soft: #432635;
+  --mut: #dabfca;
+  --accent: #ffa992;
+  --button: #f99781;
+  --on: #360c23;
+  --warn: #46282b;
+  --err: #49172c;
+  --danger: #ffb6b3;
+  --copper: #ffcca7;
+  --ring: #ffc48e;
+  --halo: #65193855;
+  --sheen: #ffffff21;
+  --hot: #ffbb91;
+  --sun: block;
+  --moon: none;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="Claro"]) {
-    --bg: #101c19;
-    --ink: #f4f2e9;
-    --mut: #b8c7bf;
-    --line: #40534a;
-    --panel: #1b2c26;
-    --soft: #213831;
-    --accent: #a2e4ca;
-    --button: #a2e4ca;
-    --on: #102a21;
-    --warn: #422e1c;
-    --copper: #ffce96;
-    --err: #491e20;
-    --danger: #ffb8b4;
-    --ring: #ffc284;
+    --bg: #1b111b;
+    --ink: #fff3ea;
+    --panel: #2c1d2a;
+    --line: #59404f;
+    --soft: #432635;
+    --mut: #dabfca;
+    --accent: #ffa992;
+    --button: #f99781;
+    --on: #360c23;
+    --warn: #46282b;
+    --err: #49172c;
+    --danger: #ffb6b3;
+    --copper: #ffcca7;
+    --ring: #ffc48e;
+    --halo: #65193855;
+    --sheen: #ffffff21;
+    --hot: #ffbb91;
+    --sun: block;
+    --moon: none;
     color-scheme: dark;
   }
 }
@@ -234,7 +280,7 @@ header {
 }
 .brand {
   font:
-    500 32px Georgia,
+    500 32px Bodoni,
     serif;
   letter-spacing: -0.035em;
   color: var(--ink);
@@ -258,7 +304,7 @@ main.stack > section + section {
 h1,
 h2,
 .heading {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Bodoni, "Times New Roman", serif;
   letter-spacing: -0.025em;
   text-wrap: balance;
   line-height: 1.12;
@@ -291,34 +337,7 @@ p {
 b {
   font-weight: 640;
 }
-.hero {
-  min-height: clamp(180px, 32vw, 236px);
-  padding: clamp(20px, 5vw, 32px);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 22px;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(29, 16, 5, 0.88),
-      rgba(37, 16, 1, 0.32) 60%,
-      transparent
-    ),
-    url("/hero.webp") 64% center/cover;
-  color: #fffbf1;
-}
-.hero button {
-  background: #fff6e3;
-  color: #282317;
-  border: none;
-  padding-inline: 17px;
-}
-.hero h1 {
-  font-size: clamp(32px, 6vw, 46px);
-}
+
 .row {
   width: 100%;
   padding: 15px 0;
@@ -680,52 +699,6 @@ th:first-child {
   .tabs:has(button:nth-child(4):last-child) button {
     flex-basis: 45%;
   }
-}
-.steps ol {
-  display: flex;
-  gap: 6px;
-  margin: 0 0 4px;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  color: var(--mut);
-  overflow-x: auto;
-}
-.steps li {
-  white-space: nowrap;
-  padding: 4px 9px;
-  border-radius: 99px;
-  background: var(--soft);
-}
-.steps li[aria-current] {
-  background: var(--button);
-  color: var(--on);
-}
-.pyramid .bar {
-  position: relative;
-  height: 8px;
-  margin: 4px 0;
-  border-radius: 99px;
-  background: var(--panel);
-}
-.pyramid .bar i {
-  display: block;
-  max-width: 100%;
-  height: 100%;
-  border-radius: 99px;
-  background: var(--accent);
-}
-.pyramid .bar u {
-  position: absolute;
-  top: -3px;
-  width: 2px;
-  height: 14px;
-  background: var(--copper);
-}
-.pyramid > div > small {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--mut);
 }
 .chips button[aria-pressed="true"] {
   background: var(--button);

@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 import { Download } from "lucide-react";
 import { pyramid, tiers, type Line } from "./calculos";
 import { mats, name, fmt, refresh, Sheet } from "./ui";
 
 export function Pyramid({ ls, mini = false }: { ls: Line[]; mini?: boolean }) {
+  const uid = useId().replace(/:/g, "");
   if (!ls.length) return null;
   const { out, who } = pyramid(
     ls,
@@ -31,13 +32,28 @@ export function Pyramid({ ls, mini = false }: { ls: Line[]; mini?: boolean }) {
       role="img"
     >
       <svg viewBox="0 0 104 94" aria-hidden="true">
+        {!mini && (
+          <defs>
+            {keys.map((t, i) => (
+              <linearGradient key={t} id={uid + i} x1="0" y1="0" x2="1" y2=".4">
+                <stop stopColor={"var(--tier" + i + ")"} />
+                <stop offset="0.38" stopColor={"var(--tier" + i + ")"} />
+                <stop
+                  offset=".54"
+                  stopColor={"var(--shine" + i + ",var(--mut))"}
+                />
+                <stop offset=".83" stopColor={"var(--tier" + i + ")"} />
+              </linearGradient>
+            ))}
+          </defs>
+        )}
         {keys.map((t, i) => {
           const a = boundary(i),
             b = boundary(i + 1);
-          return b > a ? (
+          return (
             <path
               key={t}
-              fill={"var(--tier" + i + ")"}
+              fill={mini ? "var(--tier" + i + ")" : "url(#" + uid + i + ")"}
               d={[
                 "M",
                 52 - 50 * a,
@@ -52,7 +68,7 @@ export function Pyramid({ ls, mini = false }: { ls: Line[]; mini?: boolean }) {
                 "Z",
               ].join(" ")}
             />
-          ) : null;
+          );
         })}
       </svg>
       <span className="legend">

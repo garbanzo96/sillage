@@ -19,15 +19,15 @@ export default defineConfig({
     tailwind(),
     VitePWA({
       registerType: "autoUpdate",
-      workbox: { globPatterns: ["**/*.{js,css,html,png,svg,webp}"] },
+      workbox: { globPatterns: ["**/*.{js,css,html,png,svg,webp,woff2}"] },
       manifest: {
         name: "Sillage · Laboratorio de perfumería",
         short_name: "Sillage",
         lang: "es-CL",
         start_url: "./",
         display: "standalone",
-        background_color: "#faf8f3",
-        theme_color: "#193e36",
+        background_color: "#fcf7f2",
+        theme_color: "#751732",
         icons: [192, 512].map((n) => ({
           src: "icon-" + n + ".png",
           sizes: n + "x" + n,
