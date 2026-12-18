@@ -3,6 +3,7 @@ import { s, save, fmt, label, toast, Select, Num, Sheet } from "./ui";
 import { restore, type Data } from "./datos";
 import { weigh } from "./calculos";
 import { Dilution } from "./inventario";
+import { Install } from "./guia";
 function download(name: string, text: string, type: string) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([text], { type }));
@@ -87,6 +88,7 @@ export function Settings() {
   return (
     <>
       <h1>Ajustes</h1>
+      <Install />
       <div className="two">
         <Select
           title="Balanza"

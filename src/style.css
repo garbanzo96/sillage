@@ -681,3 +681,59 @@ th:first-child {
     flex-basis: 45%;
   }
 }
+.steps ol {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--mut);
+  overflow-x: auto;
+}
+.steps li {
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: var(--soft);
+}
+.steps li[aria-current] {
+  background: var(--button);
+  color: var(--on);
+}
+.pyramid .bar {
+  position: relative;
+  height: 8px;
+  margin: 4px 0;
+  border-radius: 99px;
+  background: var(--panel);
+}
+.pyramid .bar i {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.pyramid .bar u {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--copper);
+}
+.pyramid > div > small {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--mut);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--button);
+  color: var(--on);
+}
+.howto {
+  list-style: decimal;
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.5;
+}

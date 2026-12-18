@@ -212,3 +212,22 @@ export function pending(m: Mix, times: string[], now: number) {
       !times.includes(t),
   );
 }
+export const tiers = ["salida", "corazón", "fondo"] as const;
+// Carles (1961) ilustra su método con 25 % salida, 20 % modificadores y 55 % fondo.
+export const carles = { salida: 25, corazón: 20, fondo: 55 };
+// Reparte el material puro entre salida, corazón y fondo. Un nivel mixto se divide en partes iguales.
+export function pyramid(ls: Line[], level: (ref: string) => string | undefined) {
+  const out = { salida: 0, corazón: 0, fondo: 0, sin: 0 },
+    who = { salida: [], corazón: [], fondo: [], sin: [] } as Record<
+      keyof typeof out,
+      string[]
+    >;
+  for (const l of flatten(ls)) {
+    const ts = tiers.filter((t) => level(l.ref)?.includes(t));
+    for (const t of ts.length ? ts : (["sin"] as const)) {
+      out[t] += l.p / (ts.length || 1);
+      who[t].push(l.ref);
+    }
+  }
+  return { out, who };
+}

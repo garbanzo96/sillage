@@ -47,6 +47,8 @@ import {
 } from "./ui";
 import { available, Picker, Summary } from "./biblioteca";
 import { Reviews } from "./evaluar";
+import { Steps, Pyramid } from "./guia";
+const lots = [0.5, 1, 2, 5, 10];
 function warnings(m: Mix) {
   const { ls, pure, weight } = actual(m),
     r = weigh(ls, pure, m.c, s.q),
@@ -132,21 +134,35 @@ export function Editor({ m, add }: { m: Mix; add?: boolean }) {
         onChange={(e) => change({ name: e.target.value })}
         onFocus={(e) => e.target.select()}
       />
+      <Steps m={m} />
       {!locked ? (
-        <div className="two">
-          <Select
-            title="Tipo"
-            v={m.kind}
-            opts={kinds}
-            set={(kind) => change({ kind })}
-          />
-          <Num
-            title="Lote puro (g)"
-            step={0.5}
-            v={m.g}
-            set={(g) => change({ g })}
-          />
-        </div>
+        <>
+          <div className="two">
+            <Select
+              title="Tipo"
+              v={m.kind}
+              opts={kinds}
+              set={(kind) => change({ kind })}
+            />
+            <Num
+              title="Concentrado a hacer (g puros)"
+              step={0.5}
+              v={m.g}
+              set={(g) => change({ g })}
+            />
+          </div>
+          <div className="chips" aria-label="Tamaños de concentrado">
+            {lots.map((g) => (
+              <button
+                key={g}
+                aria-pressed={m.g === g}
+                onClick={() => change({ g })}
+              >
+                {fmt(g)} g
+              </button>
+            ))}
+          </div>
+        </>
       ) : (
         <p>
           {m.kind} · {fmt(pure)} g puros{" "}
@@ -229,7 +245,16 @@ export function Editor({ m, add }: { m: Mix; add?: boolean }) {
               )}
               <div className="amount">
                 {fmt(l.real ?? weigh(m.lines, m.g, 100, s.q).rows[i].grams)} g
-                <small>{fmt((ls[i].p / total(ls)) * 100, 2)} % del puro</small>
+                <small>
+                  {(l.d ?? 100) < 100
+                    ? "del frasco al " +
+                      fmt(l.d!) +
+                      " % = " +
+                      fmt(ls[i].p) +
+                      " g puros"
+                    : "puro"}{" "}
+                  · {fmt((ls[i].p / total(ls)) * 100, 1)} %
+                </small>
               </div>
             </div>
             {!locked && <Bottles l={l} set={(x) => update(i, x)} />}
@@ -262,6 +287,7 @@ export function Editor({ m, add }: { m: Mix; add?: boolean }) {
           </div>
         ))}
       </div>
+      {has && <Pyramid ls={ls} kind={m.kind} />}
       {!locked && (
         <button className={has ? "" : "primary"} onClick={() => P("add")}>
           <Plus />

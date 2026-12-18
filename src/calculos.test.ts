@@ -13,6 +13,7 @@ import {
   asBase,
   mix,
   pending,
+  pyramid,
 } from "./calculos";
 const a = { ref: "A", p: 6, d: 10 },
   b = { ref: "B", p: 3 },
@@ -89,3 +90,19 @@ it("solo propone tiempos vencidos y pendientes", () =>
   expect(pending({ ...mix("X"), weighed: 1 }, ["15 min"], 3600001)).toEqual([
     "1 h",
   ]));
+it("pirámide reparte niveles mixtos y marca los que faltan", () => {
+  const lv: Record<string, string> = { a: "salida", b: "salida-fondo" };
+  const { out, who } = pyramid(
+    [
+      { ref: "a", p: 1 },
+      { ref: "b", p: 2 },
+      { ref: "c", p: 1 },
+    ],
+    (r) => lv[r],
+  );
+  expect(out.salida).toBeCloseTo(50);
+  expect(out.fondo).toBeCloseTo(25);
+  expect(out.corazón).toBe(0);
+  expect(out.sin).toBeCloseTo(25);
+  expect(who.fondo).toEqual(["b"]);
+});

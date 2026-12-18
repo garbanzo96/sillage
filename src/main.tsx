@@ -47,6 +47,7 @@ import { Editor, Weigh } from "./editor";
 import { Library, Detail, Series, Picker } from "./biblioteca";
 import { Inventory, MaterialPage } from "./inventario";
 import { Compare, Evaluate, due } from "./evaluar";
+import { Install } from "./guia";
 import "./style.css";
 const tabs = ["Inicio", "Mezclas", "Biblioteca", "Inventario"];
 const paths = ["", "mezclas", "biblioteca", "inventario"];
@@ -264,6 +265,22 @@ function Home({ now }: { now: number }) {
           Nueva mezcla
         </button>
       </section>
+      <Install />
+      {!s.mixes.length && (
+        <section>
+          <h2>Cómo empezar</h2>
+          <ol className="howto">
+            <li>
+              En <a href="#/inventario">Inventario</a>, desmarca lo que no
+              tienes y registra tus diluciones.
+            </li>
+            <li>
+              Crea una mezcla, ajusta las partes y elige cuántos gramos harás.
+            </li>
+            <li>Pesa siguiendo la pantalla, huele y anota.</li>
+          </ol>
+        </section>
+      )}
       {add && <NewMix close={() => A(false)} />}
       {!!pending.length && (
         <section>
