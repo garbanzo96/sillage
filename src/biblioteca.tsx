@@ -41,9 +41,11 @@ import {
 } from "./ui";
 export const groups = ["Acordes", "Bases", "Perfumes", "Combinaciones"];
 const ratings = ["excelente", "buena", "experimental", "evitar"];
-const pairs = [...seed.compatibilidades].sort(
-  (x, y) => ratings.indexOf(x.valoracion) - ratings.indexOf(y.valoracion),
-);
+const pairs = seed.compatibilidades
+  .filter((x) => x.b !== "*")
+  .sort(
+    (x, y) => ratings.indexOf(x.valoracion) - ratings.indexOf(y.valoracion),
+  );
 export const family = (r: Recipe) => r.grupo || r.familia || r.tipo || "";
 export function available(lines: Line[]) {
   if (!lines.length) return [];
@@ -109,7 +111,12 @@ export function Library({ tab, filter }: { tab?: string; filter?: string }) {
   );
   return (
     <>
-      <h1>Biblioteca</h1>
+      <div className="spread">
+        <h1>Biblioteca</h1>
+        <a href="#/matriz">
+          Afinidades <ArrowRight />
+        </a>
+      </div>
       <p>
         {
           [
@@ -247,6 +254,11 @@ export function Detail({ id, b }: { id: string; b?: string }) {
         ‹ {pair ? groups[3] : group(id)}
       </a>
       <h1>{title}</h1>
+      {!pair && id[0] !== "P" && (
+        <a href={"#/matriz/" + id}>
+          Ver con qué combina <ArrowRight />
+        </a>
+      )}
       <p>{pair ? pair.valoracion + " · " + pair.resultado : r.olor}</p>
       {avoid ? (
         <div className="warn">Evita esta combinación.</div>
@@ -499,7 +511,18 @@ export function Picker({
   );
 }
 export function Series({ a, b }: { a?: string; b?: string }) {
-  const pair = pairs.find((p) => p.a === a && p.b === b);
+  const reverse = pairs.find((p) => p.b === a && p.a === b);
+  const pair =
+    pairs.find((p) => p.a === a && p.b === b) ??
+    (reverse
+      ? {
+          ...reverse,
+          rango_pct_a: [
+            100 - reverse.rango_pct_a[1],
+            100 - reverse.rango_pct_a[0],
+          ],
+        }
+      : undefined);
   const [step, S] = useState(1),
     [ls, L] = useState<Line[]>(a && b ? [line(a), line(b)] : []),
     [pick, P] = useState(-1),

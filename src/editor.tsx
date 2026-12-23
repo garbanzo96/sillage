@@ -298,6 +298,15 @@ export function Editor({ m }: { m: Mix }) {
               </div>
             )}
           </div>
+          {has && flatten(ls).length > 1 && (
+            <button
+              className="mapShortcut"
+              onClick={() => go("matriz/" + m.id)}
+            >
+              Ver afinidades de mi fórmula{" "}
+              <ChevronLeft style={{ transform: "rotate(180deg)" }} />
+            </button>
+          )}
           {!locked && (
             <>
               {!has ? (

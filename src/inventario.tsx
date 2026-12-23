@@ -385,6 +385,7 @@ export function MaterialPage({ id }: { id: string }) {
       <button className="primary" onClick={() => create([fromStock(m.id)])}>
         Crear mezcla con esta materia
       </button>
+      <button onClick={() => go("matriz/" + id)}>Ver con qué combina</button>
       <label className="tick">
         <input
           type="checkbox"

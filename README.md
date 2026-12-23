@@ -18,6 +18,14 @@ Hay 100 materias ilustradas, 140 acordes, 40 bases, 10 perfumes y 32 combinacion
 
 Las 66 propuestas de [taller](data/taller.json) son ejercicios de formulación para evaluar en tira. Sus perfiles son orientativos. No se comprobó su desempeño en laboratorio ni su aptitud para la piel. Los límites disponibles son parciales. Consulta la documentación de cada proveedor y las [normas IFRA](https://ifrafragrance.org/using-the-standards) antes de decidir el uso de un producto terminado.
 
+## [Mapa de afinidades](https://garbanzo96.github.io/sillage/#/matriz)
+
+En **Inicio → Afinidades**, usa **Tabla** para buscar una pareja o **Matriz** para comparar varias. Filtra por inventario o por tipo de relación. Desde una mezcla puedes revisar los cruces entre las materias que contiene, incluidas las que forman parte de bases.
+
+La guía incluye 31 parejas de bases y una regla general de almizcle. Las parejas específicas tienen prioridad. Los cuatro [posibles choques de bases](https://garbanzo96.github.io/sillage/#/matriz/choques) llevan alternativas en vez de un reparto sugerido. En los acordes que forman el núcleo de esas bases, la misma referencia aparece como hipótesis por analogía. Para las materias, las interpretaciones de Sillage son hipótesis para comprobar en tiras. Cuando una pareja solo aparece en un conjunto mayor, **En fórmula** identifica el contexto. Su reparto se calcula normalizando las dos contribuciones puras, sin atribuir al dúo el olor completo. **Sin referencia** indica que falta información.
+
+La [revisión sobre percepción de mezclas de Thomas-Danguin y colaboradores](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00504/full) explica el papel de la intensidad y las proporciones. La [guía práctica de Karen Gilbert](https://www.karengilbert.co.uk/how-to-create-a-perfume-accord) describe el trabajo con tiras y la comparación de proporciones. Estas fuentes sustentan el método, no validan cada hipótesis.
+
 ## Datos y respaldo
 
 Se guarda en IndexedDB en este navegador y dispositivo. En el mismo origen, el primer inicio busca el registro local anterior y conserva el original. Para traer ensayos desde otra instalación, exporta el JSON de Mis datos en Sillage anterior e impórtalo en Ajustes. Los respaldos sillage1 y sillage2 agregan ensayos, por lo que conviene importarlos una sola vez. El formato sillage3 reemplaza los datos tras mostrar una vista previa y descargar una copia. Las observaciones anteriores aparecen en las notas.

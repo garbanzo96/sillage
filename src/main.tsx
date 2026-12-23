@@ -1,3 +1,4 @@
+import { Matrix } from "./matriz";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, useLocation } from "react-router-dom";
@@ -14,7 +15,7 @@ import {
   LibraryBig,
   Plus,
   ArrowRight,
-  Blend,
+  Grid3X3,
   ChevronRight,
 } from "lucide-react";
 import {
@@ -308,10 +309,10 @@ function Home({ now }: { now: number }) {
           action={() => go("inventario")}
         />
         <Row
-          title="Probar un dúo"
-          desc="5 proporciones"
-          icon={<Blend />}
-          action={() => go("serie")}
+          title="Afinidades"
+          desc="Cruzar aromas"
+          icon={<Grid3X3 />}
+          action={() => go("matriz")}
         />
       </div>
       {!!pending.length && (
@@ -506,6 +507,8 @@ function App() {
     editor = path === "mezclas" && m;
   function page() {
     switch (path) {
+      case "matriz":
+        return <Matrix id={id} />;
       case "biblioteca":
         return <Library tab={id} filter={b} />;
       case "ficha":
@@ -531,7 +534,7 @@ function App() {
         return <Home now={now} />;
     }
   }
-  const active = ["ficha", "par"].includes(path)
+  const active = ["ficha", "par", "matriz"].includes(path)
     ? 2
     : ["serie", "comparar", "evaluar"].includes(path)
       ? 1
@@ -578,7 +581,10 @@ function App() {
           "stack " +
           (editor
             ? "editor wide"
-            : !path || (path === "inventario" && !id) || path === "biblioteca"
+            : !path ||
+                (path === "inventario" && !id) ||
+                path === "biblioteca" ||
+                path === "matriz"
               ? "wide"
               : "")
         }

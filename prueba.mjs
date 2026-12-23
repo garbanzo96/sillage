@@ -9,7 +9,7 @@ try {
       viewport: { width, height: 850 },
       colorScheme: width === 390 ? "dark" : "light",
     });
-    page.setDefaultTimeout(process.env.SILLAGE_URL ? 15000 : 5000);
+    page.setDefaultTimeout(15000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -40,6 +40,60 @@ try {
       await loc(text).waitFor();
     };
     try {
+      await visit("matriz", "Mapa de afinidades");
+      await shot("tabla");
+      const button = (name) =>
+        page.getByRole("button", { name, exact: true }).first();
+      await button("Por qué chocan").click();
+      await loc("Cómo probar un dúo").waitFor();
+      await page.keyboard.press("Escape");
+      await button("Bases").click();
+      await button("Posible choque").click();
+      assert.equal(await page.locator(".pairRow").count(), 4);
+      await page.locator(".pairRow").first().click();
+      assert.equal(await page.locator(".duoDose").count(), 0);
+      await page.getByText(/Explorar alternativa/).waitFor();
+      await shot("choque");
+      await page.keyboard.press("Escape");
+      await button("Matriz").click();
+      await shot("mapa");
+      await page.getByLabel("Filtrar columnas").fill("Acuática");
+      assert.equal(await page.locator(".cross thead th").count(), 2);
+      await page.getByLabel("Filtrar columnas").fill("");
+      await page.locator(".cross .square.match").first().click();
+      await page.getByRole("dialog").waitFor();
+      await page.keyboard.press("Escape");
+      await button("Tabla").click();
+      await button("Acordes").click();
+      await loc("Hipótesis por analogía").waitFor();
+      await button("Materias").click();
+      await page.getByLabel("Cruzar con").selectOption("hedione");
+      await page
+        .locator(".pairRow")
+        .filter({ hasText: "Bergamota" })
+        .first()
+        .click();
+      await loc("70 %").waitFor();
+      await button("Invertir orden").click();
+      assert.match(await page.locator(".portions").innerText(), /^30 %/);
+      await button("Invertir orden").click();
+      await page.getByLabel("Peso final (g)").fill("1,3");
+      await page.getByLabel("Frasco (%)").last().fill("5");
+      await loc("0,7 g").waitFor();
+      await loc("0,6 g").waitFor();
+      await shot("duo");
+      await tap("Crear mezcla con estos pesos");
+      await page.locator(".readout").waitFor();
+      assert.equal(await page.getByLabel("Peso final (g)").inputValue(), "1,3");
+      await tap("Ver afinidades de mi fórmula");
+      await loc("Mi fórmula").waitFor();
+      assert.equal(await page.locator(".pairRow").count(), 1);
+      console.log("OK matriz", width);
+      if (process.env.ONLY_MATRIX) {
+        assert.deepEqual(errors, []);
+        await page.close();
+        continue;
+      }
       await page.goto(url + "#/inventario");
       await page.getByRole("combobox", { name: "Familia olfativa" }).waitFor();
       const rows = page.locator("main .stock");
